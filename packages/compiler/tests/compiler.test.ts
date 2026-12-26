@@ -73,3 +73,5 @@ test("Модуль собирается воспроизводимо", () => {
     [8, 12],
   ]);
 });
+import {subclasses} from '../src/parsers/phbParser'
+test('Покровители колдуна',()=>{expect(subclasses).toHaveLength(40);expect(subclasses.filter(t=>t.classId==='warlock').map(t=>t.nameRu)).toEqual(['Архифея','Исчадие','Великий древний'])})

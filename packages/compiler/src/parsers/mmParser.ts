@@ -123,7 +123,7 @@ function parse(
           (/добр/.test(size) ? "G" : /зл/.test(size) ? "E" : "N")
         ).replace("NN", "N") as Alignment);
   const defenses = (name: string): DamageDefense[] => {
-    const f = key(field(name));
+    const f = key(field(name)).replaceAll("огонь","огн");
     return Object.entries(types)
       .filter(([k]) => f.includes(k))
       .map(([, type]) => ({

@@ -9439,7 +9439,9 @@
       "skills": {
         "stealth": 3
       },
-      "damageVulnerabilities": [],
+      "damageVulnerabilities": [
+        "fire"
+      ],
       "damageResistances": [],
       "damageImmunities": [],
       "conditionImmunities": [],
@@ -11036,6 +11038,9 @@
           "type": "cold"
         },
         {
+          "type": "fire"
+        },
+        {
           "type": "lightning"
         },
         {
@@ -11143,6 +11148,9 @@
       "damageImmunities": [
         {
           "type": "cold"
+        },
+        {
+          "type": "fire"
         },
         {
           "type": "poison"
