@@ -1,0 +1,1 @@
+{"name":"@chronicle/server","private":true,"type":"module","exports":"./src/index.ts","scripts":{"build":"esbuild src/index.ts --platform=node --target=node22 --bundle --format=esm --packages=external --outdir=dist"}}
