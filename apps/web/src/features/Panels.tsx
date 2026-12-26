@@ -197,12 +197,18 @@ export function Level() {
     </Window>
   );
 }
-export function Sheet({ shop = false }: { shop?: boolean }) {
+export function Sheet({
+  shop = false,
+  inventory = false,
+}: {
+  shop?: boolean;
+  inventory?: boolean;
+}) {
   const { view, selected, lib } = useGame(),
     v = view!,
     h = v.party[selected]!,
     b = h.spellcasting;
-  const [tab, change] = useState(shop ? 3 : 0),
+  const [tab, change] = useState(shop || inventory ? 3 : 0),
     [target, to] = useState(""),
     [slot, wear] = useState("");
   const deal = (action: string, itemId: string) =>

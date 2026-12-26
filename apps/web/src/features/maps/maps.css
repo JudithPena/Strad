@@ -1,0 +1,205 @@
+.camera {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  touch-action: none;
+  isolation: isolate;
+  user-select: none;
+  background: radial-gradient(#182329, #0a0e12 80%);
+  cursor: grab;
+}
+.camera:active {
+  cursor: grabbing;
+}
+.surface,
+.surface canvas,
+.surface img,
+.surface svg.cartography,
+.road {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.surface canvas {
+  cursor: crosshair;
+}
+.cameraTools {
+  display: grid;
+  gap: 4px;
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+}
+.cameraTools .icon {
+  background: #10151bea;
+  min-height: 30px;
+  width: 32px;
+  height: 32px;
+}
+.cameraTools svg,
+.hotbar svg {
+  width: 16px;
+}
+.surface .pin,
+.traveller {
+  position: absolute;
+  display: grid;
+  place-content: center;
+  width: 30px;
+  height: 30px;
+  min-height: 0;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid #e4c27c;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 3px 7px #20130580;
+  background: #241d19;
+  color: #ffdfa0;
+  opacity: 1;
+}
+.pin.passage {
+  display: flex;
+  width: auto;
+  border-radius: 4px;
+  padding: 6px;
+  font-size: 11px;
+}
+.pin.chosen,
+.traveller,
+.pin:hover {
+  background: #f3cd84;
+  color: #241d19;
+  z-index: 2;
+}
+.traveller {
+  pointer-events: none;
+  transition:
+    left 0.6s,
+    top 0.6s;
+  outline: 3px solid #241d19;
+}
+.placebar,
+.route,
+.hud,
+.initiative,
+.readout {
+  padding: 8px 13px;
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--stroke);
+  overflow: auto;
+  flex-shrink: 0;
+}
+.placebar strong {
+  font-size: 21px;
+}
+.placebar button {
+  min-height: 32px;
+  padding: 4px 10px;
+}
+.route {
+  max-height: 45%;
+}
+.route select,
+.spells select {
+  width: auto;
+  max-width: 56%;
+  font-size: 12px;
+}
+.initiative,
+.economy,
+.hotbar,
+.spells {
+  gap: 5px;
+  white-space: nowrap;
+  overflow: auto;
+  font-size: 12px;
+  scrollbar-width: thin;
+}
+.initiative button,
+.hotbar button {
+  min-height: 34px;
+  font-size: 12px;
+  gap: 4px;
+  padding: 5px 9px;
+  flex-shrink: 0;
+}
+.initiative button {
+  border-bottom: 2px solid #6ab494;
+}
+.initiative button.enemy {
+  border-bottom-color: #c66854;
+}
+.initiative button.on {
+  border: 2px solid var(--gold);
+}
+.economy {
+  gap: 12px;
+}
+.economy b {
+  color: var(--gold);
+}
+.economy input {
+  max-width: 70px;
+}
+.hotbar,
+.spells {
+  margin-top: 7px;
+}
+.hotbar label {
+  padding-right: 10px;
+}
+.hud {
+  max-height: 44%;
+  padding: 9px;
+}
+.readout {
+  font-size: 12px;
+  background: #0e1016;
+  color: #d4c4a9;
+  padding: 6px 11px;
+  white-space: nowrap;
+}
+.float {
+  pointer-events: none;
+  position: absolute;
+  animation: rise 1s ease-out forwards;
+  color: #ffefc4;
+  font-size: 24px;
+  text-shadow: 1px 2px 3px black;
+}
+@keyframes rise {
+  from {
+    transform: translate(-50%, 0);
+  }
+  to {
+    transform: translate(-50%, -45px);
+    opacity: 0;
+  }
+}
+@media (max-width: 850px) {
+  .placebar,
+  .initiative,
+  .hud {
+    padding: 4px 6px;
+  }
+  .play > header {
+    overflow: auto;
+  }
+  .play > header strong {
+    display: none;
+  }
+  .hotbar {
+    margin-top: 3px;
+  }
+  .initiative button,
+  .hotbar button {
+    min-height: 28px;
+  }
+  .placebar strong {
+    font-size: 17px;
+  }
+  .readout {
+    padding: 3px 6px;
+  }
+}

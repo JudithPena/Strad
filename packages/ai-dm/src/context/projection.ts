@@ -220,7 +220,9 @@ export function PlayerViewProjection(c: Context) {
         (u.isHidden || !combat.visibleCells.includes(key(at(u))))
       )
         delete combat.combatants[id];
+    const active = combat.turnOrder[combat.turnIndex]!;
     combat.turnOrder = combat.turnOrder.filter((id) => combat.combatants[id]);
+    combat.turnIndex = Math.max(0, combat.turnOrder.indexOf(active));
   }
   const pins = m.regionalMap.pins.filter(
       (p) => s.flags["known_" + p.locationId],
@@ -285,16 +287,14 @@ export function PlayerViewProjection(c: Context) {
         distance: routes?.find((t) => t.targetLocationId === locationId)
           ?.distanceMiles,
       })),
-      covers: m.regionalMap.pins
-        .filter((p) => !s.flags["known_" + p.locationId] && p.spoilerCoverPatch)
-        .map((p) => p.spoilerCoverPatch!),
     },
     map: map
       ? {
           ...map,
-          spoilerOverlays: map.spoilerOverlays
-            .filter((o) => !s.flags[o.revealConditionFlag])
-            .map(({ xPx, yPx, wPx, hPx }) => ({ xPx, yPx, wPx, hPx })),
+          spoilerOverlays: undefined,
+          revision: map.spoilerOverlays.filter(
+            (o) => s.flags[o.revealConditionFlag],
+          ).length,
           visionWalls: map.visionWalls.filter((w) => !w.doorId),
           town,
           rooms: m.rooms
@@ -308,6 +308,9 @@ export function PlayerViewProjection(c: Context) {
               x: t.pinXNorm,
               y: t.pinYNorm,
               name: t.nameRu,
+              shop:
+                town &&
+                m.npcs.some((n) => n.homeRoomId === t.id && n.shopInventoryId),
               polygon: t.fogRevealPolygon,
             })),
         }

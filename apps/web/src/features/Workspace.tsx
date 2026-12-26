@@ -1,3 +1,5 @@
+import { rollSound } from "../audio/webAudioEngine";
+import { Volume2, VolumeX } from "lucide-react";
 import { useState, useEffect, useRef, type ReactNode } from "react";
 import {
   ArrowUp,
@@ -24,6 +26,7 @@ export function Dice() {
     [rolling, toggle] = useState(false);
   function send() {
     toggle(true);
+    rollSound();
     setTimeout(() => {
       void act("/roll", { formula }, true);
       toggle(false);
@@ -59,6 +62,7 @@ function Pending() {
     [rolling, toggle] = useState(false);
   function send() {
     toggle(true);
+    rollSound();
     setTimeout(() => {
       void act("/roll", { spendInspiration: spend });
       toggle(false);
@@ -210,7 +214,7 @@ export function Actions() {
   );
 }
 export function Workspace({ children }: { children?: ReactNode }) {
-  const { view, selected, modules } = useGame(),
+  const { view, selected, modules, muted } = useGame(),
     v = view!,
     h = v.party[selected]!,
     m = modules.find((m) => m.id === v.moduleId)!;
@@ -222,6 +226,16 @@ export function Workspace({ children }: { children?: ReactNode }) {
         </button>
         <strong>{v.title}</strong>
         <span className="ml-auto">{v.time}</span>
+        <button
+          className="icon"
+          title={muted ? "Включить звук" : "Выключить звук"}
+          onClick={() => {
+            localStorage.muted = String(!muted);
+            set({ muted: !muted });
+          }}
+        >
+          {muted ? <VolumeX /> : <Volume2 />}
+        </button>
         <button onClick={() => modal("journal")}>
           <ScrollText />
           Дневник

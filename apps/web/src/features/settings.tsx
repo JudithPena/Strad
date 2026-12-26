@@ -159,7 +159,7 @@ export function Provider() {
   );
 }
 export function Settings() {
-  const { theme, volume, quick } = useGame();
+  const { theme, volume, ambientVolume, quick } = useGame();
   return (
     <Window title="Настройки">
       <div className="stack">
@@ -176,7 +176,7 @@ export function Settings() {
               <option value="barovia_gothic">Готика Баровии</option>
             </select>
           </Field>
-          <Field title="Громкость">
+          <Field title="Звуки действий">
             <input
               type="range"
               min={0}
@@ -189,6 +189,22 @@ export function Settings() {
             />
           </Field>
         </div>
+        <Field title="Звуки окружения">
+          <input
+            type="range"
+            min="0"
+            max="1"
+            step=".02"
+            value={ambientVolume}
+            onChange={(e) =>
+              set({
+                ambientVolume: Number(
+                  (localStorage.ambientVolume = e.target.value),
+                ),
+              })
+            }
+          />
+        </Field>
         <label>
           <input
             type="checkbox"

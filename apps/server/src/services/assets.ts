@@ -29,24 +29,44 @@ export async function asset(m: Pack, file: string, s?: Game) {
   const id = m.id + file + JSON.stringify(patches);
   if (!cache.has(id)) {
     const tiles = patches.map((p) => {
-      const [left, top, width, height] = p.map(Math.floor) as [
+      const [x, y, w, h] = p.map(Math.floor) as [
         number,
         number,
         number,
         number,
       ];
-      return {
-        left,
-        top,
-        input: {
-          create: {
-            width,
-            height,
-            channels: 3 as const,
-            background: map ? "#564e45" : "#ccb788",
-          },
-        },
-      };
+      const pad = map ? 10 : 38;
+      const left = Math.max(0, x - pad),
+        top = Math.max(0, y - pad);
+      const width =
+        Math.min(map?.imageWidthPx ?? region.widthPx, x + w + pad) - left;
+      const height =
+        Math.min(map?.imageHeightPx ?? region.heightPx, y + h + pad) - top;
+      const base = map ? [86, 78, 69] : [221, 205, 163];
+      const input = Buffer.alloc(width * height * 4);
+      for (let j = 0; j < height; j++)
+        for (let i = 0; i < width; i++) {
+          const dx = i + left - x,
+            dy = j + top - y;
+          const d = Math.hypot(
+            Math.max(-dx, 0, dx - w),
+            Math.max(-dy, 0, dy - h),
+          );
+          const grain =
+            Math.sin(i * 121 + j * 991) * 5 +
+            Math.sin((i + j) * 0.08) * 4 +
+            Math.sin(j * 0.21) * 2;
+          const start = (j * width + i) * 4;
+          for (const [channel, c] of base.entries())
+            input[start + channel] = c + grain;
+          const edge =
+            pad *
+            (0.85 + 0.08 * Math.cos(i * 0.13) + 0.07 * Math.sin(j * 0.31));
+          input[start + 3] = Math.round(
+            255 * (0.5 + 0.5 * Math.cos(Math.PI * Math.min(1, d / edge))),
+          );
+        }
+      return { left, top, input, raw: { width, height, channels: 4 as const } };
     });
     if (cache.size >= 24) cache.clear();
     cache.set(

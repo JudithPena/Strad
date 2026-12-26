@@ -40,6 +40,8 @@ type Store = {
   loading: boolean;
   theme: string;
   volume: number;
+  ambientVolume: number;
+  muted: boolean;
   quick: boolean;
 };
 export const useGame = create<Store>(() => ({
@@ -53,6 +55,8 @@ export const useGame = create<Store>(() => ({
   modal: "",
   theme: localStorage.theme ?? "",
   volume: Number(localStorage.volume ?? 0.24),
+  ambientVolume: Number(localStorage.ambientVolume ?? 0.18),
+  muted: localStorage.muted === "true",
   quick: localStorage.quick === "true",
 }));
 export const set = useGame.setState;

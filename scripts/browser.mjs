@@ -1,7 +1,7 @@
 import { chromium } from "playwright";
 import { buildServer } from "../apps/server/src/app.ts";
 import assert from "node:assert/strict";
-import fs from "node:fs";
+import { checkMaps } from "./maps.mjs";
 const app = buildServer(":memory:");
 const url = await app.listen({ port: 0, host: "127.0.0.1" });
 const browser = await chromium.launch({
@@ -14,6 +14,14 @@ page.on("console", (msg) => {
   if (msg.type() === "error") errors.push(msg.text());
 });
 page.setDefaultTimeout(5000);
+await page.addInitScript(() => {
+  window.sourcesPlayed = 0;
+  const start = AudioBufferSourceNode.prototype.start;
+  AudioBufferSourceNode.prototype.start = function (...args) {
+    window.sourcesPlayed++;
+    return start.apply(this, args);
+  };
+});
 const click = async (name) =>
   page.getByRole("button", { name, exact: true }).click();
 async function shot(name) {
@@ -55,6 +63,7 @@ try {
   await click("Бросить");
   await page.locator(".result").filter({ hasText: "1к6" }).waitFor();
   await shot("play");
+  await checkMaps({ page, url, click, shot });
   assert.deepEqual(errors, []);
   console.log("Проверка пройдена, ошибок нет");
 } catch (error) {

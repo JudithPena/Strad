@@ -5,6 +5,7 @@ import { Workspace, Dice } from "./features/Workspace";
 import { Level, Sheet, Camp, Journal, Checkpoints } from "./features/Panels";
 import { Settings } from "./features/settings";
 import { Books } from "./features/Library";
+import { MapStage } from "./features/maps/MapStage";
 import { Mark } from "./ui";
 import "./styles/themes.css";
 const panels: Record<string, () => React.JSX.Element> = {
@@ -16,6 +17,7 @@ const panels: Record<string, () => React.JSX.Element> = {
   journal: Journal,
   sheet: () => <Sheet />,
   shop: () => <Sheet shop />,
+  inventory: () => <Sheet inventory />,
   checkpoints: Checkpoints,
   level: Level,
   settings: Settings,
@@ -38,7 +40,9 @@ function App() {
           )}
         </div>
       ) : view ? (
-        <Workspace />
+        <Workspace>
+          <MapStage />
+        </Workspace>
       ) : (
         <Launcher />
       )}
