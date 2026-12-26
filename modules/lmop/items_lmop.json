@@ -1,0 +1,268 @@
+[
+  {
+    "id": "armor_plus",
+    "nameRu": "Доспехи +1",
+    "category": "armor",
+    "rarity": "rare",
+    "costGp": 0,
+    "weightLb": 0,
+    "requiresAttunement": false,
+    "isMagical": true,
+    "armorData": {
+      "armorClassCategory": "medium",
+      "baseAc": 14,
+      "dexCap": 2,
+      "stealthDisadvantage": false,
+      "magicAcBonus": 1
+    },
+    "descriptionRu": "Большинство волшебных доспехов являются превосходными образцами физического и магического ремесла. Когда вы одеты в такие доспехи, то получаете дополнительный бонус +1 к Классу Доспеха. Набор доспехов +1 никогда не ржавеет и не изнашивается, и волшебным образом меняется в размере, чтобы подходить своему владельцу.",
+    "sourceBook": "MODULE"
+  },
+  {
+    "id": "vitality",
+    "nameRu": "Зелье жизненной энергии",
+    "category": "potion",
+    "rarity": "very_rare",
+    "costGp": 0,
+    "weightLb": 0,
+    "requiresAttunement": false,
+    "isMagical": true,
+    "consumableEffect": {
+      "removeExhaustionAndDiseases": true,
+      "maximizeHitDiceHours": 24
+    },
+    "descriptionRu": "Применение этого зелья отменяет все степени истощения, излечивает все болезни, нейтрализует все действующие яды, и делает максимальным результат всех бросков Костей Хитов, который вы совершаете с целью восстановления хитов, в течение последующих 24 часов.",
+    "sourceBook": "MODULE"
+  },
+  {
+    "id": "healing",
+    "nameRu": "Зелье лечения",
+    "category": "potion",
+    "rarity": "common",
+    "costGp": 50,
+    "weightLb": 0,
+    "requiresAttunement": false,
+    "isMagical": true,
+    "consumableEffect": {
+      "healingDice": "2d4+2"
+    },
+    "descriptionRu": "Выпив это зелье, вы восстанавливаете 2к4 + 2 хита.",
+    "sourceBook": "MODULE"
+  },
+  {
+    "id": "invisibility",
+    "nameRu": "Зелье невидимости",
+    "category": "potion",
+    "rarity": "very_rare",
+    "costGp": 0,
+    "weightLb": 0,
+    "requiresAttunement": false,
+    "isMagical": true,
+    "consumableEffect": {
+      "grantCondition": "invisible",
+      "durationMinutes": 60
+    },
+    "descriptionRu": "Выпив это зелье, вы становитесь невидимым на 1 час (вместе со всей одеждой, оружием, и другим снаряжением). Невидимость заканчивается, если вы атакуете или накладываете заклинание.",
+    "sourceBook": "MODULE"
+  },
+  {
+    "id": "flight",
+    "nameRu": "Зелье полёта",
+    "category": "potion",
+    "rarity": "very_rare",
+    "costGp": 0,
+    "weightLb": 0,
+    "requiresAttunement": false,
+    "isMagical": true,
+    "consumableEffect": {
+      "durationMinutes": 60,
+      "grantFlySpeedEqualWalk": true
+    },
+    "descriptionRu": "Это зелье даёт вам скорость полёта, равную вашей скорости ходьбы, на 1 час. Если действие зелья закончится, пока вы находитесь в воздухе, и ничто другое не удерживает вас, то вы должны использовать своё перемещение, чтобы спуститься. Если вы не приземлитесь через 1 минуту, вы падаете.",
+    "sourceBook": "MODULE"
+  },
+  {
+    "id": "protection",
+    "nameRu": "Кольцо защиты",
+    "category": "ring",
+    "rarity": "rare",
+    "costGp": 0,
+    "weightLb": 0,
+    "requiresAttunement": true,
+    "isMagical": true,
+    "passiveBonuses": {
+      "acBonus": 1,
+      "saveBonus": 1
+    },
+    "descriptionRu": "Пока вы носите это кольцо, и настроены на него, вы получаете бонус +1 к КД и спасброскам.",
+    "sourceBook": "MODULE"
+  },
+  {
+    "id": "weapon_plus",
+    "nameRu": "Оружие +1",
+    "category": "weapon",
+    "rarity": "uncommon",
+    "costGp": 0,
+    "weightLb": 0,
+    "requiresAttunement": false,
+    "isMagical": true,
+    "weaponData": {
+      "proficiencyGroup": "martial_melee",
+      "damageDice": "1d8",
+      "versatileDice": "1d10",
+      "damageType": "slashing",
+      "properties": [
+        "versatile"
+      ],
+      "magicAttackBonus": 1,
+      "magicDamageBonus": 1
+    },
+    "descriptionRu": "Волшебное оружие заметно превосходит по качеству обычное. Вы получаете бонус +1 к броскам атаки и урона, когда используете такое оружие.",
+    "sourceBook": "MODULE"
+  },
+  {
+    "id": "missile_wand",
+    "nameRu": "Палочка волшебных стрел",
+    "category": "wand",
+    "rarity": "uncommon",
+    "costGp": 0,
+    "weightLb": 0,
+    "requiresAttunement": false,
+    "isMagical": true,
+    "charges": {
+      "max": 7,
+      "rechargeDice": "1d6+1",
+      "rechargeTiming": "dawn",
+      "destroyOnLastChargeRoll1": false,
+      "spellsGranted": [
+        {
+          "spellId": "spell_27",
+          "chargeCost": 1,
+          "requiresClassSpellList": false
+        }
+      ]
+    },
+    "descriptionRu": "У этой волшебной палочки есть 7 зарядов. Когда палочка находится у вас в руке, вы можете действием выпустить из неё заклинание волшебная стрела, не тратя никаких компонентов, и расходуя от 1 до 3 зарядов. За каждый дополнительный заряд сверх первого уровень заклинания повышается на 1. Вы можете использовать эту палочку, даже если не способны накладывать заклинания. Палочка восстанавливает 1к6 + 1 израсходованных зарядов каждый день на рассвете. Если вы израсходовали последний заряд, бросьте к20. Если выпадет 1, палочка будет уничтожена и рассыплется в пепел.",
+    "sourceBook": "MODULE"
+  },
+  {
+    "id": "defense_staff",
+    "nameRu": "Посох защиты",
+    "category": "staff",
+    "rarity": "rare",
+    "costGp": 0,
+    "weightLb": 3,
+    "requiresAttunement": true,
+    "isMagical": true,
+    "charges": {
+      "max": 10,
+      "rechargeDice": "1d6+4",
+      "rechargeTiming": "dawn",
+      "destroyOnLastChargeRoll1": true,
+      "spellsGranted": [
+        {
+          "spellId": "spell_60",
+          "chargeCost": 1,
+          "requiresClassSpellList": true
+        },
+        {
+          "spellId": "spell_355",
+          "chargeCost": 2,
+          "requiresClassSpellList": true
+        }
+      ]
+    },
+    "passiveBonuses": {
+      "acBonus": 1
+    },
+    "descriptionRu": "Этот тонкий полый стеклянный посох прочен, буд-то сделан из дуба. Он весит 3 фунта. Вы должны быть настроены на посох, чтобы получить все его преимущества и накладывать заключённые в посохе заклинания. Пока вы держите этот посох, вы получаете бонус +1 к Классу Доспеха. У посоха есть 10 зарядов, которые расходуются на применение заключённых в нем заклинаний. Когда посох удерживается в руке, вы можете действие наложить одно из следующих заклинаний, при условии, что оно есть списке заклинаний вашего класса: доспехи мага (1 заряд) или щит (2 заряда). Для накладывания заклинаний не требуется никаких компонентов. Посох восстанавливает 1к6 + 4 израсходованных зарядов каждый день на рассвете. Если вы израсходовали последний заряд, бросьте к20. Если выпадет 1, посох будет уничтожен и разобьётся.",
+    "sourceBook": "MODULE"
+  },
+  {
+    "id": "spider_staff",
+    "nameRu": "Посох паука",
+    "category": "staff",
+    "rarity": "rare",
+    "costGp": 0,
+    "weightLb": 6,
+    "requiresAttunement": true,
+    "isMagical": true,
+    "weaponData": {
+      "proficiencyGroup": "simple_melee",
+      "damageDice": "1d6",
+      "versatileDice": "1d8",
+      "damageType": "bludgeoning",
+      "properties": [
+        "versatile"
+      ],
+      "extraDamageDice": "1d6",
+      "extraDamageType": "poison"
+    },
+    "charges": {
+      "max": 10,
+      "rechargeDice": "1d6+4",
+      "rechargeTiming": "dusk",
+      "destroyOnLastChargeRoll1": true,
+      "spellsGranted": [
+        {
+          "spellId": "spell_199",
+          "chargeCost": 1,
+          "requiresClassSpellList": true
+        },
+        {
+          "spellId": "spell_200",
+          "chargeCost": 2,
+          "fixedSaveDc": 15,
+          "requiresClassSpellList": true
+        }
+      ]
+    },
+    "descriptionRu": "Навершие этого чёрного адамантинового посоха выполнено в форме паука. Посох весит 6 фунтов. Вы должны быть настроены на посох, чтобы получить все его преимущества и накладывать заключённые в посохе заклинания. Посох можно использовать как боевой посох. Он причиняет дополнительный урон ядом 1к6 при попадании, когда используется как оружие. У посоха есть 10 зарядов, которые расходуются на применение заключённых в нём заклинаний. Когда посох находится в руке, вы можете действие наложить одно из следующих заклинаний, при условии, что оно есть списке заклинаний вашего класса: паук (1 заряд) или паутина (2 заряда, Сл спасбросков от заклинания 15). Для накладывания заклинаний не требуется никаких компонентов. Посох восстанавливает 1к6 + 4 израсходованных зарядов каждый день на закате. Если вы израсходовали последний заряд, бросьте к20. Если выпадет 1, посох будет уничтожен и рассыпается в пыль.",
+    "sourceBook": "MODULE"
+  },
+  {
+    "id": "power_gloves",
+    "nameRu": "Рукавицы силы огра",
+    "category": "wondrous",
+    "rarity": "uncommon",
+    "costGp": 0,
+    "weightLb": 0,
+    "requiresAttunement": true,
+    "isMagical": true,
+    "passiveBonuses": {
+      "setAbilityScore": {
+        "STR": 19
+      }
+    },
+    "descriptionRu": "Пока вы носите эти латные рукавицы, значение вашей Силы становится равным 19. Если ваша Сила 19 или выше, перчатки не производят никакого эффекта.",
+    "sourceBook": "MODULE"
+  },
+  {
+    "id": "striding_boots",
+    "nameRu": "Сапоги ходьбы и прыжков",
+    "category": "wondrous",
+    "rarity": "uncommon",
+    "costGp": 0,
+    "weightLb": 0,
+    "requiresAttunement": true,
+    "isMagical": true,
+    "passiveBonuses": {
+      "minWalkSpeed": 30,
+      "jumpMultiplier": 3
+    },
+    "descriptionRu": "раз, когда вы прыгаете, вы можете прыгнуть на расстояние, в три раза превосходящее дальность обычного прыжка. С",
+    "sourceBook": "MODULE"
+  },
+  {
+    "id": "scroll",
+    "nameRu": "Свиток заклинания",
+    "category": "scroll",
+    "rarity": "uncommon",
+    "costGp": 0,
+    "weightLb": 0,
+    "requiresAttunement": false,
+    "isMagical": true,
+    "descriptionRu": "Свиток заклинания содержит слова одного заклинания, записанные мистическим шифром. Если это заклинание есть в списке заклинаний вашего класса, то вы можете действием прочесть свиток и наложить заклинание без применения каких-либо из его компонентов. В противном случае, свиток вам непонятен. Если заклинание встречается в списке заклинаний вашего класса, но выше уровня, доступного вам для сотворения, вы должны совершить проверку своей базовой характеристики, чтобы определить, успешно ли вы сотворили заклинание. Сл равна 10 + уровень заклинания. При провале заклинание исчезает со свитка без какого-либо эффекта. После сотворения заклинания слова со свитка исчезают, а свиток рассыпается в пыль.",
+    "sourceBook": "MODULE"
+  }
+]

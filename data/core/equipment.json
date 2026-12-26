@@ -1,0 +1,2908 @@
+[
+  {
+    "id": "gear_1",
+    "nameRu": "Стёганный",
+    "category": "armor",
+    "rarity": "common",
+    "costGp": 5,
+    "weightLb": 8,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "armorData": {
+      "armorClassCategory": "light",
+      "baseAc": 11,
+      "stealthDisadvantage": true
+    },
+    "descriptionRu": "Стёганный · 5 зм · 11 + модификатор Лов · — · Помеха · 8 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_2",
+    "nameRu": "Кожаный",
+    "category": "armor",
+    "rarity": "common",
+    "costGp": 10,
+    "weightLb": 10,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "armorData": {
+      "armorClassCategory": "light",
+      "baseAc": 11,
+      "stealthDisadvantage": false
+    },
+    "descriptionRu": "Кожаный · 10 зм · 11 + модификатор Лов · — · — · 10 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_3",
+    "nameRu": "Проклёпанная кожа",
+    "category": "armor",
+    "rarity": "common",
+    "costGp": 45,
+    "weightLb": 13,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "armorData": {
+      "armorClassCategory": "light",
+      "baseAc": 12,
+      "stealthDisadvantage": false
+    },
+    "descriptionRu": "Проклёпанная кожа · 45 зм · 12 + модификатор Лов · — · — · 13 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_4",
+    "nameRu": "Шкурный",
+    "category": "armor",
+    "rarity": "common",
+    "costGp": 10,
+    "weightLb": 12,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "armorData": {
+      "armorClassCategory": "medium",
+      "baseAc": 12,
+      "dexCap": 2,
+      "stealthDisadvantage": false
+    },
+    "descriptionRu": "Шкурный · 10 зм · 12 + модификатор Лов (макс. 2) · — · — · 12 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_5",
+    "nameRu": "Кольчужная рубаха",
+    "category": "armor",
+    "rarity": "common",
+    "costGp": 50,
+    "weightLb": 20,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "armorData": {
+      "armorClassCategory": "medium",
+      "baseAc": 13,
+      "dexCap": 2,
+      "stealthDisadvantage": false
+    },
+    "descriptionRu": "Кольчужная рубаха · 50 зм · 13 + модификатор Лов (макс. 2) · — · — · 20 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_6",
+    "nameRu": "Чешуйчатый",
+    "category": "armor",
+    "rarity": "common",
+    "costGp": 50,
+    "weightLb": 45,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "armorData": {
+      "armorClassCategory": "medium",
+      "baseAc": 14,
+      "dexCap": 2,
+      "stealthDisadvantage": true
+    },
+    "descriptionRu": "Чешуйчатый · 50 зм · 14 + модификатор Лов (макс. 2) · — · Помеха · 45 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_7",
+    "nameRu": "Кираса",
+    "category": "armor",
+    "rarity": "common",
+    "costGp": 400,
+    "weightLb": 20,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "armorData": {
+      "armorClassCategory": "medium",
+      "baseAc": 14,
+      "dexCap": 2,
+      "stealthDisadvantage": false
+    },
+    "descriptionRu": "Кираса · 400 зм · 14 + модификатор Лов (макс. 2) · — · — · 20 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_8",
+    "nameRu": "Полулаты",
+    "category": "armor",
+    "rarity": "common",
+    "costGp": 750,
+    "weightLb": 40,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "armorData": {
+      "armorClassCategory": "medium",
+      "baseAc": 15,
+      "dexCap": 2,
+      "stealthDisadvantage": true
+    },
+    "descriptionRu": "Полулаты · 750 зм · 15 + модификатор Лов (макс. 2) · — · Помеха · 40 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_9",
+    "nameRu": "Колечный",
+    "category": "armor",
+    "rarity": "common",
+    "costGp": 30,
+    "weightLb": 40,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "armorData": {
+      "armorClassCategory": "heavy",
+      "baseAc": 14,
+      "dexCap": 0,
+      "stealthDisadvantage": true
+    },
+    "descriptionRu": "Колечный · 30 зм · 14 · — · Помеха · 40 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_10",
+    "nameRu": "Кольчуга",
+    "category": "armor",
+    "rarity": "common",
+    "costGp": 75,
+    "weightLb": 55,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "armorData": {
+      "armorClassCategory": "heavy",
+      "baseAc": 16,
+      "dexCap": 0,
+      "minStrength": 13,
+      "stealthDisadvantage": true
+    },
+    "descriptionRu": "Кольчуга · 75 зм · 16 · Сил 13 · Помеха · 55 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_11",
+    "nameRu": "Наборный",
+    "category": "armor",
+    "rarity": "common",
+    "costGp": 200,
+    "weightLb": 60,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "armorData": {
+      "armorClassCategory": "heavy",
+      "baseAc": 17,
+      "dexCap": 0,
+      "minStrength": 15,
+      "stealthDisadvantage": true
+    },
+    "descriptionRu": "Наборный · 200 зм · 17 · Сил 15 · Помеха · 60 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_12",
+    "nameRu": "Латы",
+    "category": "armor",
+    "rarity": "common",
+    "costGp": 1500,
+    "weightLb": 65,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "armorData": {
+      "armorClassCategory": "heavy",
+      "baseAc": 18,
+      "dexCap": 0,
+      "minStrength": 15,
+      "stealthDisadvantage": true
+    },
+    "descriptionRu": "Латы · 1 500 зм · 18 · Сил 15 · Помеха · 65 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_13",
+    "nameRu": "Щит",
+    "category": "shield",
+    "rarity": "common",
+    "costGp": 10,
+    "weightLb": 6,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "armorData": {
+      "armorClassCategory": "shield",
+      "baseAc": 2,
+      "dexCap": 0,
+      "stealthDisadvantage": false
+    },
+    "descriptionRu": "Щит · 10 зм · +2 · — · — · 6 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_14",
+    "nameRu": "Боевой посох",
+    "category": "weapon",
+    "rarity": "common",
+    "costGp": 0.2,
+    "weightLb": 4,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "weaponData": {
+      "proficiencyGroup": "simple_melee",
+      "damageDice": "1d6",
+      "versatileDice": "1d8",
+      "damageType": "bludgeoning",
+      "properties": [
+        "versatile"
+      ]
+    },
+    "descriptionRu": "Боевой посох · 2 см · 1к6 дробящий · 4 фнт. · Универсальное (1к8)",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_15",
+    "nameRu": "Булава",
+    "category": "weapon",
+    "rarity": "common",
+    "costGp": 5,
+    "weightLb": 4,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "weaponData": {
+      "proficiencyGroup": "simple_melee",
+      "damageDice": "1d6",
+      "damageType": "bludgeoning",
+      "properties": []
+    },
+    "descriptionRu": "Булава · 5 зм · 1к6 дробящий · 4 фнт. · —",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_16",
+    "nameRu": "Дубинка",
+    "category": "weapon",
+    "rarity": "common",
+    "costGp": 0.1,
+    "weightLb": 2,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "weaponData": {
+      "proficiencyGroup": "simple_melee",
+      "damageDice": "1d4",
+      "damageType": "bludgeoning",
+      "properties": [
+        "light"
+      ]
+    },
+    "descriptionRu": "Дубинка · 1 см · 1к4 дробящий · 2 фнт. · Лёгкое",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_17",
+    "nameRu": "Кинжал",
+    "category": "weapon",
+    "rarity": "common",
+    "costGp": 2,
+    "weightLb": 1,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "weaponData": {
+      "proficiencyGroup": "simple_melee",
+      "damageDice": "1d4",
+      "damageType": "piercing",
+      "properties": [
+        "finesse",
+        "light",
+        "thrown"
+      ],
+      "normalRangeFt": 20,
+      "maxRangeFt": 60
+    },
+    "descriptionRu": "Кинжал · 2 зм · 1к4 колющий · 1 фнт. · Лёгкое, метательное (дис. 20/60), фехтовальное",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_18",
+    "nameRu": "Копьё",
+    "category": "weapon",
+    "rarity": "common",
+    "costGp": 1,
+    "weightLb": 3,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "weaponData": {
+      "proficiencyGroup": "simple_melee",
+      "damageDice": "1d6",
+      "versatileDice": "1d8",
+      "damageType": "piercing",
+      "properties": [
+        "thrown",
+        "versatile"
+      ],
+      "normalRangeFt": 20,
+      "maxRangeFt": 60
+    },
+    "descriptionRu": "Копьё · 1 зм · 1к6 колющий · 3 фнт. · Метательное (дис. 20/60), универсальное (1к8)",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_19",
+    "nameRu": "Лёгкий молот",
+    "category": "weapon",
+    "rarity": "common",
+    "costGp": 2,
+    "weightLb": 2,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "weaponData": {
+      "proficiencyGroup": "simple_melee",
+      "damageDice": "1d4",
+      "damageType": "bludgeoning",
+      "properties": [
+        "light",
+        "thrown"
+      ],
+      "normalRangeFt": 20,
+      "maxRangeFt": 60
+    },
+    "descriptionRu": "Лёгкий молот · 2 зм · 1к4 дробящий · 2 фнт. · Лёгкое, метательное (дис. 20/60)",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_20",
+    "nameRu": "Метательное копьё",
+    "category": "weapon",
+    "rarity": "common",
+    "costGp": 0.5,
+    "weightLb": 2,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "weaponData": {
+      "proficiencyGroup": "simple_melee",
+      "damageDice": "1d6",
+      "damageType": "piercing",
+      "properties": [
+        "thrown"
+      ],
+      "normalRangeFt": 30,
+      "maxRangeFt": 120
+    },
+    "descriptionRu": "Метательное копьё · 5 см · 1к6 колющий · 2 фнт. · Метательное (дис. 30/120)",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_21",
+    "nameRu": "Палица",
+    "category": "weapon",
+    "rarity": "common",
+    "costGp": 0.2,
+    "weightLb": 10,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "weaponData": {
+      "proficiencyGroup": "simple_melee",
+      "damageDice": "1d8",
+      "damageType": "bludgeoning",
+      "properties": [
+        "two_handed"
+      ]
+    },
+    "descriptionRu": "Палица · 2 см · 1к8 дробящий · 10 фнт. · Двуручное",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_22",
+    "nameRu": "Ручной топор",
+    "category": "weapon",
+    "rarity": "common",
+    "costGp": 5,
+    "weightLb": 2,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "weaponData": {
+      "proficiencyGroup": "simple_melee",
+      "damageDice": "1d6",
+      "damageType": "slashing",
+      "properties": [
+        "light",
+        "thrown"
+      ],
+      "normalRangeFt": 20,
+      "maxRangeFt": 60
+    },
+    "descriptionRu": "Ручной топор · 5 зм · 1к6 рубящий · 2 фнт. · Лёгкое, метательное (дис. 20/60)",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_23",
+    "nameRu": "Серп",
+    "category": "weapon",
+    "rarity": "common",
+    "costGp": 1,
+    "weightLb": 2,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "weaponData": {
+      "proficiencyGroup": "simple_melee",
+      "damageDice": "1d4",
+      "damageType": "slashing",
+      "properties": [
+        "light"
+      ]
+    },
+    "descriptionRu": "Серп · 1 зм · 1к4 рубящий · 2 фнт. · Лёгкое",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_24",
+    "nameRu": "Арбалет, лёгкий",
+    "category": "weapon",
+    "rarity": "common",
+    "costGp": 25,
+    "weightLb": 5,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "weaponData": {
+      "proficiencyGroup": "simple_ranged",
+      "damageDice": "1d8",
+      "damageType": "piercing",
+      "properties": [
+        "ammunition",
+        "loading",
+        "two_handed"
+      ],
+      "normalRangeFt": 80,
+      "maxRangeFt": 320
+    },
+    "descriptionRu": "Арбалет, лёгкий · 25 зм · 1к8 колющий · 5 фнт. · Боеприпас (дис. 80/320), двуручное, перезарядка",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_25",
+    "nameRu": "Дротик",
+    "category": "weapon",
+    "rarity": "common",
+    "costGp": 0.05,
+    "weightLb": 1,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "weaponData": {
+      "proficiencyGroup": "simple_ranged",
+      "damageDice": "1d4",
+      "damageType": "piercing",
+      "properties": [
+        "finesse",
+        "thrown"
+      ],
+      "normalRangeFt": 20,
+      "maxRangeFt": 60
+    },
+    "descriptionRu": "Дротик · 5 мм · 1к4 колющий · 1/4 фнт. · Метательное (дис. 20/60), фехтовальное",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_26",
+    "nameRu": "Короткий лук",
+    "category": "weapon",
+    "rarity": "common",
+    "costGp": 25,
+    "weightLb": 2,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "weaponData": {
+      "proficiencyGroup": "simple_ranged",
+      "damageDice": "1d6",
+      "damageType": "piercing",
+      "properties": [
+        "ammunition",
+        "two_handed"
+      ],
+      "normalRangeFt": 80,
+      "maxRangeFt": 320
+    },
+    "descriptionRu": "Короткий лук · 25 зм · 1к6 колющий · 2 фнт. · Боеприпас (дис. 80/320), двуручное",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_27",
+    "nameRu": "Праща",
+    "category": "weapon",
+    "rarity": "common",
+    "costGp": 0.1,
+    "weightLb": 0,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "weaponData": {
+      "proficiencyGroup": "simple_ranged",
+      "damageDice": "1d4",
+      "damageType": "bludgeoning",
+      "properties": [
+        "ammunition"
+      ],
+      "normalRangeFt": 30,
+      "maxRangeFt": 120
+    },
+    "descriptionRu": "Праща · 1 см · 1к4 дробящий · — · Боеприпас (дис. 30/120)",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_28",
+    "nameRu": "Алебарда",
+    "category": "weapon",
+    "rarity": "common",
+    "costGp": 20,
+    "weightLb": 6,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "weaponData": {
+      "proficiencyGroup": "martial_melee",
+      "damageDice": "1d10",
+      "damageType": "slashing",
+      "properties": [
+        "heavy",
+        "reach",
+        "two_handed"
+      ]
+    },
+    "descriptionRu": "Алебарда · 20 зм · 1к10 рубящий · 6 фнт. · Двуручное, досягаемость, тяжёлое",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_29",
+    "nameRu": "Боевая кирка",
+    "category": "weapon",
+    "rarity": "common",
+    "costGp": 5,
+    "weightLb": 2,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "weaponData": {
+      "proficiencyGroup": "martial_melee",
+      "damageDice": "1d8",
+      "damageType": "piercing",
+      "properties": []
+    },
+    "descriptionRu": "Боевая кирка · 5 зм · 1к8 колющий · 2 фнт. · —",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_30",
+    "nameRu": "Боевой молот",
+    "category": "weapon",
+    "rarity": "common",
+    "costGp": 15,
+    "weightLb": 2,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "weaponData": {
+      "proficiencyGroup": "martial_melee",
+      "damageDice": "1d8",
+      "versatileDice": "1d10",
+      "damageType": "bludgeoning",
+      "properties": [
+        "versatile"
+      ]
+    },
+    "descriptionRu": "Боевой молот · 15 зм · 1к8 дробящий · 2 фнт. · Универсальное (1к10)",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_31",
+    "nameRu": "Боевой топор",
+    "category": "weapon",
+    "rarity": "common",
+    "costGp": 10,
+    "weightLb": 4,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "weaponData": {
+      "proficiencyGroup": "martial_melee",
+      "damageDice": "1d8",
+      "versatileDice": "1d10",
+      "damageType": "slashing",
+      "properties": [
+        "versatile"
+      ]
+    },
+    "descriptionRu": "Боевой топор · 10 зм · 1к8 рубящий · 4 фнт. · Универсальное (1к10)",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_32",
+    "nameRu": "Глефа",
+    "category": "weapon",
+    "rarity": "common",
+    "costGp": 20,
+    "weightLb": 6,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "weaponData": {
+      "proficiencyGroup": "martial_melee",
+      "damageDice": "1d10",
+      "damageType": "slashing",
+      "properties": [
+        "heavy",
+        "reach",
+        "two_handed"
+      ]
+    },
+    "descriptionRu": "Глефа · 20 зм · 1к10 рубящий · 6 фнт. · Двуручное, досягаемость, тяжёлое",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_33",
+    "nameRu": "Двуручный меч",
+    "category": "weapon",
+    "rarity": "common",
+    "costGp": 50,
+    "weightLb": 6,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "weaponData": {
+      "proficiencyGroup": "martial_melee",
+      "damageDice": "2d6",
+      "damageType": "slashing",
+      "properties": [
+        "heavy",
+        "two_handed"
+      ]
+    },
+    "descriptionRu": "Двуручный меч · 50 зм · 2к6 рубящий · 6 фнт. · Двуручное, тяжёлое",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_34",
+    "nameRu": "Длинное копьё",
+    "category": "weapon",
+    "rarity": "common",
+    "costGp": 10,
+    "weightLb": 6,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "weaponData": {
+      "proficiencyGroup": "martial_melee",
+      "damageDice": "1d12",
+      "damageType": "piercing",
+      "properties": [
+        "reach",
+        "special"
+      ]
+    },
+    "descriptionRu": "Длинное копьё · 10 зм · 1к12 колющий · 6 фнт. · Досягаемость, особое",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_35",
+    "nameRu": "Длинный меч",
+    "category": "weapon",
+    "rarity": "common",
+    "costGp": 15,
+    "weightLb": 3,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "weaponData": {
+      "proficiencyGroup": "martial_melee",
+      "damageDice": "1d8",
+      "versatileDice": "1d10",
+      "damageType": "slashing",
+      "properties": [
+        "versatile"
+      ]
+    },
+    "descriptionRu": "Длинный меч · 15 зм · 1к8 рубящий · 3 фнт. · Универсальное (1к10)",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_36",
+    "nameRu": "Кнут",
+    "category": "weapon",
+    "rarity": "common",
+    "costGp": 2,
+    "weightLb": 3,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "weaponData": {
+      "proficiencyGroup": "martial_melee",
+      "damageDice": "1d4",
+      "damageType": "slashing",
+      "properties": [
+        "finesse",
+        "reach"
+      ]
+    },
+    "descriptionRu": "Кнут · 2 зм · 1к4 рубящий · 3 фнт. · Досягаемость, фехтовальное",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_37",
+    "nameRu": "Короткий меч",
+    "category": "weapon",
+    "rarity": "common",
+    "costGp": 10,
+    "weightLb": 2,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "weaponData": {
+      "proficiencyGroup": "martial_melee",
+      "damageDice": "1d6",
+      "damageType": "piercing",
+      "properties": [
+        "finesse",
+        "light"
+      ]
+    },
+    "descriptionRu": "Короткий меч · 10 зм · 1к6 колющий · 2 фнт. · Лёгкое, фехтовальное",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_38",
+    "nameRu": "Молот",
+    "category": "weapon",
+    "rarity": "common",
+    "costGp": 10,
+    "weightLb": 10,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "weaponData": {
+      "proficiencyGroup": "martial_melee",
+      "damageDice": "2d6",
+      "damageType": "bludgeoning",
+      "properties": [
+        "heavy",
+        "two_handed"
+      ]
+    },
+    "descriptionRu": "Молот · 10 зм · 2к6 дробящий · 10 фнт. · Двуручное, тяжёлое",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_39",
+    "nameRu": "Моргенштерн",
+    "category": "weapon",
+    "rarity": "common",
+    "costGp": 15,
+    "weightLb": 4,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "weaponData": {
+      "proficiencyGroup": "martial_melee",
+      "damageDice": "1d8",
+      "damageType": "piercing",
+      "properties": []
+    },
+    "descriptionRu": "Моргенштерн · 15 зм · 1к8 колющий · 4 фнт. · —",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_40",
+    "nameRu": "Пика",
+    "category": "weapon",
+    "rarity": "common",
+    "costGp": 5,
+    "weightLb": 18,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "weaponData": {
+      "proficiencyGroup": "martial_melee",
+      "damageDice": "1d10",
+      "damageType": "piercing",
+      "properties": [
+        "heavy",
+        "reach",
+        "two_handed"
+      ]
+    },
+    "descriptionRu": "Пика · 5 зм · 1к10 колющий · 18 фнт. · Двуручное, досягаемость, тяжёлое",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_41",
+    "nameRu": "Рапира",
+    "category": "weapon",
+    "rarity": "common",
+    "costGp": 25,
+    "weightLb": 2,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "weaponData": {
+      "proficiencyGroup": "martial_melee",
+      "damageDice": "1d8",
+      "damageType": "piercing",
+      "properties": [
+        "finesse"
+      ]
+    },
+    "descriptionRu": "Рапира · 25 зм · 1к8 колющий · 2 фнт. · Фехтовальное",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_42",
+    "nameRu": "Секира",
+    "category": "weapon",
+    "rarity": "common",
+    "costGp": 30,
+    "weightLb": 7,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "weaponData": {
+      "proficiencyGroup": "martial_melee",
+      "damageDice": "1d12",
+      "damageType": "slashing",
+      "properties": [
+        "heavy",
+        "two_handed"
+      ]
+    },
+    "descriptionRu": "Секира · 30 зм · 1к12 рубящий · 7 фнт. · Двуручное, тяжёлое",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_43",
+    "nameRu": "Скимитар",
+    "category": "weapon",
+    "rarity": "common",
+    "costGp": 25,
+    "weightLb": 3,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "weaponData": {
+      "proficiencyGroup": "martial_melee",
+      "damageDice": "1d6",
+      "damageType": "slashing",
+      "properties": [
+        "finesse",
+        "light"
+      ]
+    },
+    "descriptionRu": "Скимитар · 25 зм · 1к6 рубящий · 3 фнт. · Лёгкое, фехтовальное",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_44",
+    "nameRu": "Трезубец",
+    "category": "weapon",
+    "rarity": "common",
+    "costGp": 5,
+    "weightLb": 4,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "weaponData": {
+      "proficiencyGroup": "martial_melee",
+      "damageDice": "1d6",
+      "versatileDice": "1d8",
+      "damageType": "piercing",
+      "properties": [
+        "thrown",
+        "versatile"
+      ],
+      "normalRangeFt": 20,
+      "maxRangeFt": 60
+    },
+    "descriptionRu": "Трезубец · 5 зм · 1к6 колющий · 4 фнт. · Метательное (дис. 20/60), универсальное (1к8)",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_45",
+    "nameRu": "Цеп",
+    "category": "weapon",
+    "rarity": "common",
+    "costGp": 10,
+    "weightLb": 2,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "weaponData": {
+      "proficiencyGroup": "martial_melee",
+      "damageDice": "1d8",
+      "damageType": "bludgeoning",
+      "properties": []
+    },
+    "descriptionRu": "Цеп · 10 зм · 1к8 дробящий · 2 фнт. · —",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_46",
+    "nameRu": "Арбалет, ручной",
+    "category": "weapon",
+    "rarity": "common",
+    "costGp": 75,
+    "weightLb": 3,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "weaponData": {
+      "proficiencyGroup": "martial_ranged",
+      "damageDice": "1d6",
+      "damageType": "piercing",
+      "properties": [
+        "ammunition",
+        "light",
+        "loading"
+      ],
+      "normalRangeFt": 30,
+      "maxRangeFt": 120
+    },
+    "descriptionRu": "Арбалет, ручной · 75 зм · 1к6 колющий · 3 фнт. · Боеприпас (дис. 30/120), лёгкое, перезарядка",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_47",
+    "nameRu": "Арбалет, тяжёлый",
+    "category": "weapon",
+    "rarity": "common",
+    "costGp": 50,
+    "weightLb": 18,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "weaponData": {
+      "proficiencyGroup": "martial_ranged",
+      "damageDice": "1d10",
+      "damageType": "piercing",
+      "properties": [
+        "ammunition",
+        "heavy",
+        "loading",
+        "two_handed"
+      ],
+      "normalRangeFt": 100,
+      "maxRangeFt": 400
+    },
+    "descriptionRu": "Арбалет, тяжёлый · 50 зм · 1к10 колющий · 18 фнт. · Боеприпас (дис. 100/400), двуручное, перезарядка, тяжёлое",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_48",
+    "nameRu": "Длинный лук",
+    "category": "weapon",
+    "rarity": "common",
+    "costGp": 50,
+    "weightLb": 2,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "weaponData": {
+      "proficiencyGroup": "martial_ranged",
+      "damageDice": "1d8",
+      "damageType": "piercing",
+      "properties": [
+        "ammunition",
+        "heavy",
+        "two_handed"
+      ],
+      "normalRangeFt": 150,
+      "maxRangeFt": 600
+    },
+    "descriptionRu": "Длинный лук · 50 зм · 1к8 колющий · 2 фнт. · Боеприпас (дис. 150/600), двуручное, тяжёлое",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_49",
+    "nameRu": "Духовая трубка",
+    "category": "weapon",
+    "rarity": "common",
+    "costGp": 10,
+    "weightLb": 1,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "weaponData": {
+      "proficiencyGroup": "martial_ranged",
+      "damageDice": "1",
+      "damageType": "piercing",
+      "properties": [
+        "ammunition",
+        "loading"
+      ],
+      "normalRangeFt": 25,
+      "maxRangeFt": 100
+    },
+    "descriptionRu": "Духовая трубка · 10 зм · 1 колющий · 1 фнт. · Боеприпас (дис. 25/100), перезарядка",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_50",
+    "nameRu": "Сеть",
+    "category": "weapon",
+    "rarity": "common",
+    "costGp": 1,
+    "weightLb": 3,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "weaponData": {
+      "proficiencyGroup": "martial_ranged",
+      "damageDice": "0",
+      "damageType": "bludgeoning",
+      "properties": [
+        "special",
+        "thrown"
+      ],
+      "normalRangeFt": 5,
+      "maxRangeFt": 15
+    },
+    "descriptionRu": "Сеть · 1 зм · — · 3 фнт. · Метательное (дис. 5/15), особое",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_51",
+    "nameRu": "Абак",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 2,
+    "weightLb": 2,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Абак · 2 зм · 2 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_52",
+    "nameRu": "Алхимический огонь (фляга)",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 50,
+    "weightLb": 1,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Алхимический огонь (фляга) · 50 зм · 1 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_53",
+    "nameRu": "Блок и лебёдка",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 1,
+    "weightLb": 5,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Блок и лебёдка · 1 зм · 5 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_54",
+    "nameRu": "Арбалетные болты (20)",
+    "category": "ammunition",
+    "rarity": "common",
+    "costGp": 1,
+    "weightLb": 1.5,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Арбалетные болты (20) · 1 зм · 1,5 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_55",
+    "nameRu": "Иглы для трубки (50)",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 1,
+    "weightLb": 1,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Иглы для трубки (50) · 1 зм · 1 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_56",
+    "nameRu": "Снаряды для пращи (20)",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 0.04,
+    "weightLb": 1.5,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Снаряды для пращи (20) · 4 мм · 1,5 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_57",
+    "nameRu": "Стрелы (20)",
+    "category": "ammunition",
+    "rarity": "common",
+    "costGp": 1,
+    "weightLb": 1,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Стрелы (20) · 1 зм · 1 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_58",
+    "nameRu": "Бочка",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 2,
+    "weightLb": 70,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Бочка · 2 зм · 70 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_59",
+    "nameRu": "Бумага (один лист)",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 0.2,
+    "weightLb": 0,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Бумага (один лист) · 2 см · —",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_60",
+    "nameRu": "Бурдюк",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 0.2,
+    "weightLb": 5,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Бурдюк · 2 см · 5 фнт. (полн.)",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_61",
+    "nameRu": "Бутылка, стеклянная",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 2,
+    "weightLb": 2,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Бутылка, стеклянная · 2 зм · 2 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_62",
+    "nameRu": "Ведро",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 0.05,
+    "weightLb": 2,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Ведро · 5 мм · 2 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_63",
+    "nameRu": "Верёвка пеньковая (50 футов)",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 1,
+    "weightLb": 10,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Верёвка пеньковая (50 футов) · 1 зм · 10 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_64",
+    "nameRu": "Верёвка, шёлковая (50 футов)",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 10,
+    "weightLb": 5,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Верёвка, шёлковая (50 футов) · 10 зм · 5 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_65",
+    "nameRu": "Весы, торговые",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 5,
+    "weightLb": 3,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Весы, торговые · 5 зм · 3 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_66",
+    "nameRu": "Воск",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 0.5,
+    "weightLb": 0,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Воск · 5 см · —",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_67",
+    "nameRu": "Горшок, железный",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 2,
+    "weightLb": 10,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Горшок, железный · 2 зм · 10 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_68",
+    "nameRu": "Духи (флакон)",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 5,
+    "weightLb": 0,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Духи (флакон) · 5 зм · —",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_69",
+    "nameRu": "Замок",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 10,
+    "weightLb": 1,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Замок · 10 зм · 1 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_70",
+    "nameRu": "Зелье лечения",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 50,
+    "weightLb": 1,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Зелье лечения · 50 зм · 1/2 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_71",
+    "nameRu": "Зеркало, стальное",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 5,
+    "weightLb": 1,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Зеркало, стальное · 5 зм · 1/2 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_72",
+    "nameRu": "Калтропы (20 штук в сумке)",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 1,
+    "weightLb": 2,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Калтропы (20 штук в сумке) · 1 зм · 2 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_73",
+    "nameRu": "Кандалы",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 2,
+    "weightLb": 6,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Кандалы · 2 зм · 6 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_74",
+    "nameRu": "Кирка, горняцкая",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 2,
+    "weightLb": 10,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Кирка, горняцкая · 2 зм · 10 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_75",
+    "nameRu": "Кислота (флакон)",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 25,
+    "weightLb": 1,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Кислота (флакон) · 25 зм · 1 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_76",
+    "nameRu": "Книга",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 25,
+    "weightLb": 5,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Книга · 25 зм · 5 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_77",
+    "nameRu": "Книга заклинаний",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 50,
+    "weightLb": 3,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Книга заклинаний · 50 зм · 3 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_78",
+    "nameRu": "Колокольчик",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 1,
+    "weightLb": 0,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Колокольчик · 1 зм · —",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_79",
+    "nameRu": "Колчан",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 1,
+    "weightLb": 1,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Колчан · 1 зм · 1 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_80",
+    "nameRu": "Кольцо-печатка",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 5,
+    "weightLb": 0,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Кольцо-печатка · 5 зм · —",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_81",
+    "nameRu": "Комплект для лазания",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 25,
+    "weightLb": 12,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Комплект для лазания · 25 зм · 12 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_82",
+    "nameRu": "Комплект для рыбалки",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 1,
+    "weightLb": 4,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Комплект для рыбалки · 1 зм · 4 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_83",
+    "nameRu": "Комплект целителя",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 5,
+    "weightLb": 3,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Комплект целителя · 5 зм · 3 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_84",
+    "nameRu": "Контейнер для арбалетных болтов",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 1,
+    "weightLb": 1,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Контейнер для арбалетных болтов · 1 зм · 1 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_85",
+    "nameRu": "Контейнер для карт и свитков",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 1,
+    "weightLb": 1,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Контейнер для карт и свитков · 1 зм · 1 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_86",
+    "nameRu": "Корзина",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 0.4,
+    "weightLb": 2,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Корзина · 4 см · 2 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_87",
+    "nameRu": "Кошель",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 0.5,
+    "weightLb": 1,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Кошель · 5 см · 1 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_88",
+    "nameRu": "Крюк-кошка",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 2,
+    "weightLb": 4,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Крюк-кошка · 2 зм · 4 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_89",
+    "nameRu": "Кувшин или графин",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 0.02,
+    "weightLb": 4,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Кувшин или графин · 2 мм · 4 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_90",
+    "nameRu": "Лампа",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 0.5,
+    "weightLb": 1,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Лампа · 5 см · 1 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_91",
+    "nameRu": "Лестница (10 футов)",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 0.1,
+    "weightLb": 25,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Лестница (10 футов) · 1 см · 25 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_92",
+    "nameRu": "Ломик",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 2,
+    "weightLb": 5,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Ломик · 2 зм · 5 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_93",
+    "nameRu": "Лопата",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 2,
+    "weightLb": 5,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Лопата · 2 зм · 5 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_94",
+    "nameRu": "Волшебная палочка",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 10,
+    "weightLb": 1,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Волшебная палочка · 10 зм · 1 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_95",
+    "nameRu": "Жезл",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 10,
+    "weightLb": 2,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Жезл · 10 зм · 2 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_96",
+    "nameRu": "Кристалл",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 10,
+    "weightLb": 1,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Кристалл · 10 зм · 1 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_97",
+    "nameRu": "Посох",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 5,
+    "weightLb": 4,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Посох · 5 зм · 4 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_98",
+    "nameRu": "Сфера",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 20,
+    "weightLb": 3,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Сфера · 20 зм · 3 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_99",
+    "nameRu": "Масло (фляга)",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 0.1,
+    "weightLb": 1,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Масло (фляга) · 1 см · 1 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_100",
+    "nameRu": "Мел (1 кусочек)",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 0.01,
+    "weightLb": 0,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Мел (1 кусочек) · 1 мм · —",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_101",
+    "nameRu": "Металлические шарики (1 000 шт. в сумке)",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 1,
+    "weightLb": 2,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Металлические шарики (1 000 шт. в сумке) · 1 зм · 2 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_102",
+    "nameRu": "Мешок",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 0.01,
+    "weightLb": 1,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Мешок · 1 мм · 1/2 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_103",
+    "nameRu": "Мешочек с компонентами",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 25,
+    "weightLb": 2,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Мешочек с компонентами · 25 зм · 2 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_104",
+    "nameRu": "Молот, кузнечный",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 2,
+    "weightLb": 10,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Молот, кузнечный · 2 зм · 10 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_105",
+    "nameRu": "Молоток",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 1,
+    "weightLb": 3,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Молоток · 1 зм · 3 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_106",
+    "nameRu": "Мыло",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 0.02,
+    "weightLb": 0,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Мыло · 2 мм · —",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_107",
+    "nameRu": "Одежда, дорожная",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 2,
+    "weightLb": 4,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Одежда, дорожная · 2 зм · 4 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_108",
+    "nameRu": "Одежда, костюм",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 5,
+    "weightLb": 4,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Одежда, костюм · 5 зм · 4 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_109",
+    "nameRu": "Одежда, обычная",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 0.5,
+    "weightLb": 3,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Одежда, обычная · 5 см · 3 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_110",
+    "nameRu": "Одежда, отличная",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 15,
+    "weightLb": 6,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Одежда, отличная · 15 зм · 6 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_111",
+    "nameRu": "Одеяло",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 0.5,
+    "weightLb": 3,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Одеяло · 5 см · 3 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_112",
+    "nameRu": "Охотничий капкан",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 5,
+    "weightLb": 25,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Охотничий капкан · 5 зм · 25 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_113",
+    "nameRu": "Палатка, двухместная",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 2,
+    "weightLb": 20,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Палатка, двухместная · 2 зм · 20 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_114",
+    "nameRu": "Пергамент (один лист)",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 0.1,
+    "weightLb": 0,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Пергамент (один лист) · 1 см · —",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_115",
+    "nameRu": "Песочные часы",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 25,
+    "weightLb": 1,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Песочные часы · 25 зм · 1 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_116",
+    "nameRu": "Писчее перо",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 0.02,
+    "weightLb": 0,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Писчее перо · 2 мм · —",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_117",
+    "nameRu": "Подзорная труба",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 1,
+    "weightLb": 1,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Подзорная труба · 1,000 зм · 1 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_118",
+    "nameRu": "Противоядие (флакон)",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 50,
+    "weightLb": 0,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Противоядие (флакон) · 50 зм · —",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_119",
+    "nameRu": "Рационы (1 день)",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 0.5,
+    "weightLb": 2,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Рационы (1 день) · 5 см · 2 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_120",
+    "nameRu": "Рюкзак",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 2,
+    "weightLb": 5,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Рюкзак · 2 зм · 5 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_121",
+    "nameRu": "Ряса",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 1,
+    "weightLb": 4,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Ряса · 1 зм · 4 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_122",
+    "nameRu": "Свеча",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 0.01,
+    "weightLb": 0,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Свеча · 1 мм · —",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_123",
+    "nameRu": "Святая вода (фляга)",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 25,
+    "weightLb": 1,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Святая вода (фляга) · 25 зм · 1 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_124",
+    "nameRu": "Амулет",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 5,
+    "weightLb": 1,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Амулет · 5 зм · 1 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_125",
+    "nameRu": "Реликварий",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 5,
+    "weightLb": 2,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Реликварий · 5 зм · 2 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_126",
+    "nameRu": "Эмблема",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 5,
+    "weightLb": 0,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Эмблема · 5 зм · —",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_127",
+    "nameRu": "Сигнальный свисток",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 0.05,
+    "weightLb": 0,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Сигнальный свисток · 5 мм · —",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_128",
+    "nameRu": "Спальник",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 1,
+    "weightLb": 7,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Спальник · 1 зм · 7 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_129",
+    "nameRu": "Столовый набор",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 0.2,
+    "weightLb": 1,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Столовый набор · 2 см · 1 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_130",
+    "nameRu": "Сундук",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 5,
+    "weightLb": 25,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Сундук · 5 зм · 25 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_131",
+    "nameRu": "Таран, портативный",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 4,
+    "weightLb": 35,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Таран, портативный · 4 зм · 35 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_132",
+    "nameRu": "Точильный камень",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 0.01,
+    "weightLb": 1,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Точильный камень · 1 мм · 1 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_133",
+    "nameRu": "Трутница",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 0.5,
+    "weightLb": 1,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Трутница · 5 см · 1 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_134",
+    "nameRu": "Увеличительное стекло",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 100,
+    "weightLb": 0,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Увеличительное стекло · 100 зм · —",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_135",
+    "nameRu": "Факел",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 0.01,
+    "weightLb": 1,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Факел · 1 мм · 1 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_136",
+    "nameRu": "Флакон",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 1,
+    "weightLb": 0,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Флакон · 1 зм · —",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_137",
+    "nameRu": "Фляга или большая кружка",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 0.02,
+    "weightLb": 1,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Фляга или большая кружка · 2 мм · 1 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_138",
+    "nameRu": "Веточка омелы",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 1,
+    "weightLb": 0,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Веточка омелы · 1 зм · —",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_139",
+    "nameRu": "Деревянный посох",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 5,
+    "weightLb": 4,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Деревянный посох · 5 зм · 4 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_140",
+    "nameRu": "Тисовая палочка",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 10,
+    "weightLb": 1,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Тисовая палочка · 10 зм · 1 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_141",
+    "nameRu": "Тотем",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 1,
+    "weightLb": 0,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Тотем · 1 зм · —",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_142",
+    "nameRu": "Фонарь, закрытый",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 5,
+    "weightLb": 2,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Фонарь, закрытый · 5 зм · 2 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_143",
+    "nameRu": "Фонарь, направленный",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 10,
+    "weightLb": 2,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Фонарь, направленный · 10 зм · 2 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_144",
+    "nameRu": "Цепь (10 футов)",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 5,
+    "weightLb": 10,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Цепь (10 футов) · 5 зм · 10 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_145",
+    "nameRu": "Чернила (бутылочка 30 грамм)",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 10,
+    "weightLb": 0,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Чернила (бутылочка 30 грамм) · 10 зм · —",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_146",
+    "nameRu": "Шест (10 футов)",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 0.05,
+    "weightLb": 7,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Шест (10 футов) · 5 мм · 7 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_147",
+    "nameRu": "Шипы, железные (10)",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 1,
+    "weightLb": 5,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Шипы, железные (10) · 1 зм · 5 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_148",
+    "nameRu": "Шлямбур",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 0.05,
+    "weightLb": 1,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Шлямбур · 5 мм · 1/4 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_149",
+    "nameRu": "Яд, простой (флакон)",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 100,
+    "weightLb": 0,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Яд, простой (флакон) · 100 зм · —",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_150",
+    "nameRu": "Воровские инструменты",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 25,
+    "weightLb": 1,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Воровские инструменты · 25 зм · 1 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_151",
+    "nameRu": "Драконьи шахматы",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 1,
+    "weightLb": 0,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Драконьи шахматы · 1 зм · ½ фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_152",
+    "nameRu": "Карты",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 0.5,
+    "weightLb": 0,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Карты · 5 см · —",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_153",
+    "nameRu": "Кости",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 0.1,
+    "weightLb": 0,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Кости · 1 см · —",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_154",
+    "nameRu": "Ставка трех драконов",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 1,
+    "weightLb": 0,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Ставка трех драконов · 1 зм · —",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_155",
+    "nameRu": "Инструменты навигатора",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 25,
+    "weightLb": 2,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Инструменты навигатора · 25 зм · 2 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_156",
+    "nameRu": "Инструменты отравителя",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 50,
+    "weightLb": 2,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Инструменты отравителя · 50 зм · 2 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_157",
+    "nameRu": "Инструменты алхимика",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 50,
+    "weightLb": 8,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Инструменты алхимика · 50 зм · 8 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_158",
+    "nameRu": "Инструменты гончара",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 10,
+    "weightLb": 3,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Инструменты гончара · 10 зм · 3 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_159",
+    "nameRu": "Инструменты жестянщика",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 50,
+    "weightLb": 10,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Инструменты жестянщика · 50 зм · 10 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_160",
+    "nameRu": "Инструменты каллиграфа",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 10,
+    "weightLb": 5,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Инструменты каллиграфа · 10 зм · 5 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_161",
+    "nameRu": "Инструменты каменщика",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 10,
+    "weightLb": 8,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Инструменты каменщика · 10 зм · 8 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_162",
+    "nameRu": "Инструменты картографа",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 15,
+    "weightLb": 6,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Инструменты картографа · 15 зм · 6 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_163",
+    "nameRu": "Инструменты кожевника",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 5,
+    "weightLb": 5,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Инструменты кожевника · 5 зм · 5 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_164",
+    "nameRu": "Инструменты кузнеца",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 20,
+    "weightLb": 8,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Инструменты кузнеца · 20 зм · 8 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_165",
+    "nameRu": "Инструменты пивовара",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 20,
+    "weightLb": 9,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Инструменты пивовара · 20 зм · 9 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_166",
+    "nameRu": "Инструменты плотника",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 8,
+    "weightLb": 6,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Инструменты плотника · 8 зм · 6 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_167",
+    "nameRu": "Инструменты повара",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 1,
+    "weightLb": 8,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Инструменты повара · 1 зм · 8 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_168",
+    "nameRu": "Инструменты резчика по дереву",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 1,
+    "weightLb": 5,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Инструменты резчика по дереву · 1 зм · 5 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_169",
+    "nameRu": "Инструменты сапожника",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 5,
+    "weightLb": 5,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Инструменты сапожника · 5 зм · 5 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_170",
+    "nameRu": "Инструменты стеклодува",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 30,
+    "weightLb": 5,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Инструменты стеклодува · 30 зм · 5 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_171",
+    "nameRu": "Инструменты ткача",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 1,
+    "weightLb": 5,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Инструменты ткача · 1 зм · 5 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_172",
+    "nameRu": "Инструменты художника",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 10,
+    "weightLb": 5,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Инструменты художника · 10 зм · 5 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_173",
+    "nameRu": "Инструменты ювелира",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 25,
+    "weightLb": 2,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Инструменты ювелира · 25 зм · 2 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_174",
+    "nameRu": "Барабан",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 6,
+    "weightLb": 3,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Барабан · 6 зм · 3 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_175",
+    "nameRu": "Виола",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 30,
+    "weightLb": 1,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Виола · 30 зм · 1 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_176",
+    "nameRu": "Волынка",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 30,
+    "weightLb": 6,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Волынка · 30 зм · 6 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_177",
+    "nameRu": "Лира",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 30,
+    "weightLb": 2,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Лира · 30 зм · 2 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_178",
+    "nameRu": "Лютня",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 35,
+    "weightLb": 2,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Лютня · 35 зм · 2 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_179",
+    "nameRu": "Рожок",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 3,
+    "weightLb": 2,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Рожок · 3 зм · 2 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_180",
+    "nameRu": "Свирель",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 12,
+    "weightLb": 2,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Свирель · 12 зм · 2 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_181",
+    "nameRu": "Флейта",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 2,
+    "weightLb": 1,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Флейта · 2 зм · 1 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_182",
+    "nameRu": "Цимбалы",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 25,
+    "weightLb": 10,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Цимбалы · 25 зм · 10 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_183",
+    "nameRu": "Шалмей",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 2,
+    "weightLb": 1,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Шалмей · 2 зм · 1 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_184",
+    "nameRu": "Набор для грима",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 25,
+    "weightLb": 3,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Набор для грима · 25 зм · 3 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_185",
+    "nameRu": "Набор для фальсификации",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 15,
+    "weightLb": 5,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Набор для фальсификации · 15 зм · 5 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_186",
+    "nameRu": "Набор травника",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 5,
+    "weightLb": 3,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Набор травника · 5 зм · 3 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_187",
+    "nameRu": "Карета",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 250,
+    "weightLb": 100,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Карета · 250 зм · 100 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_188",
+    "nameRu": "Коляска",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 100,
+    "weightLb": 600,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Коляска · 100 зм · 600 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_189",
+    "nameRu": "Конюшня (в день)",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 0.5,
+    "weightLb": 0,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Конюшня (в день) · 5 см · —",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_190",
+    "nameRu": "Корм (в день)",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 0.05,
+    "weightLb": 10,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Корм (в день) · 5 мм · 10 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_191",
+    "nameRu": "Сани",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 20,
+    "weightLb": 300,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Сани · 20 зм · 300 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_192",
+    "nameRu": "Седельные сумки",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 4,
+    "weightLb": 8,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Седельные сумки · 4 зм · 8 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_193",
+    "nameRu": "Военное",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 20,
+    "weightLb": 30,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Военное · 20 зм · 30 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_194",
+    "nameRu": "Грузовое",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 5,
+    "weightLb": 15,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Грузовое · 5 зм · 15 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_195",
+    "nameRu": "Ездовое",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 10,
+    "weightLb": 25,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Ездовое · 10 зм · 25 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_196",
+    "nameRu": "Экзотическое",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 60,
+    "weightLb": 40,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Экзотическое · 60 зм · 40 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_197",
+    "nameRu": "Телега",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 15,
+    "weightLb": 200,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Телега · 15 зм · 200 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_198",
+    "nameRu": "Упряжь и уздечка",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 2,
+    "weightLb": 1,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Упряжь и уздечка · 2 зм · 1 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "gear_199",
+    "nameRu": "Фургон",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 35,
+    "weightLb": 400,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Фургон · 35 зм · 400 фнт.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "pack_200",
+    "nameRu": "Набор артиста",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 40,
+    "weightLb": 0,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Включает рюкзак, спальник, 2 костюма, 5 свечек, рационы на 5 дней, бурдюк и набор для грима.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "pack_201",
+    "nameRu": "Набор взломщика",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 16,
+    "weightLb": 0,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Включает рюкзак, сумку с 1 000 металлических шариков, 10 футов лески, колокольчик, 5 свечек, ломик, молоток, 10 шлямбуров, закрытый фонарь, 2 фляги масла, рационы на 5 дней, трутницу и бурдюк. В набор также входит 50-футовая пеньковая верёвка, закреплённая сбоку.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "pack_202",
+    "nameRu": "Набор дипломата",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 39,
+    "weightLb": 0,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Включает сундук, 2 контейнера для карт и свитков, комплект отличной одежды, бутылочку чернил, писчее перо, лампу, 2 фляги масла, 5 листов бумаги, флакон духов, воск и мыло.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "pack_203",
+    "nameRu": "Набор исследователя подземелий",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 12,
+    "weightLb": 0,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Включает рюкзак, ломик, молоток, 10 шлямбуров, 10 факелов, трутницу, рационы на 10 дней и бурдюк. В набор также входит 50-футовая пеньковая верёвка, закреплённая сбоку.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "pack_204",
+    "nameRu": "Набор путешественника",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 10,
+    "weightLb": 0,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Включает рюкзак, спальник, столовый набор, трутницу, 10 факелов, рационы на 10 дней и бурдюк. В набор также входит 50-футовая пеньковая верёвка, закреплённая сбоку.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "pack_205",
+    "nameRu": "Набор священника",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 19,
+    "weightLb": 0,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Включает рюкзак, одеяло, 10 свечек, трутницу, коробку для пожертвований, 2 упаковки благовоний, кадило, облачение, рационы на 2 дня и бурдюк.",
+    "sourceBook": "PHB"
+  },
+  {
+    "id": "pack_206",
+    "nameRu": "Набор учёного",
+    "category": "gear",
+    "rarity": "common",
+    "costGp": 40,
+    "weightLb": 0,
+    "requiresAttunement": false,
+    "isMagical": false,
+    "descriptionRu": "Включает рюкзак, научную книгу, бутылочку чернил, писчее перо, 10 листов пергамента, небольшую сумочку с песком и небольшой нож.",
+    "sourceBook": "PHB"
+  }
+]

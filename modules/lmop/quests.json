@@ -1,0 +1,274 @@
+[
+  {
+    "id": "q_meet_in_phandalin",
+    "chapterNumber": 1,
+    "titleRu": "Встретимся в Фандалине",
+    "isMainQuest": true,
+    "descriptionRu": "Доставьте повозку Эльмару Бартену.",
+    "stages": [
+      {
+        "stageId": "active",
+        "summaryRu": "Встретимся в Фандалине",
+        "objectiveRu": "Доставьте повозку Эльмару Бартену."
+      },
+      {
+        "stageId": "complete",
+        "summaryRu": "Выполнено",
+        "objectiveRu": "Задание завершено"
+      }
+    ],
+    "rewards": {
+      "xp": 0,
+      "goldGp": 0
+    }
+  },
+  {
+    "id": "q_cragmaw_hideout",
+    "chapterNumber": 1,
+    "titleRu": "По следам гоблинов",
+    "isMainQuest": true,
+    "descriptionRu": "Освободите Сильдара и победите вожака.",
+    "stages": [
+      {
+        "stageId": "active",
+        "summaryRu": "По следам гоблинов",
+        "objectiveRu": "Освободите Сильдара и победите вожака."
+      },
+      {
+        "stageId": "complete",
+        "summaryRu": "Выполнено",
+        "objectiveRu": "Задание завершено"
+      }
+    ],
+    "rewards": {
+      "xp": 275,
+      "milestoneId": "level_2",
+      "goldGp": 0
+    }
+  },
+  {
+    "id": "q_redbrand_menace",
+    "chapterNumber": 2,
+    "titleRu": "Алые плащи",
+    "isMainQuest": true,
+    "descriptionRu": "Прогоните банду из поместья.",
+    "stages": [
+      {
+        "stageId": "active",
+        "summaryRu": "Алые плащи",
+        "objectiveRu": "Прогоните банду из поместья."
+      },
+      {
+        "stageId": "complete",
+        "summaryRu": "Выполнено",
+        "objectiveRu": "Задание завершено"
+      }
+    ],
+    "rewards": {
+      "xp": 0,
+      "milestoneId": "level_3",
+      "goldGp": 0
+    }
+  },
+  {
+    "id": "q_lionshield_cargo",
+    "chapterNumber": 1,
+    "titleRu": "Синий лев",
+    "isMainQuest": false,
+    "descriptionRu": "Верните припасы Линен.",
+    "stages": [
+      {
+        "stageId": "active",
+        "summaryRu": "Синий лев",
+        "objectiveRu": "Верните припасы Линен."
+      },
+      {
+        "stageId": "complete",
+        "summaryRu": "Выполнено",
+        "objectiveRu": "Задание завершено"
+      }
+    ],
+    "rewards": {
+      "xp": 0,
+      "goldGp": 50
+    }
+  },
+  {
+    "id": "q_missing_wizard",
+    "chapterNumber": 2,
+    "titleRu": "Пропавший волшебник",
+    "isMainQuest": false,
+    "descriptionRu": "Выясните судьбу агента Альянса.",
+    "stages": [
+      {
+        "stageId": "active",
+        "summaryRu": "Пропавший волшебник",
+        "objectiveRu": "Выясните судьбу агента Альянса."
+      },
+      {
+        "stageId": "complete",
+        "summaryRu": "Выполнено",
+        "objectiveRu": "Задание завершено"
+      }
+    ],
+    "rewards": {
+      "xp": 0,
+      "goldGp": 200,
+      "factionRepDelta": {
+        "alliance": 25
+      }
+    }
+  },
+  {
+    "id": "q_banshee_bargain",
+    "chapterNumber": 2,
+    "titleRu": "Сделка с баньши",
+    "isMainQuest": false,
+    "descriptionRu": "Спросите о книге Боуджентла.",
+    "stages": [
+      {
+        "stageId": "active",
+        "summaryRu": "Сделка с баньши",
+        "objectiveRu": "Спросите о книге Боуджентла."
+      },
+      {
+        "stageId": "complete",
+        "summaryRu": "Выполнено",
+        "objectiveRu": "Задание завершено"
+      }
+    ],
+    "rewards": {
+      "xp": 200,
+      "goldGp": 0,
+      "factionRepDelta": {
+        "harpers": 25
+      }
+    }
+  },
+  {
+    "id": "q_old_owl_trouble",
+    "chapterNumber": 2,
+    "titleRu": "Мертвецы у колодца",
+    "isMainQuest": false,
+    "descriptionRu": "Узнайте, кто тревожит могилы.",
+    "stages": [
+      {
+        "stageId": "active",
+        "summaryRu": "Мертвецы у колодца",
+        "objectiveRu": "Узнайте, кто тревожит могилы."
+      },
+      {
+        "stageId": "complete",
+        "summaryRu": "Выполнено",
+        "objectiveRu": "Задание завершено"
+      }
+    ],
+    "rewards": {
+      "xp": 200,
+      "goldGp": 0,
+      "factionRepDelta": {
+        "gauntlet": 25
+      }
+    }
+  },
+  {
+    "id": "q_orcs_wyvern_tor",
+    "chapterNumber": 2,
+    "titleRu": "Охота на орков",
+    "isMainQuest": false,
+    "descriptionRu": "Освободите тракт от налётов.",
+    "stages": [
+      {
+        "stageId": "active",
+        "summaryRu": "Охота на орков",
+        "objectiveRu": "Освободите тракт от налётов."
+      },
+      {
+        "stageId": "complete",
+        "summaryRu": "Выполнено",
+        "objectiveRu": "Задание завершено"
+      }
+    ],
+    "rewards": {
+      "xp": 0,
+      "goldGp": 100
+    }
+  },
+  {
+    "id": "q_thundertree_ruins",
+    "chapterNumber": 3,
+    "titleRu": "В тени башни",
+    "isMainQuest": false,
+    "descriptionRu": "Помогите друиду изгнать дракона.",
+    "stages": [
+      {
+        "stageId": "active",
+        "summaryRu": "В тени башни",
+        "objectiveRu": "Помогите друиду изгнать дракона."
+      },
+      {
+        "stageId": "complete",
+        "summaryRu": "Выполнено",
+        "objectiveRu": "Задание завершено"
+      }
+    ],
+    "rewards": {
+      "xp": 200,
+      "goldGp": 0,
+      "factionRepDelta": {
+        "enclave": 25
+      }
+    }
+  },
+  {
+    "id": "q_cragmaw_castle",
+    "chapterNumber": 3,
+    "titleRu": "Пропавший дварф",
+    "isMainQuest": true,
+    "descriptionRu": "Найдите Гандрена и его карту.",
+    "stages": [
+      {
+        "stageId": "active",
+        "summaryRu": "Пропавший дварф",
+        "objectiveRu": "Найдите Гандрена и его карту."
+      },
+      {
+        "stageId": "complete",
+        "summaryRu": "Выполнено",
+        "objectiveRu": "Задание завершено"
+      }
+    ],
+    "rewards": {
+      "xp": 0,
+      "milestoneId": "level_4",
+      "goldGp": 500,
+      "factionRepDelta": {
+        "alliance": 25
+      }
+    }
+  },
+  {
+    "id": "q_wave_echo_cave",
+    "chapterNumber": 4,
+    "titleRu": "Сердце рудника",
+    "isMainQuest": true,
+    "descriptionRu": "Освободите шахту и вернитесь в город.",
+    "stages": [
+      {
+        "stageId": "active",
+        "summaryRu": "Сердце рудника",
+        "objectiveRu": "Освободите шахту и вернитесь в город."
+      },
+      {
+        "stageId": "complete",
+        "summaryRu": "Выполнено",
+        "objectiveRu": "Задание завершено"
+      }
+    ],
+    "rewards": {
+      "xp": 0,
+      "milestoneId": "level_5",
+      "goldGp": 0
+    }
+  }
+]

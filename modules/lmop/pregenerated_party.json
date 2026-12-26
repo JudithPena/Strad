@@ -1,0 +1,993 @@
+[
+  {
+    "id": "thorgrim",
+    "name": "Торгрим Железнобород",
+    "isProtagonist": false,
+    "controlMode": "player_full",
+    "isPregen": true,
+    "pregenId": "thorgrim",
+    "raceId": "dwarf",
+    "subraceId": "hill",
+    "backgroundId": "soldier",
+    "alignment": "NG",
+    "size": "medium",
+    "classes": [
+      {
+        "classId": "cleric",
+        "subclassId": "life_domain",
+        "level": 1
+      }
+    ],
+    "totalLevel": 1,
+    "xp": 0,
+    "proficiencyBonus": 2,
+    "inspiration": false,
+    "abilities": {
+      "STR": 14,
+      "DEX": 8,
+      "CON": 15,
+      "INT": 10,
+      "WIS": 16,
+      "CHA": 12
+    },
+    "savingThrowProficiencies": [
+      "WIS",
+      "CHA"
+    ],
+    "skillProficiencies": {
+      "athletics": 1,
+      "acrobatics": 0,
+      "sleight_of_hand": 0,
+      "stealth": 0,
+      "arcana": 0,
+      "history": 0,
+      "investigation": 0,
+      "nature": 0,
+      "religion": 1,
+      "animal_handling": 0,
+      "insight": 0,
+      "medicine": 1,
+      "perception": 0,
+      "survival": 0,
+      "deception": 0,
+      "intimidation": 1,
+      "performance": 0,
+      "persuasion": 0
+    },
+    "armorProficiencies": [
+      "light",
+      "medium",
+      "shield",
+      "heavy"
+    ],
+    "weaponProficiencies": [
+      "simple"
+    ],
+    "toolProficiencies": [],
+    "languages": [
+      "Общий",
+      "Дварфский"
+    ],
+    "maxHp": 11,
+    "currentHp": 11,
+    "tempHp": 0,
+    "hitDice": [
+      {
+        "dieSize": 8,
+        "total": 1,
+        "remaining": 1
+      }
+    ],
+    "deathSaves": {
+      "successes": 0,
+      "failures": 0,
+      "stabilized": false
+    },
+    "acBaseFormula": "armor",
+    "calculatedAc": 18,
+    "initiativeBonus": -1,
+    "speed": {
+      "walk": 25
+    },
+    "senses": {
+      "darkvision": 60,
+      "passivePerception": 13
+    },
+    "damageResistances": [
+      {
+        "type": "poison"
+      }
+    ],
+    "damageImmunities": [],
+    "damageVulnerabilities": [],
+    "conditionImmunities": [],
+    "conditions": [],
+    "exhaustionLevel": 0,
+    "madness": [],
+    "featureIds": [
+      "cleric_1",
+      "dwarf",
+      "life_domain"
+    ],
+    "featIds": [],
+    "resources": [],
+    "spellcasting": {
+      "spellcastingAbility": "WIS",
+      "spellSaveDc": 13,
+      "spellAttackBonus": 5,
+      "knownCantripIds": [
+        "spell_285",
+        "spell_344",
+        "spell_352"
+      ],
+      "knownSpellIds": [],
+      "preparedSpellIds": [
+        "spell_150",
+        "spell_356",
+        "spell_331",
+        "spell_167"
+      ],
+      "alwaysPreparedSpellIds": [
+        "spell_9",
+        "spell_117"
+      ],
+      "slots": [
+        {
+          "level": 1,
+          "max": 2,
+          "current": 2
+        }
+      ]
+    },
+    "inventory": [
+      {
+        "instanceId": "thorgrim_0",
+        "templateId": "gear_30",
+        "nameRu": "Боевой молот",
+        "quantity": 1,
+        "isIdentified": true,
+        "isAttuned": false
+      },
+      {
+        "instanceId": "thorgrim_1",
+        "templateId": "gear_22",
+        "nameRu": "Ручной топор",
+        "quantity": 1,
+        "isIdentified": true,
+        "isAttuned": false
+      },
+      {
+        "instanceId": "thorgrim_2",
+        "templateId": "gear_10",
+        "nameRu": "Кольчуга",
+        "quantity": 1,
+        "isIdentified": true,
+        "isAttuned": false
+      },
+      {
+        "instanceId": "thorgrim_3",
+        "templateId": "gear_13",
+        "nameRu": "Щит",
+        "quantity": 1,
+        "isIdentified": true,
+        "isAttuned": false
+      },
+      {
+        "instanceId": "thorgrim_4",
+        "templateId": "gear_124",
+        "nameRu": "Амулет",
+        "quantity": 1,
+        "isIdentified": true,
+        "isAttuned": false
+      },
+      {
+        "instanceId": "thorgrim_5",
+        "templateId": "pack_205",
+        "nameRu": "Набор священника",
+        "quantity": 1,
+        "isIdentified": true,
+        "isAttuned": false
+      }
+    ],
+    "equipped": {
+      "mainHand": "thorgrim_0",
+      "armor": "thorgrim_2",
+      "shield": "thorgrim_3"
+    },
+    "attunedItemInstanceIds": [],
+    "currency": {
+      "cp": 0,
+      "sp": 0,
+      "ep": 0,
+      "gp": 10,
+      "pp": 0
+    },
+    "personality": {
+      "traits": [],
+      "ideals": [],
+      "bonds": [],
+      "flaws": [],
+      "backstorySummary": "",
+      "campaignHook": "Двоюродный брат Гандрена Роксикера. Поклялся защитить семейное дело и узнать правду о судьбе Пакта Фанделвера.",
+      "voiceStyleHintForAi": "степенный, ворчливо-заботливый, ссылается на честь клана и милость Морадина."
+    },
+    "moduleExtensions": {
+      "campaignHook": "Двоюродный брат Гандрена Роксикера. Поклялся защитить семейное дело и узнать правду о судьбе Пакта Фанделвера."
+    }
+  },
+  {
+    "id": "roland",
+    "name": "Роланд Вейл",
+    "isProtagonist": false,
+    "controlMode": "player_full",
+    "isPregen": true,
+    "pregenId": "roland",
+    "raceId": "human",
+    "subraceId": "standard",
+    "backgroundId": "folk_hero",
+    "alignment": "LG",
+    "size": "medium",
+    "classes": [
+      {
+        "classId": "fighter",
+        "level": 1
+      }
+    ],
+    "totalLevel": 1,
+    "xp": 0,
+    "proficiencyBonus": 2,
+    "inspiration": false,
+    "abilities": {
+      "STR": 14,
+      "DEX": 16,
+      "CON": 14,
+      "INT": 10,
+      "WIS": 12,
+      "CHA": 10
+    },
+    "savingThrowProficiencies": [
+      "STR",
+      "CON"
+    ],
+    "skillProficiencies": {
+      "athletics": 1,
+      "acrobatics": 0,
+      "sleight_of_hand": 0,
+      "stealth": 0,
+      "arcana": 0,
+      "history": 0,
+      "investigation": 0,
+      "nature": 0,
+      "religion": 0,
+      "animal_handling": 1,
+      "insight": 0,
+      "medicine": 0,
+      "perception": 1,
+      "survival": 1,
+      "deception": 0,
+      "intimidation": 0,
+      "performance": 0,
+      "persuasion": 0
+    },
+    "armorProficiencies": [
+      "light",
+      "medium",
+      "shield",
+      "heavy"
+    ],
+    "weaponProficiencies": [
+      "simple",
+      "martial"
+    ],
+    "toolProficiencies": [],
+    "languages": [
+      "Общий"
+    ],
+    "maxHp": 12,
+    "currentHp": 12,
+    "tempHp": 0,
+    "hitDice": [
+      {
+        "dieSize": 10,
+        "total": 1,
+        "remaining": 1
+      }
+    ],
+    "deathSaves": {
+      "successes": 0,
+      "failures": 0,
+      "stabilized": false
+    },
+    "acBaseFormula": "armor",
+    "calculatedAc": 14,
+    "initiativeBonus": 3,
+    "speed": {
+      "walk": 30
+    },
+    "senses": {
+      "passivePerception": 13
+    },
+    "damageResistances": [],
+    "damageImmunities": [],
+    "damageVulnerabilities": [],
+    "conditionImmunities": [],
+    "conditions": [],
+    "exhaustionLevel": 0,
+    "madness": [],
+    "featureIds": [
+      "fighter_1",
+      "human",
+      "archery"
+    ],
+    "featIds": [],
+    "resources": [
+      {
+        "id": "second_wind",
+        "nameRu": "Второе дыхание",
+        "current": 1,
+        "max": 1,
+        "rechargeOn": "short_rest",
+        "sourceFeatureId": "fighter_1"
+      }
+    ],
+    "spellcasting": {
+      "knownCantripIds": [],
+      "knownSpellIds": [],
+      "preparedSpellIds": [],
+      "alwaysPreparedSpellIds": [],
+      "slots": []
+    },
+    "inventory": [
+      {
+        "instanceId": "roland_0",
+        "templateId": "gear_48",
+        "nameRu": "Длинный лук",
+        "quantity": 1,
+        "isIdentified": true,
+        "isAttuned": false
+      },
+      {
+        "instanceId": "roland_1",
+        "templateId": "gear_33",
+        "nameRu": "Двуручный меч",
+        "quantity": 1,
+        "isIdentified": true,
+        "isAttuned": false
+      },
+      {
+        "instanceId": "roland_2",
+        "templateId": "gear_2",
+        "nameRu": "Кожаный",
+        "quantity": 1,
+        "isIdentified": true,
+        "isAttuned": false
+      },
+      {
+        "instanceId": "roland_3",
+        "templateId": "gear_57",
+        "nameRu": "Стрелы (20)",
+        "quantity": 20,
+        "isIdentified": true,
+        "isAttuned": false
+      },
+      {
+        "instanceId": "roland_4",
+        "templateId": "pack_204",
+        "nameRu": "Набор путешественника",
+        "quantity": 1,
+        "isIdentified": true,
+        "isAttuned": false
+      }
+    ],
+    "equipped": {
+      "mainHand": "roland_0",
+      "armor": "roland_2"
+    },
+    "attunedItemInstanceIds": [],
+    "currency": {
+      "cp": 0,
+      "sp": 0,
+      "ep": 0,
+      "gp": 10,
+      "pp": 0
+    },
+    "personality": {
+      "traits": [],
+      "ideals": [],
+      "bonds": [],
+      "flaws": [],
+      "backstorySummary": "",
+      "campaignHook": "Семья бежала из Громодеревья тридцать лет назад после извержения горы Хотноу. Мечтает вернуть родовую землю и прогнать оттуда чудовищ.",
+      "voiceStyleHintForAi": "прямодушный, практичный защитник простых людей, терпеть не может бандитов и задир."
+    },
+    "moduleExtensions": {
+      "campaignHook": "Семья бежала из Громодеревья тридцать лет назад после извержения горы Хотноу. Мечтает вернуть родовую землю и прогнать оттуда чудовищ."
+    }
+  },
+  {
+    "id": "gareth",
+    "name": "Гарет Олдертон",
+    "isProtagonist": false,
+    "controlMode": "player_full",
+    "isPregen": true,
+    "pregenId": "gareth",
+    "raceId": "human",
+    "subraceId": "standard",
+    "backgroundId": "noble",
+    "alignment": "LN",
+    "size": "medium",
+    "classes": [
+      {
+        "classId": "fighter",
+        "level": 1
+      }
+    ],
+    "totalLevel": 1,
+    "xp": 0,
+    "proficiencyBonus": 2,
+    "inspiration": false,
+    "abilities": {
+      "STR": 16,
+      "DEX": 9,
+      "CON": 15,
+      "INT": 11,
+      "WIS": 13,
+      "CHA": 14
+    },
+    "savingThrowProficiencies": [
+      "STR",
+      "CON"
+    ],
+    "skillProficiencies": {
+      "athletics": 1,
+      "acrobatics": 0,
+      "sleight_of_hand": 0,
+      "stealth": 0,
+      "arcana": 0,
+      "history": 1,
+      "investigation": 0,
+      "nature": 0,
+      "religion": 0,
+      "animal_handling": 0,
+      "insight": 0,
+      "medicine": 0,
+      "perception": 0,
+      "survival": 0,
+      "deception": 0,
+      "intimidation": 1,
+      "performance": 0,
+      "persuasion": 1
+    },
+    "armorProficiencies": [
+      "light",
+      "medium",
+      "shield",
+      "heavy"
+    ],
+    "weaponProficiencies": [
+      "simple",
+      "martial"
+    ],
+    "toolProficiencies": [],
+    "languages": [
+      "Общий"
+    ],
+    "maxHp": 12,
+    "currentHp": 12,
+    "tempHp": 0,
+    "hitDice": [
+      {
+        "dieSize": 10,
+        "total": 1,
+        "remaining": 1
+      }
+    ],
+    "deathSaves": {
+      "successes": 0,
+      "failures": 0,
+      "stabilized": false
+    },
+    "acBaseFormula": "armor",
+    "calculatedAc": 17,
+    "initiativeBonus": -1,
+    "speed": {
+      "walk": 30
+    },
+    "senses": {
+      "passivePerception": 11
+    },
+    "damageResistances": [],
+    "damageImmunities": [],
+    "damageVulnerabilities": [],
+    "conditionImmunities": [],
+    "conditions": [],
+    "exhaustionLevel": 0,
+    "madness": [],
+    "featureIds": [
+      "fighter_1",
+      "human",
+      "defense"
+    ],
+    "featIds": [],
+    "resources": [
+      {
+        "id": "second_wind",
+        "nameRu": "Второе дыхание",
+        "current": 1,
+        "max": 1,
+        "rechargeOn": "short_rest",
+        "sourceFeatureId": "fighter_1"
+      }
+    ],
+    "spellcasting": {
+      "knownCantripIds": [],
+      "knownSpellIds": [],
+      "preparedSpellIds": [],
+      "alwaysPreparedSpellIds": [],
+      "slots": []
+    },
+    "inventory": [
+      {
+        "instanceId": "gareth_0",
+        "templateId": "gear_42",
+        "nameRu": "Секира",
+        "quantity": 1,
+        "isIdentified": true,
+        "isAttuned": false
+      },
+      {
+        "instanceId": "gareth_1",
+        "templateId": "gear_20",
+        "nameRu": "Метательное копьё",
+        "quantity": 3,
+        "isIdentified": true,
+        "isAttuned": false
+      },
+      {
+        "instanceId": "gareth_2",
+        "templateId": "gear_10",
+        "nameRu": "Кольчуга",
+        "quantity": 1,
+        "isIdentified": true,
+        "isAttuned": false
+      },
+      {
+        "instanceId": "gareth_3",
+        "templateId": "gear_80",
+        "nameRu": "Кольцо-печатка",
+        "quantity": 1,
+        "isIdentified": true,
+        "isAttuned": false
+      },
+      {
+        "instanceId": "gareth_4",
+        "templateId": "gear_110",
+        "nameRu": "Одежда, отличная",
+        "quantity": 1,
+        "isIdentified": true,
+        "isAttuned": false
+      }
+    ],
+    "equipped": {
+      "mainHand": "gareth_0",
+      "armor": "gareth_2"
+    },
+    "attunedItemInstanceIds": [],
+    "currency": {
+      "cp": 0,
+      "sp": 0,
+      "ep": 0,
+      "gp": 10,
+      "pp": 0
+    },
+    "personality": {
+      "traits": [],
+      "ideals": [],
+      "bonds": [],
+      "flaws": [],
+      "backstorySummary": "",
+      "campaignHook": "Потомок знатного рода, вложившегося в Фандалин поколения назад. Стремится очистить разрушенное поместье Тресендаров и восстановить доброе имя семьи в союзе с Альянсом Лордов.",
+      "voiceStyleHintForAi": "благородный, сдержанный, ценит порядок, этикет и данное слово."
+    },
+    "moduleExtensions": {
+      "campaignHook": "Потомок знатного рода, вложившегося в Фандалин поколения назад. Стремится очистить разрушенное поместье Тресендаров и восстановить доброе имя семьи в союзе с Альянсом Лордов."
+    }
+  },
+  {
+    "id": "milo",
+    "name": "Мило Тёрни",
+    "isProtagonist": false,
+    "controlMode": "player_full",
+    "isPregen": true,
+    "pregenId": "milo",
+    "raceId": "halfling",
+    "subraceId": "lightfoot",
+    "backgroundId": "criminal",
+    "alignment": "CN",
+    "size": "small",
+    "classes": [
+      {
+        "classId": "rogue",
+        "level": 1
+      }
+    ],
+    "totalLevel": 1,
+    "xp": 0,
+    "proficiencyBonus": 2,
+    "inspiration": false,
+    "abilities": {
+      "STR": 8,
+      "DEX": 16,
+      "CON": 12,
+      "INT": 13,
+      "WIS": 10,
+      "CHA": 16
+    },
+    "savingThrowProficiencies": [
+      "DEX",
+      "INT"
+    ],
+    "skillProficiencies": {
+      "athletics": 0,
+      "acrobatics": 1,
+      "sleight_of_hand": 1,
+      "stealth": 2,
+      "arcana": 0,
+      "history": 0,
+      "investigation": 1,
+      "nature": 0,
+      "religion": 0,
+      "animal_handling": 0,
+      "insight": 0,
+      "medicine": 0,
+      "perception": 1,
+      "survival": 0,
+      "deception": 1,
+      "intimidation": 0,
+      "performance": 0,
+      "persuasion": 0
+    },
+    "armorProficiencies": [
+      "light"
+    ],
+    "weaponProficiencies": [
+      "simple"
+    ],
+    "toolProficiencies": [
+      "Воровские инструменты"
+    ],
+    "languages": [
+      "Общий",
+      "Полуросликов"
+    ],
+    "maxHp": 9,
+    "currentHp": 9,
+    "tempHp": 0,
+    "hitDice": [
+      {
+        "dieSize": 8,
+        "total": 1,
+        "remaining": 1
+      }
+    ],
+    "deathSaves": {
+      "successes": 0,
+      "failures": 0,
+      "stabilized": false
+    },
+    "acBaseFormula": "armor",
+    "calculatedAc": 14,
+    "initiativeBonus": 3,
+    "speed": {
+      "walk": 25
+    },
+    "senses": {
+      "passivePerception": 12
+    },
+    "damageResistances": [],
+    "damageImmunities": [],
+    "damageVulnerabilities": [],
+    "conditionImmunities": [],
+    "conditions": [],
+    "exhaustionLevel": 0,
+    "madness": [],
+    "featureIds": [
+      "rogue_1",
+      "halfling",
+      "sneak_attack",
+      "lucky",
+      "tools_expertise"
+    ],
+    "featIds": [],
+    "resources": [],
+    "spellcasting": {
+      "knownCantripIds": [],
+      "knownSpellIds": [],
+      "preparedSpellIds": [],
+      "alwaysPreparedSpellIds": [],
+      "slots": []
+    },
+    "inventory": [
+      {
+        "instanceId": "milo_0",
+        "templateId": "gear_37",
+        "nameRu": "Короткий меч",
+        "quantity": 1,
+        "isIdentified": true,
+        "isAttuned": false
+      },
+      {
+        "instanceId": "milo_1",
+        "templateId": "gear_26",
+        "nameRu": "Короткий лук",
+        "quantity": 1,
+        "isIdentified": true,
+        "isAttuned": false
+      },
+      {
+        "instanceId": "milo_2",
+        "templateId": "gear_17",
+        "nameRu": "Кинжал",
+        "quantity": 2,
+        "isIdentified": true,
+        "isAttuned": false
+      },
+      {
+        "instanceId": "milo_3",
+        "templateId": "gear_2",
+        "nameRu": "Кожаный",
+        "quantity": 1,
+        "isIdentified": true,
+        "isAttuned": false
+      },
+      {
+        "instanceId": "milo_4",
+        "templateId": "gear_150",
+        "nameRu": "Воровские инструменты",
+        "quantity": 1,
+        "isIdentified": true,
+        "isAttuned": false
+      },
+      {
+        "instanceId": "milo_5",
+        "templateId": "pack_201",
+        "nameRu": "Набор взломщика",
+        "quantity": 1,
+        "isIdentified": true,
+        "isAttuned": false
+      },
+      {
+        "instanceId": "milo_6",
+        "templateId": "gear_57",
+        "nameRu": "Стрелы (20)",
+        "quantity": 20,
+        "isIdentified": true,
+        "isAttuned": false
+      }
+    ],
+    "equipped": {
+      "mainHand": "milo_0",
+      "armor": "milo_3"
+    },
+    "attunedItemInstanceIds": [],
+    "currency": {
+      "cp": 0,
+      "sp": 0,
+      "ep": 0,
+      "gp": 10,
+      "pp": 0
+    },
+    "personality": {
+      "traits": [],
+      "ideals": [],
+      "bonds": [],
+      "flaws": [],
+      "backstorySummary": "",
+      "campaignHook": "Бывший мелкий подельник Красноклеймённых. Ушёл из шайки после того, как их лидер Стеклянный Посох предал его и чуть не подставил под виселицу. Знает уличные повадки банды и жаждет рассчитаться.",
+      "voiceStyleHintForAi": "язвительный, остроумный, подозрительный к страже и бандитам, всегда проверяет замки и карманы."
+    },
+    "moduleExtensions": {
+      "campaignHook": "Бывший мелкий подельник Красноклеймённых. Ушёл из шайки после того, как их лидер Стеклянный Посох предал его и чуть не подставил под виселицу. Знает уличные повадки банды и жаждет рассчитаться."
+    }
+  },
+  {
+    "id": "aelarion",
+    "name": "Аэларион Сильверлиф",
+    "isProtagonist": false,
+    "controlMode": "player_full",
+    "isPregen": true,
+    "pregenId": "aelarion",
+    "raceId": "elf",
+    "subraceId": "high",
+    "backgroundId": "acolyte",
+    "alignment": "CG",
+    "size": "medium",
+    "classes": [
+      {
+        "classId": "wizard",
+        "level": 1
+      }
+    ],
+    "totalLevel": 1,
+    "xp": 0,
+    "proficiencyBonus": 2,
+    "inspiration": false,
+    "abilities": {
+      "STR": 10,
+      "DEX": 15,
+      "CON": 14,
+      "INT": 16,
+      "WIS": 12,
+      "CHA": 8
+    },
+    "savingThrowProficiencies": [
+      "INT",
+      "WIS"
+    ],
+    "skillProficiencies": {
+      "athletics": 0,
+      "acrobatics": 0,
+      "sleight_of_hand": 0,
+      "stealth": 0,
+      "arcana": 1,
+      "history": 1,
+      "investigation": 0,
+      "nature": 0,
+      "religion": 1,
+      "animal_handling": 0,
+      "insight": 1,
+      "medicine": 0,
+      "perception": 1,
+      "survival": 0,
+      "deception": 0,
+      "intimidation": 0,
+      "performance": 0,
+      "persuasion": 0
+    },
+    "armorProficiencies": [],
+    "weaponProficiencies": [
+      "simple"
+    ],
+    "toolProficiencies": [],
+    "languages": [
+      "Общий",
+      "Эльфийский"
+    ],
+    "maxHp": 8,
+    "currentHp": 8,
+    "tempHp": 0,
+    "hitDice": [
+      {
+        "dieSize": 6,
+        "total": 1,
+        "remaining": 1
+      }
+    ],
+    "deathSaves": {
+      "successes": 0,
+      "failures": 0,
+      "stabilized": false
+    },
+    "acBaseFormula": "unarmored",
+    "calculatedAc": 12,
+    "initiativeBonus": 2,
+    "speed": {
+      "walk": 30
+    },
+    "senses": {
+      "darkvision": 60,
+      "passivePerception": 13
+    },
+    "damageResistances": [],
+    "damageImmunities": [],
+    "damageVulnerabilities": [],
+    "conditionImmunities": [],
+    "conditions": [],
+    "exhaustionLevel": 0,
+    "madness": [],
+    "featureIds": [
+      "wizard_1",
+      "elf"
+    ],
+    "featIds": [],
+    "resources": [],
+    "spellcasting": {
+      "spellcastingAbility": "INT",
+      "spellSaveDc": 13,
+      "spellAttackBonus": 5,
+      "knownCantripIds": [
+        "spell_121",
+        "spell_176",
+        "spell_281",
+        "spell_26"
+      ],
+      "knownSpellIds": [
+        "spell_27",
+        "spell_60",
+        "spell_175",
+        "spell_341",
+        "spell_167",
+        "spell_355"
+      ],
+      "preparedSpellIds": [
+        "spell_27",
+        "spell_175",
+        "spell_341",
+        "spell_355"
+      ],
+      "alwaysPreparedSpellIds": [],
+      "slots": [
+        {
+          "level": 1,
+          "max": 2,
+          "current": 2
+        }
+      ]
+    },
+    "inventory": [
+      {
+        "instanceId": "aelarion_0",
+        "templateId": "gear_37",
+        "nameRu": "Короткий меч",
+        "quantity": 1,
+        "isIdentified": true,
+        "isAttuned": false
+      },
+      {
+        "instanceId": "aelarion_1",
+        "templateId": "gear_14",
+        "nameRu": "Боевой посох",
+        "quantity": 1,
+        "isIdentified": true,
+        "isAttuned": false
+      },
+      {
+        "instanceId": "aelarion_2",
+        "templateId": "gear_96",
+        "nameRu": "Кристалл",
+        "quantity": 1,
+        "isIdentified": true,
+        "isAttuned": false
+      },
+      {
+        "instanceId": "aelarion_3",
+        "templateId": "gear_77",
+        "nameRu": "Книга заклинаний",
+        "quantity": 1,
+        "isIdentified": true,
+        "isAttuned": false
+      },
+      {
+        "instanceId": "aelarion_4",
+        "templateId": "pack_206",
+        "nameRu": "Набор учёного",
+        "quantity": 1,
+        "isIdentified": true,
+        "isAttuned": false
+      }
+    ],
+    "equipped": {
+      "mainHand": "aelarion_0"
+    },
+    "attunedItemInstanceIds": [],
+    "currency": {
+      "cp": 0,
+      "sp": 0,
+      "ep": 0,
+      "gp": 10,
+      "pp": 0
+    },
+    "personality": {
+      "traits": [],
+      "ideals": [],
+      "bonds": [],
+      "flaws": [],
+      "backstorySummary": "",
+      "campaignHook": "Получил вещие сны о забытой святыне магии — Кузнице Заклинаний в горах близ Фандалина. Хочет исследовать древнее чудо раньше, чем до него доберутся тёмные силы.",
+      "voiceStyleHintForAi": "эрудированный, любопытный, порой рассеянный, очарован рунами и историей Пакта Фанделвера."
+    },
+    "moduleExtensions": {
+      "campaignHook": "Получил вещие сны о забытой святыне магии — Кузнице Заклинаний в горах близ Фандалина. Хочет исследовать древнее чудо раньше, чем до него доберутся тёмные силы."
+    }
+  }
+]

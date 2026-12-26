@@ -1,0 +1,507 @@
+{
+  "npcs": [
+    {
+      "id": "toblen",
+      "nameRu": "Тоблен Стоунхилл",
+      "titleOrRoleRu": "Хозяин двора",
+      "raceRu": "Человек",
+      "alignment": "N",
+      "homeLocationId": "phandalin",
+      "homeRoomId": "town_1",
+      "initialDisposition": "neutral",
+      "personalitySummaryRu": "Хозяин двора ценит услуги",
+      "speechStyleRu": "Немногословно",
+      "dialogueTopics": [
+        {
+          "topicId": "inn",
+          "requiredFlags": [
+            "inn"
+          ],
+          "infoRu": "Владелец постоялого двора указывает на восток. «В поместье засели эти красные плащи»."
+        }
+      ]
+    },
+    {
+      "id": "barthen",
+      "nameRu": "Эльмар Бартен",
+      "titleOrRoleRu": "Торговец",
+      "raceRu": "Человек",
+      "alignment": "N",
+      "homeLocationId": "phandalin",
+      "homeRoomId": "town_2",
+      "initialDisposition": "neutral",
+      "personalitySummaryRu": "Торговец ценит долг",
+      "speechStyleRu": "Без обиняков",
+      "dialogueTopics": [
+        {
+          "topicId": "wagon",
+          "requiredFlags": [
+            "wagon"
+          ],
+          "infoRu": "«Десять золотых на брата, как договаривались!»"
+        }
+      ],
+      "shopInventoryId": "barthen"
+    },
+    {
+      "id": "linene",
+      "nameRu": "Линен Грейвинд",
+      "titleOrRoleRu": "Оружейница",
+      "raceRu": "Человек",
+      "alignment": "N",
+      "homeLocationId": "phandalin",
+      "homeRoomId": "town_3",
+      "initialDisposition": "neutral",
+      "personalitySummaryRu": "Оружейница ценит честность",
+      "speechStyleRu": "Образно",
+      "dialogueTopics": [
+        {
+          "topicId": "lion",
+          "requiredFlags": [
+            "lion"
+          ],
+          "infoRu": "Линен прячет клеймо под прилавок. «Это вам за помощь»."
+        }
+      ],
+      "shopInventoryId": "linene"
+    },
+    {
+      "id": "halia",
+      "nameRu": "Халия Торнтон",
+      "titleOrRoleRu": "Глава биржи",
+      "raceRu": "Человек",
+      "alignment": "N",
+      "factionId": "zhentarim",
+      "homeLocationId": "phandalin",
+      "homeRoomId": "town_4",
+      "initialDisposition": "neutral",
+      "personalitySummaryRu": "Глава биржи ценит влияние",
+      "speechStyleRu": "Осторожно",
+      "dialogueTopics": [
+        {
+          "topicId": "offer",
+          "requiredFlags": [
+            "offer"
+          ],
+          "infoRu": "«Достаньте мне переписку главаря»."
+        },
+        {
+          "topicId": "letters",
+          "requiredFlags": [
+            "letters"
+          ],
+          "infoRu": "Халия пересчитывает сто монет."
+        }
+      ]
+    },
+    {
+      "id": "daran",
+      "nameRu": "Даран Эдермат",
+      "titleOrRoleRu": "Ветеран",
+      "raceRu": "Человек",
+      "alignment": "N",
+      "factionId": "gauntlet",
+      "homeLocationId": "phandalin",
+      "homeRoomId": "town_5",
+      "initialDisposition": "neutral",
+      "personalitySummaryRu": "Ветеран ценит услуги",
+      "speechStyleRu": "Немногословно",
+      "dialogueTopics": [
+        {
+          "topicId": "orchard",
+          "requiredFlags": [
+            "orchard"
+          ],
+          "infoRu": "Даран видел огни у Колодца Старой Совы."
+        }
+      ]
+    },
+    {
+      "id": "garaele",
+      "nameRu": "Сестра Гараэль",
+      "titleOrRoleRu": "Жрица",
+      "raceRu": "Человек",
+      "alignment": "N",
+      "factionId": "harpers",
+      "homeLocationId": "phandalin",
+      "homeRoomId": "town_6",
+      "initialDisposition": "neutral",
+      "personalitySummaryRu": "Жрица ценит долг",
+      "speechStyleRu": "Без обиняков",
+      "dialogueTopics": [
+        {
+          "topicId": "comb",
+          "requiredFlags": [
+            "comb"
+          ],
+          "infoRu": "Сестра Гараэль просит разыскать баньши Агату."
+        }
+      ]
+    },
+    {
+      "id": "harbin",
+      "nameRu": "Харбин Вестер",
+      "titleOrRoleRu": "Староста",
+      "raceRu": "Человек",
+      "alignment": "N",
+      "homeLocationId": "phandalin",
+      "homeRoomId": "town_7",
+      "initialDisposition": "neutral",
+      "personalitySummaryRu": "Староста ценит честность",
+      "speechStyleRu": "Образно",
+      "dialogueTopics": [
+        {
+          "topicId": "orcs",
+          "requiredFlags": [
+            "orcs"
+          ],
+          "infoRu": "Староста обещает награду за избавление от орков."
+        }
+      ]
+    },
+    {
+      "id": "qelline",
+      "nameRu": "Квеллин Олдерлиф",
+      "titleOrRoleRu": "Фермер",
+      "raceRu": "Полурослик",
+      "alignment": "N",
+      "homeLocationId": "phandalin",
+      "homeRoomId": "town_8",
+      "initialDisposition": "neutral",
+      "personalitySummaryRu": "Фермер ценит влияние",
+      "speechStyleRu": "Осторожно",
+      "dialogueTopics": [
+        {
+          "topicId": "farm",
+          "requiredFlags": [
+            "farm"
+          ],
+          "infoRu": "Квеллин советует найти Рейдота. Карп рисует палочкой потайной ход из леса."
+        }
+      ]
+    },
+    {
+      "id": "carp",
+      "nameRu": "Карп",
+      "titleOrRoleRu": "Сын Квеллин",
+      "raceRu": "Полурослик",
+      "alignment": "N",
+      "homeLocationId": "phandalin",
+      "homeRoomId": "town_8",
+      "initialDisposition": "neutral",
+      "personalitySummaryRu": "Сын Квеллин ценит услуги",
+      "speechStyleRu": "Немногословно",
+      "dialogueTopics": []
+    },
+    {
+      "id": "grista",
+      "nameRu": "Гриста",
+      "titleOrRoleRu": "Трактирщица",
+      "raceRu": "Дварф",
+      "alignment": "N",
+      "homeLocationId": "phandalin",
+      "homeRoomId": "town_9",
+      "initialDisposition": "neutral",
+      "personalitySummaryRu": "Трактирщица ценит долг",
+      "speechStyleRu": "Без обиняков",
+      "dialogueTopics": []
+    },
+    {
+      "id": "sildar",
+      "nameRu": "Сильдар Холлвинтер",
+      "titleOrRoleRu": "Воин",
+      "raceRu": "Человек",
+      "alignment": "N",
+      "factionId": "alliance",
+      "homeLocationId": "cragmaw_hideout",
+      "homeRoomId": "ch_6",
+      "initialDisposition": "neutral",
+      "personalitySummaryRu": "Воин ценит честность",
+      "speechStyleRu": "Образно",
+      "dialogueTopics": []
+    },
+    {
+      "id": "reidoth",
+      "nameRu": "Рейдот",
+      "titleOrRoleRu": "Друид",
+      "raceRu": "Человек",
+      "alignment": "N",
+      "factionId": "enclave",
+      "homeLocationId": "thundertree",
+      "homeRoomId": "tt_4",
+      "initialDisposition": "neutral",
+      "personalitySummaryRu": "Друид ценит влияние",
+      "speechStyleRu": "Осторожно",
+      "dialogueTopics": [
+        {
+          "topicId": "druid",
+          "requiredFlags": [
+            "druid"
+          ],
+          "infoRu": "«Не подходите к башне без плана. Одно дыхание дракона погубит весь отряд!»"
+        }
+      ]
+    },
+    {
+      "id": "mirna",
+      "nameRu": "Мирна Дендрар",
+      "titleOrRoleRu": "Пленница",
+      "raceRu": "Человек",
+      "alignment": "N",
+      "homeLocationId": "redbrand_hideout",
+      "homeRoomId": "rb_5",
+      "initialDisposition": "neutral",
+      "personalitySummaryRu": "Пленница ценит услуги",
+      "speechStyleRu": "Немногословно",
+      "dialogueTopics": []
+    },
+    {
+      "id": "droop",
+      "nameRu": "Друоп",
+      "titleOrRoleRu": "Гоблин",
+      "raceRu": "Человек",
+      "alignment": "N",
+      "homeLocationId": "redbrand_hideout",
+      "homeRoomId": "rb_9",
+      "initialDisposition": "neutral",
+      "personalitySummaryRu": "Гоблин ценит долг",
+      "speechStyleRu": "Без обиняков",
+      "dialogueTopics": []
+    },
+    {
+      "id": "gundren",
+      "nameRu": "Гандрен Роксикер",
+      "titleOrRoleRu": "Рудокоп",
+      "raceRu": "Дварф",
+      "alignment": "N",
+      "homeLocationId": "cragmaw_castle",
+      "homeRoomId": "cc_14",
+      "initialDisposition": "neutral",
+      "personalitySummaryRu": "Рудокоп ценит честность",
+      "speechStyleRu": "Образно",
+      "dialogueTopics": []
+    },
+    {
+      "id": "nundro",
+      "nameRu": "Нудро Роксикер",
+      "titleOrRoleRu": "Рудокоп",
+      "raceRu": "Дварф",
+      "alignment": "N",
+      "homeLocationId": "wave_echo_cave",
+      "homeRoomId": "we_20",
+      "initialDisposition": "neutral",
+      "personalitySummaryRu": "Рудокоп ценит влияние",
+      "speechStyleRu": "Осторожно",
+      "dialogueTopics": []
+    },
+    {
+      "id": "agatha",
+      "nameRu": "Агата",
+      "titleOrRoleRu": "Баньши",
+      "raceRu": "Баньши",
+      "alignment": "N",
+      "homeLocationId": "agatha",
+      "homeRoomId": "ag_1",
+      "initialDisposition": "neutral",
+      "personalitySummaryRu": "Баньши ценит услуги",
+      "speechStyleRu": "Немногословно",
+      "dialogueTopics": []
+    },
+    {
+      "id": "kost",
+      "nameRu": "Хамун Кост",
+      "titleOrRoleRu": "Красный волшебник",
+      "raceRu": "Красный волшебник",
+      "alignment": "N",
+      "homeLocationId": "old_owl_well",
+      "homeRoomId": "well_1",
+      "initialDisposition": "neutral",
+      "personalitySummaryRu": "Красный волшебник ценит долг",
+      "speechStyleRu": "Без обиняков",
+      "dialogueTopics": []
+    },
+    {
+      "id": "spider",
+      "nameRu": "Неззнар",
+      "titleOrRoleRu": "Дроу",
+      "raceRu": "Дроу",
+      "alignment": "N",
+      "homeLocationId": "wave_echo_cave",
+      "homeRoomId": "we_19",
+      "initialDisposition": "hostile",
+      "personalitySummaryRu": "Дроу ценит честность",
+      "speechStyleRu": "Образно",
+      "dialogueTopics": []
+    },
+    {
+      "id": "glasstaff",
+      "nameRu": "Стеклянный Посох",
+      "titleOrRoleRu": "Маг",
+      "raceRu": "Маг",
+      "alignment": "N",
+      "homeLocationId": "redbrand_hideout",
+      "homeRoomId": "rb_12",
+      "initialDisposition": "hostile",
+      "personalitySummaryRu": "Маг ценит влияние",
+      "speechStyleRu": "Осторожно",
+      "dialogueTopics": []
+    },
+    {
+      "id": "yeemik",
+      "nameRu": "Йемик",
+      "titleOrRoleRu": "Гоблин",
+      "raceRu": "Гоблин",
+      "alignment": "N",
+      "homeLocationId": "cragmaw_hideout",
+      "homeRoomId": "ch_6",
+      "initialDisposition": "hostile",
+      "personalitySummaryRu": "Гоблин ценит услуги",
+      "speechStyleRu": "Немногословно",
+      "dialogueTopics": []
+    },
+    {
+      "id": "klarg",
+      "nameRu": "Кларг",
+      "titleOrRoleRu": "Вожак",
+      "raceRu": "Вожак",
+      "alignment": "N",
+      "homeLocationId": "cragmaw_hideout",
+      "homeRoomId": "ch_8",
+      "initialDisposition": "hostile",
+      "personalitySummaryRu": "Вожак ценит долг",
+      "speechStyleRu": "Без обиняков",
+      "dialogueTopics": []
+    },
+    {
+      "id": "grol",
+      "nameRu": "Грол",
+      "titleOrRoleRu": "Король",
+      "raceRu": "Король",
+      "alignment": "N",
+      "homeLocationId": "cragmaw_castle",
+      "homeRoomId": "cc_14",
+      "initialDisposition": "hostile",
+      "personalitySummaryRu": "Король ценит честность",
+      "speechStyleRu": "Образно",
+      "dialogueTopics": []
+    },
+    {
+      "id": "dragon",
+      "nameRu": "Веномфанг",
+      "titleOrRoleRu": "Дракон",
+      "raceRu": "Дракон",
+      "alignment": "N",
+      "homeLocationId": "thundertree",
+      "homeRoomId": "tt_7",
+      "initialDisposition": "hostile",
+      "personalitySummaryRu": "Дракон ценит влияние",
+      "speechStyleRu": "Осторожно",
+      "dialogueTopics": []
+    },
+    {
+      "id": "mormesk",
+      "nameRu": "Мормеск",
+      "titleOrRoleRu": "Призрак",
+      "raceRu": "Призрак",
+      "alignment": "N",
+      "homeLocationId": "wave_echo_cave",
+      "homeRoomId": "we_14",
+      "initialDisposition": "hostile",
+      "personalitySummaryRu": "Призрак ценит услуги",
+      "speechStyleRu": "Немногословно",
+      "dialogueTopics": []
+    }
+  ],
+  "factions": [
+    {
+      "id": "alliance",
+      "nameRu": "Альянс Лордов",
+      "descriptionRu": "Союз городов",
+      "representativeNpcIds": [
+        "sildar"
+      ],
+      "reputationMin": -100,
+      "reputationMax": 100,
+      "initialReputation": 0,
+      "rankThresholds": [
+        {
+          "rep": 25,
+          "titleRu": "Союзник",
+          "perkRu": "Скидка в лавках"
+        }
+      ]
+    },
+    {
+      "id": "gauntlet",
+      "nameRu": "Орден Перчатки",
+      "descriptionRu": "Орден защитников",
+      "representativeNpcIds": [
+        "daran"
+      ],
+      "reputationMin": -100,
+      "reputationMax": 100,
+      "initialReputation": 0,
+      "rankThresholds": [
+        {
+          "rep": 25,
+          "titleRu": "Союзник",
+          "perkRu": "Скидка в лавках"
+        }
+      ]
+    },
+    {
+      "id": "harpers",
+      "nameRu": "Арфисты",
+      "descriptionRu": "Тайная сеть разведчиков",
+      "representativeNpcIds": [
+        "garaele"
+      ],
+      "reputationMin": -100,
+      "reputationMax": 100,
+      "initialReputation": 0,
+      "rankThresholds": [
+        {
+          "rep": 25,
+          "titleRu": "Союзник",
+          "perkRu": "Скидка в лавках"
+        }
+      ]
+    },
+    {
+      "id": "zhentarim",
+      "nameRu": "Жентарим",
+      "descriptionRu": "Объединение торговцев и наёмников",
+      "representativeNpcIds": [
+        "halia"
+      ],
+      "reputationMin": -100,
+      "reputationMax": 100,
+      "initialReputation": 0,
+      "rankThresholds": [
+        {
+          "rep": 25,
+          "titleRu": "Союзник",
+          "perkRu": "Скидка в лавках"
+        }
+      ]
+    },
+    {
+      "id": "enclave",
+      "nameRu": "Изумрудный Анклав",
+      "descriptionRu": "Хранители природы",
+      "representativeNpcIds": [
+        "reidoth"
+      ],
+      "reputationMin": -100,
+      "reputationMax": 100,
+      "initialReputation": 0,
+      "rankThresholds": [
+        {
+          "rep": 25,
+          "titleRu": "Союзник",
+          "perkRu": "Скидка в лавках"
+        }
+      ]
+    }
+  ]
+}

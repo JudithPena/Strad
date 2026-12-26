@@ -1,0 +1,2648 @@
+[
+  {
+    "id": "enc_road_1",
+    "nameRu": "Триборская тропа",
+    "locationId": "road",
+    "roomId": "road_1",
+    "battlemapId": "bm_goblin_ambush",
+    "triggerConditionRu": "Вход в область",
+    "isOptionalOrAvoidable": false,
+    "parleyPossible": false,
+    "enemySpawns": [
+      {
+        "monsterTemplateId": "goblin",
+        "gridX": 11,
+        "gridY": 5
+      },
+      {
+        "monsterTemplateId": "goblin",
+        "gridX": 13,
+        "gridY": 5
+      },
+      {
+        "monsterTemplateId": "goblin",
+        "gridX": 15,
+        "gridY": 5
+      },
+      {
+        "monsterTemplateId": "goblin",
+        "gridX": 11,
+        "gridY": 7
+      }
+    ],
+    "partyEntryCells": [
+      {
+        "x": 7,
+        "y": 6
+      },
+      {
+        "x": 8,
+        "y": 6
+      },
+      {
+        "x": 7,
+        "y": 7
+      },
+      {
+        "x": 8,
+        "y": 7
+      }
+    ],
+    "environmentalRules": [],
+    "xpRewardTotal": 200,
+    "victoryFlagsToSet": [
+      "clear_road_1"
+    ],
+    "defeatFallbackHook": "robbed"
+  },
+  {
+    "id": "enc_ch_2",
+    "nameRu": "Пятачок гоблинов",
+    "locationId": "cragmaw_hideout",
+    "roomId": "ch_2",
+    "battlemapId": "bm_cragmaw_hideout",
+    "triggerConditionRu": "Вход в область",
+    "isOptionalOrAvoidable": false,
+    "parleyPossible": false,
+    "enemySpawns": [
+      {
+        "monsterTemplateId": "goblin",
+        "gridX": 15,
+        "gridY": 12
+      },
+      {
+        "monsterTemplateId": "goblin",
+        "gridX": 17,
+        "gridY": 12
+      }
+    ],
+    "partyEntryCells": [
+      {
+        "x": 11,
+        "y": 13
+      },
+      {
+        "x": 12,
+        "y": 13
+      },
+      {
+        "x": 11,
+        "y": 14
+      },
+      {
+        "x": 12,
+        "y": 14
+      }
+    ],
+    "environmentalRules": [],
+    "xpRewardTotal": 100,
+    "victoryFlagsToSet": [
+      "clear_ch_2"
+    ]
+  },
+  {
+    "id": "enc_ch_3",
+    "nameRu": "Псарня",
+    "locationId": "cragmaw_hideout",
+    "roomId": "ch_3",
+    "battlemapId": "bm_cragmaw_hideout",
+    "triggerConditionRu": "Вход в область",
+    "isOptionalOrAvoidable": true,
+    "parleyPossible": true,
+    "enemySpawns": [
+      {
+        "monsterTemplateId": "wolf",
+        "gridX": 16,
+        "gridY": 9
+      },
+      {
+        "monsterTemplateId": "wolf",
+        "gridX": 18,
+        "gridY": 9
+      },
+      {
+        "monsterTemplateId": "wolf",
+        "gridX": 20,
+        "gridY": 9
+      }
+    ],
+    "partyEntryCells": [
+      {
+        "x": 12,
+        "y": 10
+      },
+      {
+        "x": 13,
+        "y": 10
+      },
+      {
+        "x": 12,
+        "y": 11
+      },
+      {
+        "x": 13,
+        "y": 11
+      }
+    ],
+    "environmentalRules": [],
+    "xpRewardTotal": 150,
+    "victoryFlagsToSet": [
+      "clear_ch_3"
+    ]
+  },
+  {
+    "id": "enc_ch_5",
+    "nameRu": "Переход",
+    "locationId": "cragmaw_hideout",
+    "roomId": "ch_5",
+    "battlemapId": "bm_cragmaw_hideout",
+    "triggerConditionRu": "Вход в область",
+    "isOptionalOrAvoidable": false,
+    "parleyPossible": false,
+    "enemySpawns": [
+      {
+        "monsterTemplateId": "goblin",
+        "gridX": 16,
+        "gridY": 3
+      }
+    ],
+    "partyEntryCells": [
+      {
+        "x": 12,
+        "y": 4
+      },
+      {
+        "x": 13,
+        "y": 4
+      },
+      {
+        "x": 12,
+        "y": 5
+      },
+      {
+        "x": 13,
+        "y": 5
+      }
+    ],
+    "environmentalRules": [],
+    "xpRewardTotal": 50,
+    "victoryFlagsToSet": [
+      "clear_ch_5"
+    ]
+  },
+  {
+    "id": "enc_ch_6",
+    "nameRu": "Гоблинская берлога",
+    "locationId": "cragmaw_hideout",
+    "roomId": "ch_6",
+    "battlemapId": "bm_cragmaw_hideout",
+    "triggerConditionRu": "Вход в область",
+    "isOptionalOrAvoidable": true,
+    "parleyPossible": true,
+    "enemySpawns": [
+      {
+        "monsterTemplateId": "goblin",
+        "customNameRu": "Йемик",
+        "gridX": 5,
+        "gridY": 4,
+        "hpOverride": 12
+      },
+      {
+        "monsterTemplateId": "goblin",
+        "gridX": 7,
+        "gridY": 4
+      },
+      {
+        "monsterTemplateId": "goblin",
+        "gridX": 9,
+        "gridY": 4
+      },
+      {
+        "monsterTemplateId": "goblin",
+        "gridX": 5,
+        "gridY": 6
+      },
+      {
+        "monsterTemplateId": "goblin",
+        "gridX": 7,
+        "gridY": 6
+      },
+      {
+        "monsterTemplateId": "goblin",
+        "gridX": 9,
+        "gridY": 6
+      }
+    ],
+    "partyEntryCells": [
+      {
+        "x": 1,
+        "y": 5
+      },
+      {
+        "x": 2,
+        "y": 5
+      },
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 6
+      }
+    ],
+    "environmentalRules": [],
+    "xpRewardTotal": 300,
+    "victoryFlagsToSet": [
+      "clear_ch_6"
+    ]
+  },
+  {
+    "id": "enc_ch_7",
+    "nameRu": "Два водоёма",
+    "locationId": "cragmaw_hideout",
+    "roomId": "ch_7",
+    "battlemapId": "bm_cragmaw_hideout",
+    "triggerConditionRu": "Вход в область",
+    "isOptionalOrAvoidable": false,
+    "parleyPossible": false,
+    "enemySpawns": [
+      {
+        "monsterTemplateId": "goblin",
+        "gridX": 24,
+        "gridY": 6
+      },
+      {
+        "monsterTemplateId": "goblin",
+        "gridX": 26,
+        "gridY": 6
+      },
+      {
+        "monsterTemplateId": "goblin",
+        "gridX": 28,
+        "gridY": 6
+      }
+    ],
+    "partyEntryCells": [
+      {
+        "x": 20,
+        "y": 7
+      },
+      {
+        "x": 21,
+        "y": 7
+      },
+      {
+        "x": 20,
+        "y": 8
+      },
+      {
+        "x": 21,
+        "y": 8
+      }
+    ],
+    "environmentalRules": [
+      {
+        "ruleId": "cragmaw_flood_wave",
+        "nameRu": "Два водоёма",
+        "descriptionRu": "Тонкий поток водопада, обрушивающийся с восточной стены, питает два больших водоёма, занимающих половину этой пещеры.",
+        "scriptedTriggerKey": "cragmaw_flood_wave"
+      }
+    ],
+    "xpRewardTotal": 150,
+    "victoryFlagsToSet": [
+      "clear_ch_7"
+    ]
+  },
+  {
+    "id": "enc_ch_8",
+    "nameRu": "Пещера Кларга",
+    "locationId": "cragmaw_hideout",
+    "roomId": "ch_8",
+    "battlemapId": "bm_cragmaw_hideout",
+    "triggerConditionRu": "Вход в область",
+    "isOptionalOrAvoidable": false,
+    "parleyPossible": false,
+    "enemySpawns": [
+      {
+        "monsterTemplateId": "bugbear",
+        "customNameRu": "Кларг",
+        "gridX": 25,
+        "gridY": 11
+      },
+      {
+        "monsterTemplateId": "wolf",
+        "customNameRu": "Потрошитель",
+        "gridX": 27,
+        "gridY": 11
+      },
+      {
+        "monsterTemplateId": "goblin",
+        "gridX": 29,
+        "gridY": 11
+      },
+      {
+        "monsterTemplateId": "goblin",
+        "gridX": 25,
+        "gridY": 13
+      }
+    ],
+    "partyEntryCells": [
+      {
+        "x": 21,
+        "y": 12
+      },
+      {
+        "x": 22,
+        "y": 12
+      },
+      {
+        "x": 21,
+        "y": 13
+      },
+      {
+        "x": 22,
+        "y": 13
+      }
+    ],
+    "environmentalRules": [],
+    "xpRewardTotal": 350,
+    "victoryFlagsToSet": [
+      "clear_ch_8"
+    ]
+  },
+  {
+    "id": "enc_town_9",
+    "nameRu": "Спящий Великан",
+    "locationId": "phandalin",
+    "roomId": "town_9",
+    "battlemapId": "bm_phandalin_street",
+    "triggerConditionRu": "Вход в область",
+    "isOptionalOrAvoidable": false,
+    "parleyPossible": false,
+    "enemySpawns": [
+      {
+        "monsterTemplateId": "redbrand",
+        "gridX": 11,
+        "gridY": 5
+      },
+      {
+        "monsterTemplateId": "redbrand",
+        "gridX": 13,
+        "gridY": 5
+      },
+      {
+        "monsterTemplateId": "redbrand",
+        "gridX": 15,
+        "gridY": 5
+      },
+      {
+        "monsterTemplateId": "redbrand",
+        "gridX": 11,
+        "gridY": 7
+      }
+    ],
+    "partyEntryCells": [
+      {
+        "x": 7,
+        "y": 6
+      },
+      {
+        "x": 8,
+        "y": 6
+      },
+      {
+        "x": 7,
+        "y": 7
+      },
+      {
+        "x": 8,
+        "y": 7
+      }
+    ],
+    "environmentalRules": [],
+    "xpRewardTotal": 400,
+    "victoryFlagsToSet": [
+      "clear_town_9"
+    ]
+  },
+  {
+    "id": "enc_rb_2",
+    "nameRu": "Казармы",
+    "locationId": "redbrand_hideout",
+    "roomId": "rb_2",
+    "battlemapId": "bm_redbrand_hideout",
+    "triggerConditionRu": "Вход в область",
+    "isOptionalOrAvoidable": false,
+    "parleyPossible": false,
+    "enemySpawns": [
+      {
+        "monsterTemplateId": "redbrand",
+        "gridX": 18,
+        "gridY": 11
+      },
+      {
+        "monsterTemplateId": "redbrand",
+        "gridX": 20,
+        "gridY": 11
+      },
+      {
+        "monsterTemplateId": "redbrand",
+        "gridX": 22,
+        "gridY": 11
+      }
+    ],
+    "partyEntryCells": [
+      {
+        "x": 14,
+        "y": 12
+      },
+      {
+        "x": 15,
+        "y": 12
+      },
+      {
+        "x": 14,
+        "y": 13
+      },
+      {
+        "x": 15,
+        "y": 13
+      }
+    ],
+    "environmentalRules": [],
+    "xpRewardTotal": 300,
+    "victoryFlagsToSet": [
+      "clear_rb_2"
+    ]
+  },
+  {
+    "id": "enc_rb_4",
+    "nameRu": "Склеп Тресендаров",
+    "locationId": "redbrand_hideout",
+    "roomId": "rb_4",
+    "battlemapId": "bm_redbrand_hideout",
+    "triggerConditionRu": "Вход в область",
+    "isOptionalOrAvoidable": false,
+    "parleyPossible": false,
+    "enemySpawns": [
+      {
+        "monsterTemplateId": "skeleton",
+        "gridX": 19,
+        "gridY": 7
+      },
+      {
+        "monsterTemplateId": "skeleton",
+        "gridX": 21,
+        "gridY": 7
+      },
+      {
+        "monsterTemplateId": "skeleton",
+        "gridX": 23,
+        "gridY": 7
+      }
+    ],
+    "partyEntryCells": [
+      {
+        "x": 15,
+        "y": 8
+      },
+      {
+        "x": 16,
+        "y": 8
+      },
+      {
+        "x": 15,
+        "y": 9
+      },
+      {
+        "x": 16,
+        "y": 9
+      }
+    ],
+    "environmentalRules": [],
+    "xpRewardTotal": 150,
+    "victoryFlagsToSet": [
+      "clear_rb_4"
+    ]
+  },
+  {
+    "id": "enc_rb_5",
+    "nameRu": "Камеры пленников",
+    "locationId": "redbrand_hideout",
+    "roomId": "rb_5",
+    "battlemapId": "bm_redbrand_hideout",
+    "triggerConditionRu": "Вход в область",
+    "isOptionalOrAvoidable": false,
+    "parleyPossible": false,
+    "enemySpawns": [
+      {
+        "monsterTemplateId": "redbrand",
+        "gridX": 22,
+        "gridY": 4
+      },
+      {
+        "monsterTemplateId": "redbrand",
+        "gridX": 24,
+        "gridY": 4
+      }
+    ],
+    "partyEntryCells": [
+      {
+        "x": 18,
+        "y": 5
+      },
+      {
+        "x": 19,
+        "y": 5
+      },
+      {
+        "x": 18,
+        "y": 6
+      },
+      {
+        "x": 19,
+        "y": 6
+      }
+    ],
+    "environmentalRules": [],
+    "xpRewardTotal": 200,
+    "victoryFlagsToSet": [
+      "clear_rb_5"
+    ]
+  },
+  {
+    "id": "enc_rb_8",
+    "nameRu": "Расщелина",
+    "locationId": "redbrand_hideout",
+    "roomId": "rb_8",
+    "battlemapId": "bm_redbrand_hideout",
+    "triggerConditionRu": "Вход в область",
+    "isOptionalOrAvoidable": true,
+    "parleyPossible": true,
+    "enemySpawns": [
+      {
+        "monsterTemplateId": "nothic",
+        "gridX": 10,
+        "gridY": 10
+      }
+    ],
+    "partyEntryCells": [
+      {
+        "x": 6,
+        "y": 11
+      },
+      {
+        "x": 7,
+        "y": 11
+      },
+      {
+        "x": 6,
+        "y": 12
+      },
+      {
+        "x": 7,
+        "y": 12
+      }
+    ],
+    "environmentalRules": [],
+    "xpRewardTotal": 450,
+    "victoryFlagsToSet": [
+      "clear_rb_8"
+    ]
+  },
+  {
+    "id": "enc_rb_9",
+    "nameRu": "Караульная",
+    "locationId": "redbrand_hideout",
+    "roomId": "rb_9",
+    "battlemapId": "bm_redbrand_hideout",
+    "triggerConditionRu": "Вход в область",
+    "isOptionalOrAvoidable": false,
+    "parleyPossible": false,
+    "enemySpawns": [
+      {
+        "monsterTemplateId": "bugbear",
+        "gridX": 5,
+        "gridY": 11
+      },
+      {
+        "monsterTemplateId": "bugbear",
+        "gridX": 7,
+        "gridY": 11
+      },
+      {
+        "monsterTemplateId": "bugbear",
+        "gridX": 9,
+        "gridY": 11
+      }
+    ],
+    "partyEntryCells": [
+      {
+        "x": 1,
+        "y": 12
+      },
+      {
+        "x": 2,
+        "y": 12
+      },
+      {
+        "x": 1,
+        "y": 13
+      },
+      {
+        "x": 2,
+        "y": 13
+      }
+    ],
+    "environmentalRules": [],
+    "xpRewardTotal": 600,
+    "victoryFlagsToSet": [
+      "clear_rb_9"
+    ]
+  },
+  {
+    "id": "enc_rb_10",
+    "nameRu": "Общая комната",
+    "locationId": "redbrand_hideout",
+    "roomId": "rb_10",
+    "battlemapId": "bm_redbrand_hideout",
+    "triggerConditionRu": "Вход в область",
+    "isOptionalOrAvoidable": false,
+    "parleyPossible": false,
+    "enemySpawns": [
+      {
+        "monsterTemplateId": "redbrand",
+        "gridX": 5,
+        "gridY": 8
+      },
+      {
+        "monsterTemplateId": "redbrand",
+        "gridX": 7,
+        "gridY": 8
+      },
+      {
+        "monsterTemplateId": "redbrand",
+        "gridX": 9,
+        "gridY": 8
+      },
+      {
+        "monsterTemplateId": "redbrand",
+        "gridX": 5,
+        "gridY": 10
+      }
+    ],
+    "partyEntryCells": [
+      {
+        "x": 1,
+        "y": 9
+      },
+      {
+        "x": 2,
+        "y": 9
+      },
+      {
+        "x": 1,
+        "y": 10
+      },
+      {
+        "x": 2,
+        "y": 10
+      }
+    ],
+    "environmentalRules": [],
+    "xpRewardTotal": 400,
+    "victoryFlagsToSet": [
+      "clear_rb_10"
+    ]
+  },
+  {
+    "id": "enc_rb_12",
+    "nameRu": "Алые покои",
+    "locationId": "redbrand_hideout",
+    "roomId": "rb_12",
+    "battlemapId": "bm_redbrand_hideout",
+    "triggerConditionRu": "Вход в область",
+    "isOptionalOrAvoidable": false,
+    "parleyPossible": false,
+    "enemySpawns": [
+      {
+        "monsterTemplateId": "evil_mage",
+        "customNameRu": "Стеклянный Посох",
+        "gridX": 8,
+        "gridY": 2,
+        "hpOverride": 18
+      }
+    ],
+    "partyEntryCells": [
+      {
+        "x": 4,
+        "y": 3
+      },
+      {
+        "x": 5,
+        "y": 3
+      },
+      {
+        "x": 4,
+        "y": 4
+      },
+      {
+        "x": 5,
+        "y": 4
+      }
+    ],
+    "environmentalRules": [],
+    "xpRewardTotal": 200,
+    "victoryFlagsToSet": [
+      "clear_rb_12"
+    ]
+  },
+  {
+    "id": "enc_tt_1",
+    "nameRu": "Дом в зарослях",
+    "locationId": "thundertree",
+    "roomId": "tt_1",
+    "battlemapId": "bm_thundertree",
+    "triggerConditionRu": "Вход в область",
+    "isOptionalOrAvoidable": false,
+    "parleyPossible": false,
+    "enemySpawns": [
+      {
+        "monsterTemplateId": "twig_blight",
+        "gridX": 5,
+        "gridY": 4
+      },
+      {
+        "monsterTemplateId": "twig_blight",
+        "gridX": 7,
+        "gridY": 4
+      }
+    ],
+    "partyEntryCells": [
+      {
+        "x": 1,
+        "y": 5
+      },
+      {
+        "x": 2,
+        "y": 5
+      },
+      {
+        "x": 1,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 6
+      }
+    ],
+    "environmentalRules": [],
+    "xpRewardTotal": 50,
+    "victoryFlagsToSet": [
+      "clear_tt_1"
+    ]
+  },
+  {
+    "id": "enc_tt_2",
+    "nameRu": "Разрушенные дома",
+    "locationId": "thundertree",
+    "roomId": "tt_2",
+    "battlemapId": "bm_thundertree",
+    "triggerConditionRu": "Вход в область",
+    "isOptionalOrAvoidable": false,
+    "parleyPossible": false,
+    "enemySpawns": [
+      {
+        "monsterTemplateId": "giant_spider",
+        "gridX": 8,
+        "gridY": 7
+      },
+      {
+        "monsterTemplateId": "giant_spider",
+        "gridX": 10,
+        "gridY": 7
+      }
+    ],
+    "partyEntryCells": [
+      {
+        "x": 4,
+        "y": 8
+      },
+      {
+        "x": 5,
+        "y": 8
+      },
+      {
+        "x": 4,
+        "y": 9
+      },
+      {
+        "x": 5,
+        "y": 9
+      }
+    ],
+    "environmentalRules": [],
+    "xpRewardTotal": 400,
+    "victoryFlagsToSet": [
+      "clear_tt_2"
+    ]
+  },
+  {
+    "id": "enc_tt_3",
+    "nameRu": "Бурая Лошадь",
+    "locationId": "thundertree",
+    "roomId": "tt_3",
+    "battlemapId": "bm_thundertree",
+    "triggerConditionRu": "Вход в область",
+    "isOptionalOrAvoidable": false,
+    "parleyPossible": false,
+    "enemySpawns": [
+      {
+        "monsterTemplateId": "zombie",
+        "gridX": 10,
+        "gridY": 1
+      },
+      {
+        "monsterTemplateId": "zombie",
+        "gridX": 12,
+        "gridY": 1
+      },
+      {
+        "monsterTemplateId": "zombie",
+        "gridX": 14,
+        "gridY": 1
+      },
+      {
+        "monsterTemplateId": "zombie",
+        "gridX": 10,
+        "gridY": 3
+      }
+    ],
+    "partyEntryCells": [
+      {
+        "x": 6,
+        "y": 2
+      },
+      {
+        "x": 7,
+        "y": 2
+      },
+      {
+        "x": 6,
+        "y": 3
+      },
+      {
+        "x": 7,
+        "y": 3
+      }
+    ],
+    "environmentalRules": [],
+    "xpRewardTotal": 200,
+    "victoryFlagsToSet": [
+      "clear_tt_3"
+    ]
+  },
+  {
+    "id": "enc_tt_5",
+    "nameRu": "Разрушенная ферма",
+    "locationId": "thundertree",
+    "roomId": "tt_5",
+    "battlemapId": "bm_thundertree",
+    "triggerConditionRu": "Вход в область",
+    "isOptionalOrAvoidable": false,
+    "parleyPossible": false,
+    "enemySpawns": [
+      {
+        "monsterTemplateId": "twig_blight",
+        "gridX": 12,
+        "gridY": 11
+      },
+      {
+        "monsterTemplateId": "twig_blight",
+        "gridX": 14,
+        "gridY": 11
+      },
+      {
+        "monsterTemplateId": "twig_blight",
+        "gridX": 16,
+        "gridY": 11
+      },
+      {
+        "monsterTemplateId": "twig_blight",
+        "gridX": 12,
+        "gridY": 13
+      },
+      {
+        "monsterTemplateId": "twig_blight",
+        "gridX": 14,
+        "gridY": 13
+      },
+      {
+        "monsterTemplateId": "twig_blight",
+        "gridX": 16,
+        "gridY": 13
+      },
+      {
+        "monsterTemplateId": "twig_blight",
+        "gridX": 12,
+        "gridY": 15
+      },
+      {
+        "monsterTemplateId": "twig_blight",
+        "gridX": 14,
+        "gridY": 15
+      }
+    ],
+    "partyEntryCells": [
+      {
+        "x": 8,
+        "y": 12
+      },
+      {
+        "x": 9,
+        "y": 12
+      },
+      {
+        "x": 8,
+        "y": 13
+      },
+      {
+        "x": 9,
+        "y": 13
+      }
+    ],
+    "environmentalRules": [],
+    "xpRewardTotal": 200,
+    "victoryFlagsToSet": [
+      "clear_tt_5"
+    ]
+  },
+  {
+    "id": "enc_tt_6",
+    "nameRu": "Старая лавка",
+    "locationId": "thundertree",
+    "roomId": "tt_6",
+    "battlemapId": "bm_thundertree",
+    "triggerConditionRu": "Вход в область",
+    "isOptionalOrAvoidable": false,
+    "parleyPossible": false,
+    "enemySpawns": [
+      {
+        "monsterTemplateId": "giant_spider",
+        "gridX": 17,
+        "gridY": 11
+      },
+      {
+        "monsterTemplateId": "giant_spider",
+        "gridX": 19,
+        "gridY": 11
+      }
+    ],
+    "partyEntryCells": [
+      {
+        "x": 13,
+        "y": 12
+      },
+      {
+        "x": 14,
+        "y": 12
+      },
+      {
+        "x": 13,
+        "y": 13
+      },
+      {
+        "x": 14,
+        "y": 13
+      }
+    ],
+    "environmentalRules": [],
+    "xpRewardTotal": 400,
+    "victoryFlagsToSet": [
+      "clear_tt_6"
+    ]
+  },
+  {
+    "id": "enc_tt_7",
+    "nameRu": "Башня",
+    "locationId": "thundertree",
+    "roomId": "tt_7",
+    "battlemapId": "bm_thundertree",
+    "triggerConditionRu": "Вход в область",
+    "isOptionalOrAvoidable": true,
+    "parleyPossible": true,
+    "enemySpawns": [
+      {
+        "monsterTemplateId": "green_dragon",
+        "customNameRu": "Веномфанг",
+        "gridX": 18,
+        "gridY": 1
+      }
+    ],
+    "partyEntryCells": [
+      {
+        "x": 14,
+        "y": 2
+      },
+      {
+        "x": 15,
+        "y": 2
+      },
+      {
+        "x": 14,
+        "y": 3
+      },
+      {
+        "x": 15,
+        "y": 3
+      }
+    ],
+    "environmentalRules": [
+      {
+        "ruleId": "venomfang_retreat_check",
+        "nameRu": "Башня",
+        "descriptionRu": "На вершине холма стоит круглая башня с прилегающей постройкой.",
+        "scriptedTriggerKey": "venomfang_retreat_check"
+      }
+    ],
+    "xpRewardTotal": 3900,
+    "victoryFlagsToSet": [
+      "clear_tt_7"
+    ]
+  },
+  {
+    "id": "enc_tt_8",
+    "nameRu": "Старая кузница",
+    "locationId": "thundertree",
+    "roomId": "tt_8",
+    "battlemapId": "bm_thundertree",
+    "triggerConditionRu": "Вход в область",
+    "isOptionalOrAvoidable": false,
+    "parleyPossible": false,
+    "enemySpawns": [
+      {
+        "monsterTemplateId": "zombie",
+        "gridX": 19,
+        "gridY": 11
+      },
+      {
+        "monsterTemplateId": "zombie",
+        "gridX": 21,
+        "gridY": 11
+      }
+    ],
+    "partyEntryCells": [
+      {
+        "x": 15,
+        "y": 12
+      },
+      {
+        "x": 16,
+        "y": 12
+      },
+      {
+        "x": 15,
+        "y": 13
+      },
+      {
+        "x": 16,
+        "y": 13
+      }
+    ],
+    "environmentalRules": [],
+    "xpRewardTotal": 100,
+    "victoryFlagsToSet": [
+      "clear_tt_8"
+    ]
+  },
+  {
+    "id": "enc_tt_11",
+    "nameRu": "Гарнизон",
+    "locationId": "thundertree",
+    "roomId": "tt_11",
+    "battlemapId": "bm_thundertree",
+    "triggerConditionRu": "Вход в область",
+    "isOptionalOrAvoidable": false,
+    "parleyPossible": false,
+    "enemySpawns": [
+      {
+        "monsterTemplateId": "zombie",
+        "gridX": 25,
+        "gridY": 1
+      },
+      {
+        "monsterTemplateId": "zombie",
+        "gridX": 27,
+        "gridY": 1
+      },
+      {
+        "monsterTemplateId": "zombie",
+        "gridX": 29,
+        "gridY": 1
+      },
+      {
+        "monsterTemplateId": "zombie",
+        "gridX": 25,
+        "gridY": 3
+      }
+    ],
+    "partyEntryCells": [
+      {
+        "x": 21,
+        "y": 2
+      },
+      {
+        "x": 22,
+        "y": 2
+      },
+      {
+        "x": 21,
+        "y": 3
+      },
+      {
+        "x": 22,
+        "y": 3
+      }
+    ],
+    "environmentalRules": [],
+    "xpRewardTotal": 200,
+    "victoryFlagsToSet": [
+      "clear_tt_11"
+    ]
+  },
+  {
+    "id": "enc_tt_12",
+    "nameRu": "Развалины",
+    "locationId": "thundertree",
+    "roomId": "tt_12",
+    "battlemapId": "bm_thundertree",
+    "triggerConditionRu": "Вход в область",
+    "isOptionalOrAvoidable": false,
+    "parleyPossible": false,
+    "enemySpawns": [
+      {
+        "monsterTemplateId": "twig_blight",
+        "gridX": 24,
+        "gridY": 7
+      },
+      {
+        "monsterTemplateId": "twig_blight",
+        "gridX": 26,
+        "gridY": 7
+      },
+      {
+        "monsterTemplateId": "twig_blight",
+        "gridX": 28,
+        "gridY": 7
+      },
+      {
+        "monsterTemplateId": "twig_blight",
+        "gridX": 24,
+        "gridY": 9
+      }
+    ],
+    "partyEntryCells": [
+      {
+        "x": 20,
+        "y": 8
+      },
+      {
+        "x": 21,
+        "y": 8
+      },
+      {
+        "x": 20,
+        "y": 9
+      },
+      {
+        "x": 21,
+        "y": 9
+      }
+    ],
+    "environmentalRules": [],
+    "xpRewardTotal": 100,
+    "victoryFlagsToSet": [
+      "clear_tt_12"
+    ]
+  },
+  {
+    "id": "enc_tt_13",
+    "nameRu": "Фермерский дом",
+    "locationId": "thundertree",
+    "roomId": "tt_13",
+    "battlemapId": "bm_thundertree",
+    "triggerConditionRu": "Вход в область",
+    "isOptionalOrAvoidable": true,
+    "parleyPossible": true,
+    "enemySpawns": [
+      {
+        "monsterTemplateId": "cultist",
+        "gridX": 25,
+        "gridY": 11
+      },
+      {
+        "monsterTemplateId": "cultist",
+        "gridX": 27,
+        "gridY": 11
+      },
+      {
+        "monsterTemplateId": "cultist",
+        "gridX": 29,
+        "gridY": 11
+      },
+      {
+        "monsterTemplateId": "cultist",
+        "gridX": 25,
+        "gridY": 13
+      }
+    ],
+    "partyEntryCells": [
+      {
+        "x": 21,
+        "y": 12
+      },
+      {
+        "x": 22,
+        "y": 12
+      },
+      {
+        "x": 21,
+        "y": 13
+      },
+      {
+        "x": 22,
+        "y": 13
+      }
+    ],
+    "environmentalRules": [],
+    "xpRewardTotal": 100,
+    "victoryFlagsToSet": [
+      "clear_tt_13"
+    ]
+  },
+  {
+    "id": "enc_cc_3",
+    "nameRu": "Пост стрелков",
+    "locationId": "cragmaw_castle",
+    "roomId": "cc_3",
+    "battlemapId": "bm_cragmaw_castle",
+    "triggerConditionRu": "Вход в область",
+    "isOptionalOrAvoidable": false,
+    "parleyPossible": false,
+    "enemySpawns": [
+      {
+        "monsterTemplateId": "goblin",
+        "gridX": 6,
+        "gridY": 5
+      },
+      {
+        "monsterTemplateId": "goblin",
+        "gridX": 8,
+        "gridY": 5
+      }
+    ],
+    "partyEntryCells": [
+      {
+        "x": 2,
+        "y": 6
+      },
+      {
+        "x": 3,
+        "y": 6
+      },
+      {
+        "x": 2,
+        "y": 7
+      },
+      {
+        "x": 3,
+        "y": 7
+      }
+    ],
+    "environmentalRules": [],
+    "xpRewardTotal": 100,
+    "victoryFlagsToSet": [
+      "clear_cc_3"
+    ]
+  },
+  {
+    "id": "enc_cc_4",
+    "nameRu": "Разрушенные бараки",
+    "locationId": "cragmaw_castle",
+    "roomId": "cc_4",
+    "battlemapId": "bm_cragmaw_castle",
+    "triggerConditionRu": "Вход в область",
+    "isOptionalOrAvoidable": false,
+    "parleyPossible": false,
+    "enemySpawns": [
+      {
+        "monsterTemplateId": "goblin",
+        "gridX": 8,
+        "gridY": 12
+      },
+      {
+        "monsterTemplateId": "goblin",
+        "gridX": 10,
+        "gridY": 12
+      },
+      {
+        "monsterTemplateId": "goblin",
+        "gridX": 12,
+        "gridY": 12
+      }
+    ],
+    "partyEntryCells": [
+      {
+        "x": 4,
+        "y": 13
+      },
+      {
+        "x": 5,
+        "y": 13
+      },
+      {
+        "x": 4,
+        "y": 14
+      },
+      {
+        "x": 5,
+        "y": 14
+      }
+    ],
+    "environmentalRules": [],
+    "xpRewardTotal": 150,
+    "victoryFlagsToSet": [
+      "clear_cc_4"
+    ]
+  },
+  {
+    "id": "enc_cc_6",
+    "nameRu": "Казармы хобгоблинов",
+    "locationId": "cragmaw_castle",
+    "roomId": "cc_6",
+    "battlemapId": "bm_cragmaw_castle",
+    "triggerConditionRu": "Вход в область",
+    "isOptionalOrAvoidable": false,
+    "parleyPossible": false,
+    "enemySpawns": [
+      {
+        "monsterTemplateId": "hobgoblin",
+        "gridX": 6,
+        "gridY": 3
+      },
+      {
+        "monsterTemplateId": "hobgoblin",
+        "gridX": 8,
+        "gridY": 3
+      },
+      {
+        "monsterTemplateId": "hobgoblin",
+        "gridX": 10,
+        "gridY": 3
+      },
+      {
+        "monsterTemplateId": "hobgoblin",
+        "gridX": 6,
+        "gridY": 5
+      }
+    ],
+    "partyEntryCells": [
+      {
+        "x": 2,
+        "y": 4
+      },
+      {
+        "x": 3,
+        "y": 4
+      },
+      {
+        "x": 2,
+        "y": 5
+      },
+      {
+        "x": 3,
+        "y": 5
+      }
+    ],
+    "environmentalRules": [],
+    "xpRewardTotal": 400,
+    "victoryFlagsToSet": [
+      "clear_cc_6"
+    ]
+  },
+  {
+    "id": "enc_cc_7",
+    "nameRu": "Банкетный зал",
+    "locationId": "cragmaw_castle",
+    "roomId": "cc_7",
+    "battlemapId": "bm_cragmaw_castle",
+    "triggerConditionRu": "Вход в область",
+    "isOptionalOrAvoidable": false,
+    "parleyPossible": false,
+    "enemySpawns": [
+      {
+        "monsterTemplateId": "goblin",
+        "gridX": 13,
+        "gridY": 10
+      },
+      {
+        "monsterTemplateId": "goblin",
+        "gridX": 15,
+        "gridY": 10
+      },
+      {
+        "monsterTemplateId": "goblin",
+        "gridX": 17,
+        "gridY": 10
+      },
+      {
+        "monsterTemplateId": "goblin",
+        "gridX": 13,
+        "gridY": 12
+      },
+      {
+        "monsterTemplateId": "goblin",
+        "gridX": 15,
+        "gridY": 12
+      },
+      {
+        "monsterTemplateId": "goblin",
+        "gridX": 17,
+        "gridY": 12
+      },
+      {
+        "monsterTemplateId": "goblin",
+        "gridX": 13,
+        "gridY": 14
+      },
+      {
+        "monsterTemplateId": "goblin",
+        "gridX": 15,
+        "gridY": 14
+      }
+    ],
+    "partyEntryCells": [
+      {
+        "x": 9,
+        "y": 11
+      },
+      {
+        "x": 10,
+        "y": 11
+      },
+      {
+        "x": 9,
+        "y": 12
+      },
+      {
+        "x": 10,
+        "y": 12
+      }
+    ],
+    "environmentalRules": [],
+    "xpRewardTotal": 400,
+    "victoryFlagsToSet": [
+      "clear_cc_7"
+    ]
+  },
+  {
+    "id": "enc_cc_8",
+    "nameRu": "Тёмный зал",
+    "locationId": "cragmaw_castle",
+    "roomId": "cc_8",
+    "battlemapId": "bm_cragmaw_castle",
+    "triggerConditionRu": "Вход в область",
+    "isOptionalOrAvoidable": false,
+    "parleyPossible": false,
+    "enemySpawns": [
+      {
+        "monsterTemplateId": "grick",
+        "gridX": 14,
+        "gridY": 6
+      }
+    ],
+    "partyEntryCells": [
+      {
+        "x": 10,
+        "y": 7
+      },
+      {
+        "x": 11,
+        "y": 7
+      },
+      {
+        "x": 10,
+        "y": 8
+      },
+      {
+        "x": 11,
+        "y": 8
+      }
+    ],
+    "environmentalRules": [],
+    "xpRewardTotal": 450,
+    "victoryFlagsToSet": [
+      "clear_cc_8"
+    ]
+  },
+  {
+    "id": "enc_cc_9",
+    "nameRu": "Святилище",
+    "locationId": "cragmaw_castle",
+    "roomId": "cc_9",
+    "battlemapId": "bm_cragmaw_castle",
+    "triggerConditionRu": "Вход в область",
+    "isOptionalOrAvoidable": false,
+    "parleyPossible": false,
+    "enemySpawns": [
+      {
+        "monsterTemplateId": "goblin",
+        "gridX": 14,
+        "gridY": 2
+      },
+      {
+        "monsterTemplateId": "goblin",
+        "gridX": 16,
+        "gridY": 2
+      },
+      {
+        "monsterTemplateId": "goblin",
+        "gridX": 18,
+        "gridY": 2
+      }
+    ],
+    "partyEntryCells": [
+      {
+        "x": 10,
+        "y": 3
+      },
+      {
+        "x": 11,
+        "y": 3
+      },
+      {
+        "x": 10,
+        "y": 4
+      },
+      {
+        "x": 11,
+        "y": 4
+      }
+    ],
+    "environmentalRules": [],
+    "xpRewardTotal": 150,
+    "victoryFlagsToSet": [
+      "clear_cc_9"
+    ]
+  },
+  {
+    "id": "enc_cc_12",
+    "nameRu": "Казармы охраны",
+    "locationId": "cragmaw_castle",
+    "roomId": "cc_12",
+    "battlemapId": "bm_cragmaw_castle",
+    "triggerConditionRu": "Вход в область",
+    "isOptionalOrAvoidable": false,
+    "parleyPossible": false,
+    "enemySpawns": [
+      {
+        "monsterTemplateId": "hobgoblin",
+        "gridX": 22,
+        "gridY": 9
+      },
+      {
+        "monsterTemplateId": "hobgoblin",
+        "gridX": 24,
+        "gridY": 9
+      }
+    ],
+    "partyEntryCells": [
+      {
+        "x": 18,
+        "y": 10
+      },
+      {
+        "x": 19,
+        "y": 10
+      },
+      {
+        "x": 18,
+        "y": 11
+      },
+      {
+        "x": 19,
+        "y": 11
+      }
+    ],
+    "environmentalRules": [],
+    "xpRewardTotal": 200,
+    "victoryFlagsToSet": [
+      "clear_cc_12"
+    ]
+  },
+  {
+    "id": "enc_cc_13",
+    "nameRu": "Башня",
+    "locationId": "cragmaw_castle",
+    "roomId": "cc_13",
+    "battlemapId": "bm_cragmaw_castle",
+    "triggerConditionRu": "Вход в область",
+    "isOptionalOrAvoidable": false,
+    "parleyPossible": false,
+    "enemySpawns": [
+      {
+        "monsterTemplateId": "owlbear",
+        "gridX": 21,
+        "gridY": 12
+      }
+    ],
+    "partyEntryCells": [
+      {
+        "x": 17,
+        "y": 13
+      },
+      {
+        "x": 18,
+        "y": 13
+      },
+      {
+        "x": 17,
+        "y": 14
+      },
+      {
+        "x": 18,
+        "y": 14
+      }
+    ],
+    "environmentalRules": [],
+    "xpRewardTotal": 700,
+    "victoryFlagsToSet": [
+      "clear_cc_13"
+    ]
+  },
+  {
+    "id": "enc_cc_14",
+    "nameRu": "Покои короля",
+    "locationId": "cragmaw_castle",
+    "roomId": "cc_14",
+    "battlemapId": "bm_cragmaw_castle",
+    "triggerConditionRu": "Вход в область",
+    "isOptionalOrAvoidable": false,
+    "parleyPossible": false,
+    "enemySpawns": [
+      {
+        "monsterTemplateId": "bugbear",
+        "customNameRu": "Король Грол",
+        "gridX": 25,
+        "gridY": 3,
+        "hpOverride": 45
+      },
+      {
+        "monsterTemplateId": "wolf",
+        "customNameRu": "Снарл",
+        "gridX": 27,
+        "gridY": 3
+      },
+      {
+        "monsterTemplateId": "doppelganger",
+        "customNameRu": "Велак",
+        "gridX": 29,
+        "gridY": 3
+      }
+    ],
+    "partyEntryCells": [
+      {
+        "x": 21,
+        "y": 4
+      },
+      {
+        "x": 22,
+        "y": 4
+      },
+      {
+        "x": 21,
+        "y": 5
+      },
+      {
+        "x": 22,
+        "y": 5
+      }
+    ],
+    "environmentalRules": [],
+    "xpRewardTotal": 950,
+    "victoryFlagsToSet": [
+      "clear_cc_14"
+    ]
+  },
+  {
+    "id": "enc_we_2",
+    "nameRu": "Горные туннели",
+    "locationId": "wave_echo_cave",
+    "roomId": "we_2",
+    "battlemapId": "bm_wave_echo_cave",
+    "triggerConditionRu": "Вход в область",
+    "isOptionalOrAvoidable": false,
+    "parleyPossible": false,
+    "enemySpawns": [
+      {
+        "monsterTemplateId": "ochre_jelly",
+        "gridX": 18,
+        "gridY": 60
+      }
+    ],
+    "partyEntryCells": [
+      {
+        "x": 14,
+        "y": 61
+      },
+      {
+        "x": 15,
+        "y": 61
+      },
+      {
+        "x": 14,
+        "y": 62
+      },
+      {
+        "x": 15,
+        "y": 62
+      }
+    ],
+    "environmentalRules": [
+      {
+        "ruleId": "wave_echo_rolling_thunder",
+        "nameRu": "Горные туннели",
+        "descriptionRu": "Эта область состоит из многочисленных пересекающихся ходов.",
+        "scriptedTriggerKey": "wave_echo_rolling_thunder"
+      }
+    ],
+    "xpRewardTotal": 450,
+    "victoryFlagsToSet": [
+      "clear_we_2"
+    ]
+  },
+  {
+    "id": "enc_we_3",
+    "nameRu": "Старый вход",
+    "locationId": "wave_echo_cave",
+    "roomId": "we_3",
+    "battlemapId": "bm_wave_echo_cave",
+    "triggerConditionRu": "Вход в область",
+    "isOptionalOrAvoidable": false,
+    "parleyPossible": false,
+    "enemySpawns": [
+      {
+        "monsterTemplateId": "stirge",
+        "gridX": 37,
+        "gridY": 76
+      },
+      {
+        "monsterTemplateId": "stirge",
+        "gridX": 39,
+        "gridY": 76
+      },
+      {
+        "monsterTemplateId": "stirge",
+        "gridX": 41,
+        "gridY": 76
+      },
+      {
+        "monsterTemplateId": "stirge",
+        "gridX": 37,
+        "gridY": 78
+      },
+      {
+        "monsterTemplateId": "stirge",
+        "gridX": 39,
+        "gridY": 78
+      },
+      {
+        "monsterTemplateId": "stirge",
+        "gridX": 41,
+        "gridY": 78
+      },
+      {
+        "monsterTemplateId": "stirge",
+        "gridX": 37,
+        "gridY": 80
+      },
+      {
+        "monsterTemplateId": "stirge",
+        "gridX": 39,
+        "gridY": 80
+      },
+      {
+        "monsterTemplateId": "stirge",
+        "gridX": 41,
+        "gridY": 80
+      },
+      {
+        "monsterTemplateId": "stirge",
+        "gridX": 37,
+        "gridY": 82
+      }
+    ],
+    "partyEntryCells": [
+      {
+        "x": 33,
+        "y": 77
+      },
+      {
+        "x": 34,
+        "y": 77
+      },
+      {
+        "x": 33,
+        "y": 78
+      },
+      {
+        "x": 34,
+        "y": 78
+      }
+    ],
+    "environmentalRules": [
+      {
+        "ruleId": "wave_echo_rolling_thunder",
+        "nameRu": "Старый вход",
+        "descriptionRu": "Множество туннелей ведут к естественной пещере высотой в тридцать футов.",
+        "scriptedTriggerKey": "wave_echo_rolling_thunder"
+      }
+    ],
+    "xpRewardTotal": 250,
+    "victoryFlagsToSet": [
+      "clear_we_3"
+    ]
+  },
+  {
+    "id": "enc_we_4",
+    "nameRu": "Караульная",
+    "locationId": "wave_echo_cave",
+    "roomId": "we_4",
+    "battlemapId": "bm_wave_echo_cave",
+    "triggerConditionRu": "Вход в область",
+    "isOptionalOrAvoidable": false,
+    "parleyPossible": false,
+    "enemySpawns": [
+      {
+        "monsterTemplateId": "skeleton",
+        "gridX": 31,
+        "gridY": 84
+      },
+      {
+        "monsterTemplateId": "skeleton",
+        "gridX": 33,
+        "gridY": 84
+      },
+      {
+        "monsterTemplateId": "skeleton",
+        "gridX": 35,
+        "gridY": 84
+      },
+      {
+        "monsterTemplateId": "skeleton",
+        "gridX": 31,
+        "gridY": 86
+      },
+      {
+        "monsterTemplateId": "skeleton",
+        "gridX": 33,
+        "gridY": 86
+      },
+      {
+        "monsterTemplateId": "skeleton",
+        "gridX": 35,
+        "gridY": 86
+      },
+      {
+        "monsterTemplateId": "skeleton",
+        "gridX": 31,
+        "gridY": 88
+      },
+      {
+        "monsterTemplateId": "skeleton",
+        "gridX": 33,
+        "gridY": 88
+      },
+      {
+        "monsterTemplateId": "skeleton",
+        "gridX": 35,
+        "gridY": 88
+      }
+    ],
+    "partyEntryCells": [
+      {
+        "x": 27,
+        "y": 85
+      },
+      {
+        "x": 28,
+        "y": 85
+      },
+      {
+        "x": 27,
+        "y": 86
+      },
+      {
+        "x": 28,
+        "y": 86
+      }
+    ],
+    "environmentalRules": [
+      {
+        "ruleId": "wave_echo_rolling_thunder",
+        "nameRu": "Караульная",
+        "descriptionRu": "Расколотые каменные скамьи и кучи обломков частично обрушившегося потолка заполняют комнату.",
+        "scriptedTriggerKey": "wave_echo_rolling_thunder"
+      }
+    ],
+    "xpRewardTotal": 450,
+    "victoryFlagsToSet": [
+      "clear_we_4"
+    ]
+  },
+  {
+    "id": "enc_we_6",
+    "nameRu": "Южные бараки",
+    "locationId": "wave_echo_cave",
+    "roomId": "we_6",
+    "battlemapId": "bm_wave_echo_cave",
+    "triggerConditionRu": "Вход в область",
+    "isOptionalOrAvoidable": false,
+    "parleyPossible": false,
+    "enemySpawns": [
+      {
+        "monsterTemplateId": "ghoul",
+        "gridX": 37,
+        "gridY": 62
+      },
+      {
+        "monsterTemplateId": "ghoul",
+        "gridX": 39,
+        "gridY": 62
+      },
+      {
+        "monsterTemplateId": "ghoul",
+        "gridX": 41,
+        "gridY": 62
+      }
+    ],
+    "partyEntryCells": [
+      {
+        "x": 33,
+        "y": 63
+      },
+      {
+        "x": 34,
+        "y": 63
+      },
+      {
+        "x": 33,
+        "y": 64
+      },
+      {
+        "x": 34,
+        "y": 64
+      }
+    ],
+    "environmentalRules": [
+      {
+        "ruleId": "wave_echo_rolling_thunder",
+        "nameRu": "Южные бараки",
+        "descriptionRu": "Старые каменные койки стоят вдоль стен, а покрытая ржавчиной и полная старых углей жаровня находится почти в центре помещения.",
+        "scriptedTriggerKey": "wave_echo_rolling_thunder"
+      }
+    ],
+    "xpRewardTotal": 600,
+    "victoryFlagsToSet": [
+      "clear_we_6"
+    ]
+  },
+  {
+    "id": "enc_we_9",
+    "nameRu": "Большая пещера",
+    "locationId": "wave_echo_cave",
+    "roomId": "we_9",
+    "battlemapId": "bm_wave_echo_cave",
+    "triggerConditionRu": "Вход в область",
+    "isOptionalOrAvoidable": false,
+    "parleyPossible": false,
+    "enemySpawns": [
+      {
+        "monsterTemplateId": "ghoul",
+        "gridX": 39,
+        "gridY": 50
+      },
+      {
+        "monsterTemplateId": "ghoul",
+        "gridX": 41,
+        "gridY": 50
+      },
+      {
+        "monsterTemplateId": "ghoul",
+        "gridX": 43,
+        "gridY": 50
+      },
+      {
+        "monsterTemplateId": "ghoul",
+        "gridX": 39,
+        "gridY": 52
+      },
+      {
+        "monsterTemplateId": "ghoul",
+        "gridX": 41,
+        "gridY": 52
+      },
+      {
+        "monsterTemplateId": "ghoul",
+        "gridX": 43,
+        "gridY": 52
+      },
+      {
+        "monsterTemplateId": "ghoul",
+        "gridX": 39,
+        "gridY": 54
+      }
+    ],
+    "partyEntryCells": [
+      {
+        "x": 35,
+        "y": 51
+      },
+      {
+        "x": 36,
+        "y": 51
+      },
+      {
+        "x": 35,
+        "y": 52
+      },
+      {
+        "x": 36,
+        "y": 52
+      }
+    ],
+    "environmentalRules": [
+      {
+        "ruleId": "wave_echo_rolling_thunder",
+        "nameRu": "Большая пещера",
+        "descriptionRu": "Большая пещера разделена на три части полами разного уровня — по краям находятся высокие уступы с крутыми откосами, а посередине расположен нижний уровень.",
+        "scriptedTriggerKey": "wave_echo_rolling_thunder"
+      }
+    ],
+    "xpRewardTotal": 1400,
+    "victoryFlagsToSet": [
+      "clear_we_9"
+    ]
+  },
+  {
+    "id": "enc_we_11",
+    "nameRu": "Северная казарма",
+    "locationId": "wave_echo_cave",
+    "roomId": "we_11",
+    "battlemapId": "bm_wave_echo_cave",
+    "triggerConditionRu": "Вход в область",
+    "isOptionalOrAvoidable": false,
+    "parleyPossible": false,
+    "enemySpawns": [
+      {
+        "monsterTemplateId": "bugbear",
+        "gridX": 25,
+        "gridY": 30
+      },
+      {
+        "monsterTemplateId": "bugbear",
+        "gridX": 27,
+        "gridY": 30
+      },
+      {
+        "monsterTemplateId": "bugbear",
+        "gridX": 29,
+        "gridY": 30
+      },
+      {
+        "monsterTemplateId": "bugbear",
+        "gridX": 25,
+        "gridY": 32
+      },
+      {
+        "monsterTemplateId": "bugbear",
+        "gridX": 27,
+        "gridY": 32
+      }
+    ],
+    "partyEntryCells": [
+      {
+        "x": 21,
+        "y": 31
+      },
+      {
+        "x": 22,
+        "y": 31
+      },
+      {
+        "x": 21,
+        "y": 32
+      },
+      {
+        "x": 22,
+        "y": 32
+      }
+    ],
+    "environmentalRules": [
+      {
+        "ruleId": "wave_echo_rolling_thunder",
+        "nameRu": "Северная казарма",
+        "descriptionRu": "Старые каменные кровати стоят вдоль стен барака, освещаемого раскалённой железной жаровней в центре комнаты.",
+        "scriptedTriggerKey": "wave_echo_rolling_thunder"
+      }
+    ],
+    "xpRewardTotal": 1000,
+    "victoryFlagsToSet": [
+      "clear_we_11"
+    ]
+  },
+  {
+    "id": "enc_we_12",
+    "nameRu": "Плавильня",
+    "locationId": "wave_echo_cave",
+    "roomId": "we_12",
+    "battlemapId": "bm_wave_echo_cave",
+    "triggerConditionRu": "Вход в область",
+    "isOptionalOrAvoidable": false,
+    "parleyPossible": false,
+    "enemySpawns": [
+      {
+        "monsterTemplateId": "flameskull",
+        "gridX": 47,
+        "gridY": 34
+      },
+      {
+        "monsterTemplateId": "zombie",
+        "gridX": 49,
+        "gridY": 34
+      },
+      {
+        "monsterTemplateId": "zombie",
+        "gridX": 51,
+        "gridY": 34
+      },
+      {
+        "monsterTemplateId": "zombie",
+        "gridX": 47,
+        "gridY": 36
+      },
+      {
+        "monsterTemplateId": "zombie",
+        "gridX": 49,
+        "gridY": 36
+      },
+      {
+        "monsterTemplateId": "zombie",
+        "gridX": 51,
+        "gridY": 36
+      },
+      {
+        "monsterTemplateId": "zombie",
+        "gridX": 47,
+        "gridY": 38
+      },
+      {
+        "monsterTemplateId": "zombie",
+        "gridX": 49,
+        "gridY": 38
+      },
+      {
+        "monsterTemplateId": "zombie",
+        "gridX": 51,
+        "gridY": 38
+      }
+    ],
+    "partyEntryCells": [
+      {
+        "x": 43,
+        "y": 35
+      },
+      {
+        "x": 44,
+        "y": 35
+      },
+      {
+        "x": 43,
+        "y": 36
+      },
+      {
+        "x": 44,
+        "y": 36
+      }
+    ],
+    "environmentalRules": [
+      {
+        "ruleId": "wave_echo_rolling_thunder",
+        "nameRu": "Плавильня",
+        "descriptionRu": "Кузнечный горн и механические кузнечные меха, работающие от водяного колеса, занимают большую часть комнаты.",
+        "scriptedTriggerKey": "wave_echo_rolling_thunder"
+      }
+    ],
+    "xpRewardTotal": 1500,
+    "victoryFlagsToSet": [
+      "clear_we_12"
+    ]
+  },
+  {
+    "id": "enc_we_14",
+    "nameRu": "Покои магов",
+    "locationId": "wave_echo_cave",
+    "roomId": "we_14",
+    "battlemapId": "bm_wave_echo_cave",
+    "triggerConditionRu": "Вход в область",
+    "isOptionalOrAvoidable": true,
+    "parleyPossible": true,
+    "enemySpawns": [
+      {
+        "monsterTemplateId": "wraith",
+        "gridX": 67,
+        "gridY": 54
+      }
+    ],
+    "partyEntryCells": [
+      {
+        "x": 63,
+        "y": 55
+      },
+      {
+        "x": 64,
+        "y": 55
+      },
+      {
+        "x": 63,
+        "y": 56
+      },
+      {
+        "x": 64,
+        "y": 56
+      }
+    ],
+    "environmentalRules": [
+      {
+        "ruleId": "wave_echo_rolling_thunder",
+        "nameRu": "Покои магов",
+        "descriptionRu": "Пыль, пепел, почерневшие от огня стены и кучи обломков под осевшим потолком указывают на то, что в этой комнате произошёл разрушительный взрыв.",
+        "scriptedTriggerKey": "wave_echo_rolling_thunder"
+      }
+    ],
+    "xpRewardTotal": 700,
+    "victoryFlagsToSet": [
+      "clear_we_14"
+    ]
+  },
+  {
+    "id": "enc_we_15",
+    "nameRu": "Кузница заклинаний",
+    "locationId": "wave_echo_cave",
+    "roomId": "we_15",
+    "battlemapId": "bm_wave_echo_cave",
+    "triggerConditionRu": "Вход в область",
+    "isOptionalOrAvoidable": true,
+    "parleyPossible": true,
+    "enemySpawns": [
+      {
+        "monsterTemplateId": "spectator",
+        "gridX": 65,
+        "gridY": 42
+      }
+    ],
+    "partyEntryCells": [
+      {
+        "x": 61,
+        "y": 43
+      },
+      {
+        "x": 62,
+        "y": 43
+      },
+      {
+        "x": 61,
+        "y": 44
+      },
+      {
+        "x": 62,
+        "y": 44
+      }
+    ],
+    "environmentalRules": [
+      {
+        "ruleId": "spell_forge_empower",
+        "nameRu": "Кузница заклинаний",
+        "descriptionRu": "Большая мастерская сильно пострадала в древней магической битве, опустошившей рудник.",
+        "scriptedTriggerKey": "spell_forge_empower"
+      }
+    ],
+    "xpRewardTotal": 700,
+    "victoryFlagsToSet": [
+      "clear_we_15"
+    ]
+  },
+  {
+    "id": "enc_we_18",
+    "nameRu": "Обрушившаяся пещера",
+    "locationId": "wave_echo_cave",
+    "roomId": "we_18",
+    "battlemapId": "bm_wave_echo_cave",
+    "triggerConditionRu": "Вход в область",
+    "isOptionalOrAvoidable": false,
+    "parleyPossible": false,
+    "enemySpawns": [
+      {
+        "monsterTemplateId": "ochre_jelly",
+        "gridX": 26,
+        "gridY": 20
+      }
+    ],
+    "partyEntryCells": [
+      {
+        "x": 22,
+        "y": 21
+      },
+      {
+        "x": 23,
+        "y": 21
+      },
+      {
+        "x": 22,
+        "y": 22
+      },
+      {
+        "x": 23,
+        "y": 22
+      }
+    ],
+    "environmentalRules": [
+      {
+        "ruleId": "wave_echo_rolling_thunder",
+        "nameRu": "Обрушившаяся пещера",
+        "descriptionRu": "Широкий разлом занимает восточную половину пещеры.",
+        "scriptedTriggerKey": "wave_echo_rolling_thunder"
+      }
+    ],
+    "xpRewardTotal": 450,
+    "victoryFlagsToSet": [
+      "clear_we_18"
+    ]
+  },
+  {
+    "id": "enc_we_19",
+    "nameRu": "Храм Думатойна",
+    "locationId": "wave_echo_cave",
+    "roomId": "we_19",
+    "battlemapId": "bm_wave_echo_cave",
+    "triggerConditionRu": "Вход в область",
+    "isOptionalOrAvoidable": false,
+    "parleyPossible": false,
+    "enemySpawns": [
+      {
+        "monsterTemplateId": "spider_mage",
+        "gridX": 9,
+        "gridY": 12
+      },
+      {
+        "monsterTemplateId": "giant_spider",
+        "gridX": 11,
+        "gridY": 12
+      },
+      {
+        "monsterTemplateId": "giant_spider",
+        "gridX": 13,
+        "gridY": 12
+      },
+      {
+        "monsterTemplateId": "giant_spider",
+        "gridX": 9,
+        "gridY": 14
+      },
+      {
+        "monsterTemplateId": "giant_spider",
+        "gridX": 11,
+        "gridY": 14
+      },
+      {
+        "monsterTemplateId": "bugbear",
+        "gridX": 13,
+        "gridY": 14
+      },
+      {
+        "monsterTemplateId": "bugbear",
+        "gridX": 9,
+        "gridY": 16
+      }
+    ],
+    "partyEntryCells": [
+      {
+        "x": 5,
+        "y": 13
+      },
+      {
+        "x": 6,
+        "y": 13
+      },
+      {
+        "x": 5,
+        "y": 14
+      },
+      {
+        "x": 6,
+        "y": 14
+      }
+    ],
+    "environmentalRules": [
+      {
+        "ruleId": "wave_echo_rolling_thunder",
+        "nameRu": "Храм Думатойна",
+        "descriptionRu": "Шесть потрескавшихся мраморных колонн стоят вдоль стен зала, в северной части которого установлена девятифутовая статуя дварфа, сидящего на троне с могучим каменным молотом на коленях.",
+        "scriptedTriggerKey": "wave_echo_rolling_thunder"
+      }
+    ],
+    "xpRewardTotal": 1650,
+    "victoryFlagsToSet": [
+      "clear_we_19"
+    ]
+  },
+  {
+    "id": "enc_well_1",
+    "nameRu": "Руины башни",
+    "locationId": "old_owl_well",
+    "roomId": "well_1",
+    "battlemapId": "bm_old_owl_well",
+    "triggerConditionRu": "Вход в область",
+    "isOptionalOrAvoidable": true,
+    "parleyPossible": true,
+    "enemySpawns": [
+      {
+        "monsterTemplateId": "evil_mage",
+        "customNameRu": "Хамун Кост",
+        "gridX": 11,
+        "gridY": 5
+      },
+      {
+        "monsterTemplateId": "zombie",
+        "gridX": 13,
+        "gridY": 5
+      },
+      {
+        "monsterTemplateId": "zombie",
+        "gridX": 15,
+        "gridY": 5
+      },
+      {
+        "monsterTemplateId": "zombie",
+        "gridX": 11,
+        "gridY": 7
+      },
+      {
+        "monsterTemplateId": "zombie",
+        "gridX": 13,
+        "gridY": 7
+      },
+      {
+        "monsterTemplateId": "zombie",
+        "gridX": 15,
+        "gridY": 7
+      },
+      {
+        "monsterTemplateId": "zombie",
+        "gridX": 11,
+        "gridY": 9
+      },
+      {
+        "monsterTemplateId": "zombie",
+        "gridX": 13,
+        "gridY": 9
+      },
+      {
+        "monsterTemplateId": "zombie",
+        "gridX": 15,
+        "gridY": 9
+      },
+      {
+        "monsterTemplateId": "zombie",
+        "gridX": 11,
+        "gridY": 11
+      },
+      {
+        "monsterTemplateId": "zombie",
+        "gridX": 13,
+        "gridY": 11
+      },
+      {
+        "monsterTemplateId": "zombie",
+        "gridX": 15,
+        "gridY": 11
+      },
+      {
+        "monsterTemplateId": "zombie",
+        "gridX": 11,
+        "gridY": 13
+      }
+    ],
+    "partyEntryCells": [
+      {
+        "x": 7,
+        "y": 6
+      },
+      {
+        "x": 8,
+        "y": 6
+      },
+      {
+        "x": 7,
+        "y": 7
+      },
+      {
+        "x": 8,
+        "y": 7
+      }
+    ],
+    "environmentalRules": [],
+    "xpRewardTotal": 800,
+    "victoryFlagsToSet": [
+      "clear_well_1"
+    ]
+  },
+  {
+    "id": "enc_tor_1",
+    "nameRu": "Пещера орков",
+    "locationId": "wyvern_tor",
+    "roomId": "tor_1",
+    "battlemapId": "bm_wyvern_tor",
+    "triggerConditionRu": "Вход в область",
+    "isOptionalOrAvoidable": false,
+    "parleyPossible": false,
+    "enemySpawns": [
+      {
+        "monsterTemplateId": "orc",
+        "customNameRu": "Бругор",
+        "gridX": 11,
+        "gridY": 5
+      },
+      {
+        "monsterTemplateId": "orc",
+        "gridX": 13,
+        "gridY": 5
+      },
+      {
+        "monsterTemplateId": "orc",
+        "gridX": 15,
+        "gridY": 5
+      },
+      {
+        "monsterTemplateId": "orc",
+        "gridX": 11,
+        "gridY": 7
+      },
+      {
+        "monsterTemplateId": "orc",
+        "gridX": 13,
+        "gridY": 7
+      },
+      {
+        "monsterTemplateId": "orc",
+        "gridX": 15,
+        "gridY": 7
+      },
+      {
+        "monsterTemplateId": "orc",
+        "gridX": 11,
+        "gridY": 9
+      },
+      {
+        "monsterTemplateId": "ogre",
+        "customNameRu": "Гог",
+        "gridX": 13,
+        "gridY": 9
+      }
+    ],
+    "partyEntryCells": [
+      {
+        "x": 7,
+        "y": 6
+      },
+      {
+        "x": 8,
+        "y": 6
+      },
+      {
+        "x": 7,
+        "y": 7
+      },
+      {
+        "x": 8,
+        "y": 7
+      }
+    ],
+    "environmentalRules": [],
+    "xpRewardTotal": 1150,
+    "victoryFlagsToSet": [
+      "clear_tor_1"
+    ]
+  }
+]

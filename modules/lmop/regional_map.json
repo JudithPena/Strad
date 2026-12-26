@@ -1,0 +1,783 @@
+{
+  "id": "region_sword_coast",
+  "nameRu": "Побережье Меча",
+  "imageAsset": "map_region.jpg",
+  "widthPx": 1489,
+  "heightPx": 2105,
+  "scaleTextRu": "1 гекс = 5 миль",
+  "milesPerHex": 5,
+  "pins": [
+    {
+      "locationId": "road",
+      "nameRu": "Триборская тропа",
+      "xNorm": 0.4,
+      "yNorm": 0.7131313131313132,
+      "iconType": "camp",
+      "initiallyDiscovered": true,
+      "travelRoutes": [
+        {
+          "targetLocationId": "cragmaw_hideout",
+          "distanceMiles": 5,
+          "terrain": "trail",
+          "baseTravelHours": 1.6666666666666667,
+          "encounterRisk": "none"
+        },
+        {
+          "targetLocationId": "phandalin",
+          "distanceMiles": 20,
+          "terrain": "trail",
+          "baseTravelHours": 6.666666666666667,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "redbrand_hideout",
+          "distanceMiles": 20,
+          "terrain": "trail",
+          "baseTravelHours": 6.666666666666667,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "thundertree",
+          "distanceMiles": 40,
+          "terrain": "trail",
+          "baseTravelHours": 13.333333333333334,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "cragmaw_castle",
+          "distanceMiles": 25,
+          "terrain": "trail",
+          "baseTravelHours": 8.333333333333334,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "wave_echo_cave",
+          "distanceMiles": 30,
+          "terrain": "trail",
+          "baseTravelHours": 10,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "agatha",
+          "distanceMiles": 55,
+          "terrain": "trail",
+          "baseTravelHours": 18.333333333333332,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "old_owl_well",
+          "distanceMiles": 60,
+          "terrain": "trail",
+          "baseTravelHours": 20,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "wyvern_tor",
+          "distanceMiles": 60,
+          "terrain": "trail",
+          "baseTravelHours": 20,
+          "encounterRisk": "medium"
+        }
+      ]
+    },
+    {
+      "locationId": "cragmaw_hideout",
+      "nameRu": "Убежище Каменных Пастей",
+      "xNorm": 0.4342857142857143,
+      "yNorm": 0.696969696969697,
+      "iconType": "dungeon",
+      "initiallyDiscovered": false,
+      "spoilerCoverPatch": {
+        "xNorm": 0.41714285714285715,
+        "yNorm": 0.6494949494949495,
+        "widthNorm": 0.12571428571428572,
+        "heightNorm": 0.05858585858585859
+      },
+      "travelRoutes": [
+        {
+          "targetLocationId": "road",
+          "distanceMiles": 5,
+          "terrain": "trail",
+          "baseTravelHours": 1.6666666666666667,
+          "encounterRisk": "none"
+        },
+        {
+          "targetLocationId": "phandalin",
+          "distanceMiles": 20,
+          "terrain": "trail",
+          "baseTravelHours": 6.666666666666667,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "redbrand_hideout",
+          "distanceMiles": 20,
+          "terrain": "trail",
+          "baseTravelHours": 6.666666666666667,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "thundertree",
+          "distanceMiles": 35,
+          "terrain": "trail",
+          "baseTravelHours": 11.666666666666666,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "cragmaw_castle",
+          "distanceMiles": 20,
+          "terrain": "trail",
+          "baseTravelHours": 6.666666666666667,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "wave_echo_cave",
+          "distanceMiles": 30,
+          "terrain": "trail",
+          "baseTravelHours": 10,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "agatha",
+          "distanceMiles": 50,
+          "terrain": "trail",
+          "baseTravelHours": 16.666666666666668,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "old_owl_well",
+          "distanceMiles": 55,
+          "terrain": "trail",
+          "baseTravelHours": 18.333333333333332,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "wyvern_tor",
+          "distanceMiles": 55,
+          "terrain": "trail",
+          "baseTravelHours": 18.333333333333332,
+          "encounterRisk": "medium"
+        }
+      ]
+    },
+    {
+      "locationId": "phandalin",
+      "nameRu": "Фандалин",
+      "xNorm": 0.57,
+      "yNorm": 0.7525252525252525,
+      "iconType": "town",
+      "initiallyDiscovered": true,
+      "travelRoutes": [
+        {
+          "targetLocationId": "road",
+          "distanceMiles": 20,
+          "terrain": "trail",
+          "baseTravelHours": 6.666666666666667,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "cragmaw_hideout",
+          "distanceMiles": 20,
+          "terrain": "trail",
+          "baseTravelHours": 6.666666666666667,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "redbrand_hideout",
+          "distanceMiles": 1,
+          "terrain": "trail",
+          "baseTravelHours": 0.3333333333333333,
+          "encounterRisk": "none"
+        },
+        {
+          "targetLocationId": "thundertree",
+          "distanceMiles": 50,
+          "terrain": "trail",
+          "baseTravelHours": 16.666666666666668,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "cragmaw_castle",
+          "distanceMiles": 25,
+          "terrain": "trail",
+          "baseTravelHours": 8.333333333333334,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "wave_echo_cave",
+          "distanceMiles": 10,
+          "terrain": "trail",
+          "baseTravelHours": 3.3333333333333335,
+          "encounterRisk": "none"
+        },
+        {
+          "targetLocationId": "agatha",
+          "distanceMiles": 45,
+          "terrain": "trail",
+          "baseTravelHours": 15,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "old_owl_well",
+          "distanceMiles": 45,
+          "terrain": "trail",
+          "baseTravelHours": 15,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "wyvern_tor",
+          "distanceMiles": 40,
+          "terrain": "trail",
+          "baseTravelHours": 13.333333333333334,
+          "encounterRisk": "medium"
+        }
+      ]
+    },
+    {
+      "locationId": "redbrand_hideout",
+      "nameRu": "Убежище Красноклеймённых",
+      "xNorm": 0.5828571428571429,
+      "yNorm": 0.7525252525252525,
+      "iconType": "dungeon",
+      "initiallyDiscovered": false,
+      "travelRoutes": [
+        {
+          "targetLocationId": "road",
+          "distanceMiles": 20,
+          "terrain": "trail",
+          "baseTravelHours": 6.666666666666667,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "cragmaw_hideout",
+          "distanceMiles": 20,
+          "terrain": "trail",
+          "baseTravelHours": 6.666666666666667,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "phandalin",
+          "distanceMiles": 1,
+          "terrain": "trail",
+          "baseTravelHours": 0.3333333333333333,
+          "encounterRisk": "none"
+        },
+        {
+          "targetLocationId": "thundertree",
+          "distanceMiles": 50,
+          "terrain": "trail",
+          "baseTravelHours": 16.666666666666668,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "cragmaw_castle",
+          "distanceMiles": 25,
+          "terrain": "trail",
+          "baseTravelHours": 8.333333333333334,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "wave_echo_cave",
+          "distanceMiles": 10,
+          "terrain": "trail",
+          "baseTravelHours": 3.3333333333333335,
+          "encounterRisk": "none"
+        },
+        {
+          "targetLocationId": "agatha",
+          "distanceMiles": 45,
+          "terrain": "trail",
+          "baseTravelHours": 15,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "old_owl_well",
+          "distanceMiles": 45,
+          "terrain": "trail",
+          "baseTravelHours": 15,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "wyvern_tor",
+          "distanceMiles": 40,
+          "terrain": "trail",
+          "baseTravelHours": 13.333333333333334,
+          "encounterRisk": "medium"
+        }
+      ]
+    },
+    {
+      "locationId": "thundertree",
+      "nameRu": "Громодеревье",
+      "xNorm": 0.4157142857142857,
+      "yNorm": 0.4707070707070707,
+      "iconType": "dungeon",
+      "initiallyDiscovered": false,
+      "spoilerCoverPatch": {
+        "xNorm": 0.3942857142857143,
+        "yNorm": 0.45454545454545453,
+        "widthNorm": 0.1742857142857143,
+        "heightNorm": 0.05858585858585859
+      },
+      "travelRoutes": [
+        {
+          "targetLocationId": "road",
+          "distanceMiles": 40,
+          "terrain": "trail",
+          "baseTravelHours": 13.333333333333334,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "cragmaw_hideout",
+          "distanceMiles": 35,
+          "terrain": "trail",
+          "baseTravelHours": 11.666666666666666,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "phandalin",
+          "distanceMiles": 50,
+          "terrain": "trail",
+          "baseTravelHours": 16.666666666666668,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "redbrand_hideout",
+          "distanceMiles": 50,
+          "terrain": "trail",
+          "baseTravelHours": 16.666666666666668,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "cragmaw_castle",
+          "distanceMiles": 25,
+          "terrain": "trail",
+          "baseTravelHours": 8.333333333333334,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "wave_echo_cave",
+          "distanceMiles": 55,
+          "terrain": "trail",
+          "baseTravelHours": 18.333333333333332,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "agatha",
+          "distanceMiles": 45,
+          "terrain": "trail",
+          "baseTravelHours": 15,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "old_owl_well",
+          "distanceMiles": 60,
+          "terrain": "trail",
+          "baseTravelHours": 20,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "wyvern_tor",
+          "distanceMiles": 65,
+          "terrain": "trail",
+          "baseTravelHours": 21.666666666666668,
+          "encounterRisk": "medium"
+        }
+      ]
+    },
+    {
+      "locationId": "cragmaw_castle",
+      "nameRu": "Замок Каменной Пасти",
+      "xNorm": 0.5528571428571428,
+      "yNorm": 0.597979797979798,
+      "iconType": "dungeon",
+      "initiallyDiscovered": false,
+      "spoilerCoverPatch": {
+        "xNorm": 0.4471428571428571,
+        "yNorm": 0.5555555555555556,
+        "widthNorm": 0.1742857142857143,
+        "heightNorm": 0.05858585858585859
+      },
+      "travelRoutes": [
+        {
+          "targetLocationId": "road",
+          "distanceMiles": 25,
+          "terrain": "trail",
+          "baseTravelHours": 8.333333333333334,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "cragmaw_hideout",
+          "distanceMiles": 20,
+          "terrain": "trail",
+          "baseTravelHours": 6.666666666666667,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "phandalin",
+          "distanceMiles": 25,
+          "terrain": "trail",
+          "baseTravelHours": 8.333333333333334,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "redbrand_hideout",
+          "distanceMiles": 25,
+          "terrain": "trail",
+          "baseTravelHours": 8.333333333333334,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "thundertree",
+          "distanceMiles": 25,
+          "terrain": "trail",
+          "baseTravelHours": 8.333333333333334,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "wave_echo_cave",
+          "distanceMiles": 30,
+          "terrain": "trail",
+          "baseTravelHours": 10,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "agatha",
+          "distanceMiles": 30,
+          "terrain": "trail",
+          "baseTravelHours": 10,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "old_owl_well",
+          "distanceMiles": 40,
+          "terrain": "trail",
+          "baseTravelHours": 13.333333333333334,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "wyvern_tor",
+          "distanceMiles": 40,
+          "terrain": "trail",
+          "baseTravelHours": 13.333333333333334,
+          "encounterRisk": "medium"
+        }
+      ]
+    },
+    {
+      "locationId": "wave_echo_cave",
+      "nameRu": "Пещера Морского Эха",
+      "xNorm": 0.67,
+      "yNorm": 0.7484848484848485,
+      "iconType": "dungeon",
+      "initiallyDiscovered": false,
+      "spoilerCoverPatch": {
+        "xNorm": 0.5585714285714286,
+        "yNorm": 0.703030303030303,
+        "widthNorm": 0.1742857142857143,
+        "heightNorm": 0.05858585858585859
+      },
+      "travelRoutes": [
+        {
+          "targetLocationId": "road",
+          "distanceMiles": 30,
+          "terrain": "trail",
+          "baseTravelHours": 10,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "cragmaw_hideout",
+          "distanceMiles": 30,
+          "terrain": "trail",
+          "baseTravelHours": 10,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "phandalin",
+          "distanceMiles": 10,
+          "terrain": "trail",
+          "baseTravelHours": 3.3333333333333335,
+          "encounterRisk": "none"
+        },
+        {
+          "targetLocationId": "redbrand_hideout",
+          "distanceMiles": 10,
+          "terrain": "trail",
+          "baseTravelHours": 3.3333333333333335,
+          "encounterRisk": "none"
+        },
+        {
+          "targetLocationId": "thundertree",
+          "distanceMiles": 55,
+          "terrain": "trail",
+          "baseTravelHours": 18.333333333333332,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "cragmaw_castle",
+          "distanceMiles": 30,
+          "terrain": "trail",
+          "baseTravelHours": 10,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "agatha",
+          "distanceMiles": 40,
+          "terrain": "trail",
+          "baseTravelHours": 13.333333333333334,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "old_owl_well",
+          "distanceMiles": 35,
+          "terrain": "trail",
+          "baseTravelHours": 11.666666666666666,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "wyvern_tor",
+          "distanceMiles": 30,
+          "terrain": "trail",
+          "baseTravelHours": 10,
+          "encounterRisk": "medium"
+        }
+      ]
+    },
+    {
+      "locationId": "agatha",
+      "nameRu": "Логово Агаты",
+      "xNorm": 0.7757142857142857,
+      "yNorm": 0.5232323232323233,
+      "iconType": "dungeon",
+      "initiallyDiscovered": false,
+      "spoilerCoverPatch": {
+        "xNorm": 0.6257142857142857,
+        "yNorm": 0.5060606060606061,
+        "widthNorm": 0.1742857142857143,
+        "heightNorm": 0.03232323232323232
+      },
+      "travelRoutes": [
+        {
+          "targetLocationId": "road",
+          "distanceMiles": 55,
+          "terrain": "trail",
+          "baseTravelHours": 18.333333333333332,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "cragmaw_hideout",
+          "distanceMiles": 50,
+          "terrain": "trail",
+          "baseTravelHours": 16.666666666666668,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "phandalin",
+          "distanceMiles": 45,
+          "terrain": "trail",
+          "baseTravelHours": 15,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "redbrand_hideout",
+          "distanceMiles": 45,
+          "terrain": "trail",
+          "baseTravelHours": 15,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "thundertree",
+          "distanceMiles": 45,
+          "terrain": "trail",
+          "baseTravelHours": 15,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "cragmaw_castle",
+          "distanceMiles": 30,
+          "terrain": "trail",
+          "baseTravelHours": 10,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "wave_echo_cave",
+          "distanceMiles": 40,
+          "terrain": "trail",
+          "baseTravelHours": 13.333333333333334,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "old_owl_well",
+          "distanceMiles": 20,
+          "terrain": "trail",
+          "baseTravelHours": 6.666666666666667,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "wyvern_tor",
+          "distanceMiles": 30,
+          "terrain": "trail",
+          "baseTravelHours": 10,
+          "encounterRisk": "medium"
+        }
+      ]
+    },
+    {
+      "locationId": "old_owl_well",
+      "nameRu": "Колодец Старой Совы",
+      "xNorm": 0.8971428571428571,
+      "yNorm": 0.602020202020202,
+      "iconType": "dungeon",
+      "initiallyDiscovered": false,
+      "spoilerCoverPatch": {
+        "xNorm": 0.7857142857142857,
+        "yNorm": 0.5575757575757576,
+        "widthNorm": 0.1742857142857143,
+        "heightNorm": 0.05858585858585859
+      },
+      "travelRoutes": [
+        {
+          "targetLocationId": "road",
+          "distanceMiles": 60,
+          "terrain": "trail",
+          "baseTravelHours": 20,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "cragmaw_hideout",
+          "distanceMiles": 55,
+          "terrain": "trail",
+          "baseTravelHours": 18.333333333333332,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "phandalin",
+          "distanceMiles": 45,
+          "terrain": "trail",
+          "baseTravelHours": 15,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "redbrand_hideout",
+          "distanceMiles": 45,
+          "terrain": "trail",
+          "baseTravelHours": 15,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "thundertree",
+          "distanceMiles": 60,
+          "terrain": "trail",
+          "baseTravelHours": 20,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "cragmaw_castle",
+          "distanceMiles": 40,
+          "terrain": "trail",
+          "baseTravelHours": 13.333333333333334,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "wave_echo_cave",
+          "distanceMiles": 35,
+          "terrain": "trail",
+          "baseTravelHours": 11.666666666666666,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "agatha",
+          "distanceMiles": 20,
+          "terrain": "trail",
+          "baseTravelHours": 6.666666666666667,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "wyvern_tor",
+          "distanceMiles": 10,
+          "terrain": "trail",
+          "baseTravelHours": 3.3333333333333335,
+          "encounterRisk": "none"
+        }
+      ]
+    },
+    {
+      "locationId": "wyvern_tor",
+      "nameRu": "Вершина Виверны",
+      "xNorm": 0.9014285714285715,
+      "yNorm": 0.6666666666666666,
+      "iconType": "dungeon",
+      "initiallyDiscovered": false,
+      "spoilerCoverPatch": {
+        "xNorm": 0.7428571428571429,
+        "yNorm": 0.6313131313131313,
+        "widthNorm": 0.1742857142857143,
+        "heightNorm": 0.05858585858585859
+      },
+      "travelRoutes": [
+        {
+          "targetLocationId": "road",
+          "distanceMiles": 60,
+          "terrain": "trail",
+          "baseTravelHours": 20,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "cragmaw_hideout",
+          "distanceMiles": 55,
+          "terrain": "trail",
+          "baseTravelHours": 18.333333333333332,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "phandalin",
+          "distanceMiles": 40,
+          "terrain": "trail",
+          "baseTravelHours": 13.333333333333334,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "redbrand_hideout",
+          "distanceMiles": 40,
+          "terrain": "trail",
+          "baseTravelHours": 13.333333333333334,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "thundertree",
+          "distanceMiles": 65,
+          "terrain": "trail",
+          "baseTravelHours": 21.666666666666668,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "cragmaw_castle",
+          "distanceMiles": 40,
+          "terrain": "trail",
+          "baseTravelHours": 13.333333333333334,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "wave_echo_cave",
+          "distanceMiles": 30,
+          "terrain": "trail",
+          "baseTravelHours": 10,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "agatha",
+          "distanceMiles": 30,
+          "terrain": "trail",
+          "baseTravelHours": 10,
+          "encounterRisk": "medium"
+        },
+        {
+          "targetLocationId": "old_owl_well",
+          "distanceMiles": 10,
+          "terrain": "trail",
+          "baseTravelHours": 3.3333333333333335,
+          "encounterRisk": "none"
+        }
+      ]
+    }
+  ]
+}
