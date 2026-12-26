@@ -10,11 +10,11 @@ export function MutationValidator(
   t: Tool,
 ): MutationValidationResult {
   const { s, m } = c;
-  const member = (id: string) => s.party.some((h) => h.id === id);
+  const member = (id: string) => s.party.some((h) => h.id === id && h.currentHp > 0);
   const valid = () => {
     if (!ProposedEngineToolCallSchema.safeParse(t).success || s.pending)
       return false;
-    if ("dc" in t && (!Number.isInteger(t.dc) || t.dc < 1 || t.dc > 30))
+    if ("dc" in t && (!Number.isInteger(t.dc) || t.dc < 5 || t.dc > 30))
       return false;
     if (s.combat && t.tool !== "resolve_combat_stunt") return false;
     switch (t.tool) {
@@ -57,7 +57,7 @@ export function MutationValidator(
       case "update_npc_disposition":
         return m.npcs.some((n) => n.id === t.npcId && n.homeRoomId === s.room);
       case "advance_time":
-        return Number.isInteger(t.minutes) && t.minutes > 0 && t.minutes <= 60;
+        return Number.isInteger(t.minutes) && t.minutes > 0 && t.minutes <= 720;
       case "trigger_rest":
         return !encounter(c);
       case "grant_inspiration":
