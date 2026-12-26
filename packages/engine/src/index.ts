@@ -5,3 +5,8 @@ export * from "./rules/rules";
 export * from "./spells/spellExecutor";
 export * from "./inventory/inventoryManager";
 export * from "./conditions/conditionEngine";
+export * from "./combat/combat";
+export * from "./campaign/state";
+export * from "./spatial/gridGeometry";
+export * from "./campaign/campaignEngine";
+export * from "./validator/mutationValidator";

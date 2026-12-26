@@ -14535,6 +14535,7 @@
       "room": "town_2",
       "nameRu": "Сдать повозку",
       "textRu": "«Десять золотых на брата, как договаривались!»",
+      "gold": 40,
       "complete": "q_meet_in_phandalin",
       "npc": "barthen"
     },

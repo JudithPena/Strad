@@ -134,7 +134,7 @@ export const choices: Choice[] = [
     "wagon",
     "Сдать повозку",
     "«Десять золотых на брата, как договаривались!»",
-    { complete: q(0), npc: "barthen" },
+    { complete: q(0), gold: 40, npc: "barthen" },
   ),
   c(
     "town_3",
