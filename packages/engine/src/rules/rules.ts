@@ -43,9 +43,12 @@ export function check(
     mod(h.abilities[ability]) +
     Math.floor(h.proficiencyBonus * trained) +
     (save ? Number(h.moduleExtensions?.saveBonus ?? 0) : 0);
-  const penalty = save
-    ? state.savePenalty || (ability === "DEX" && has(h, "restrained"))
-    : state.checkPenalty;
+  const penalty =
+    (!!h.moduleExtensions?.heavyLoad &&
+      ["STR", "DEX", "CON"].includes(ability)) ||
+    (save
+      ? state.savePenalty || (ability === "DEX" && has(h, "restrained"))
+      : state.checkPenalty);
   const result = roll(
     r,
     "1d20" + (bonus >= 0 ? "+" : "") + bonus,

@@ -42,6 +42,10 @@ export function Wizard() {
     [name, rename] = useState(pack.titleRu),
     [editing, edit] = useState(false);
   const [party, change] = useState<(string | Draft)[]>([]);
+  const nextIndex =
+    [0, 1, 2, 3].find(
+      (i) => !party.some((t) => typeof t !== "string" && t.rollIndex === i),
+    ) ?? 0;
   function toggle(id: string) {
     change(party.includes(id) ? party.filter((t) => t !== id) : [...party, id]);
   }
@@ -61,10 +65,10 @@ export function Wizard() {
     <Window title={editing ? "Новый герой" : "Новая кампания"} wide>
       {editing ? (
         <Builder
-          seed={seed + party.length}
+          seed={seed + nextIndex}
           back={() => edit(false)}
           save={(d) => {
-            change([...party, d]);
+            change([...party, { ...d, rollIndex: nextIndex }]);
             edit(false);
             set({ error: "" });
           }}
@@ -125,6 +129,9 @@ export function Wizard() {
                   <input
                     type="number"
                     min={0}
+                    disabled={party.some(
+                      (t) => typeof t !== "string" && t.method === "rolled",
+                    )}
                     value={seed}
                     onChange={(e) => random(Number(e.target.value))}
                   />

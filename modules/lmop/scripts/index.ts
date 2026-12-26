@@ -11,6 +11,7 @@ export const plugins: Record<string, Plugin> = {
     const count = Number(c.s.flags.floods ?? 0);
     ensure(count < 2, "Обе дамбы уже разрушены");
     c.s.flags.floods = count + 1;
+    delete c.s.flags.washed_out;
     c.s.flags.cragmaw_dam_broken = true;
     for (const h of c.s.party) {
       if (

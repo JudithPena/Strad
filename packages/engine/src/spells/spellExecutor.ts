@@ -1,3 +1,4 @@
+import { mod, type AbilityKey } from "@chronicle/shared";
 import type {
   CharacterSheet as Hero,
   SpellTemplate as Spell,
@@ -14,6 +15,8 @@ export function cast(
   pact = false,
   components = false,
 ) {
+  const ritualBook = !!h.moduleExtensions?.["ritual_" + s.id];
+  const initiate = h.resources.find((t) => t.id === "initiate_" + s.id);
   const b = h.spellcasting,
     bonus = s.actionCost === "bonus_action";
   ensure(
@@ -28,9 +31,15 @@ export function cast(
       ...b.preparedSpellIds,
       ...b.knownCantripIds,
       ...b.alwaysPreparedSpellIds,
-      ...(ritual ||
-      h.classes.some((c) =>
-        ["sorcerer", "bard", "warlock", "ranger"].includes(c.classId),
+      ...((ritual &&
+        (ritualBook ||
+          h.classes.some(
+            (k) => k.classId === "wizard" && s.classes.includes("wizard"),
+          ))) ||
+      h.classes.some(
+        (c) =>
+          ["sorcerer", "bard", "warlock", "ranger"].includes(c.classId) &&
+          s.classes.includes(c.classId),
       )
         ? b.knownSpellIds
         : []),
@@ -51,11 +60,21 @@ export function cast(
   if (ritual)
     ensure(
       s.ritual &&
-        h.classes.some((c) =>
-          ["wizard", "cleric", "druid", "bard"].includes(c.classId),
-        ),
+        (ritualBook ||
+          h.classes.some((c) =>
+            ["wizard", "cleric", "druid", "bard"].includes(c.classId),
+          )),
     );
+  else if (initiate && level === 1 && initiate.current) initiate.current--;
   else if (level) {
+    ensure(
+      !initiate || h.classes.some((k) => s.classes.includes(k.classId)),
+      "Дар черты исчерпан до продолжительного отдыха",
+    );
+    ensure(
+      !ritualBook || b.preparedSpellIds.includes(s.id),
+      "Можно сотворить только ритуалом",
+    );
     const slot = pact ? b.pactMagic : b.slots.find((t) => t.level === level);
     ensure(
       slot && slot.current > 0 && (!pact || level === b.pactMagic?.slotLevel),
@@ -81,6 +100,12 @@ export function cast(
     hybrid: s.resolutionMode === "hybrid_ai_adjudicated",
   };
 }
+export function spellBonus(h: Hero, s: Spell) {
+  const key = h.moduleExtensions?.["casting_" + s.id];
+  return typeof key === "string" && Object.hasOwn(h.abilities, key)
+    ? h.proficiencyBonus + mod(h.abilities[key as AbilityKey])
+    : (h.spellcasting.spellAttackBonus ?? h.proficiencyBonus);
+}
 export function spellRoll(r: SeededRng, s: Spell, level: number, h: Hero) {
   const formula = s.healingFormula ?? s.damageFormula;
   if (!formula) return 0;
@@ -91,7 +116,7 @@ export function spellRoll(r: SeededRng, s: Spell, level: number, h: Hero) {
       total += d(r, s.upcastScaling.extraDicePerSlot);
   if (s.healingFormula)
     total +=
-      (h.spellcasting.spellAttackBonus ?? h.proficiencyBonus) -
+      spellBonus(h, s) -
       h.proficiencyBonus +
       (h.featureIds.includes("life_domain") ? 2 + level : 0);
   return Math.max(0, total);
@@ -128,4 +153,27 @@ export function scroll(
   ensure(item.quantity > 0 && onList);
   item.quantity--;
   return level <= known || d(r, "d20") + bonus >= 10 + level;
+}
+
+export function targetLimit(spell: Spell, level: number) {
+  if (["Благословение", "Порча", "Волшебная стрела"].includes(spell.nameRu))
+    return 3 + level - spell.level;
+  if (spell.nameRu === "Множественное лечащее слово") return 6;
+  return (
+    1 + (spell.upcastScaling?.extraTargetsPerSlot ?? 0) * (level - spell.level)
+  );
+}
+export function combatSpell(s: Spell) {
+  return (
+    s.resolutionMode === "deterministic_engine" &&
+    ["action", "bonus_action"].includes(s.actionCost) &&
+    ![
+      "Опознание",
+      "Обнаружение магии",
+      "Поиск ловушек",
+      "Обнаружение добра и зла",
+      "Чудо-ягоды",
+      "Аура жизни",
+    ].includes(s.nameRu)
+  );
 }

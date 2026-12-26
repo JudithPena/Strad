@@ -1,4 +1,5 @@
 import { test, expect } from "vitest";
+import { library } from "../src/services/loader";
 import { buildServer } from "../src/app";
 import { MockLlmAdapter, type View } from "@chronicle/ai-dm";
 const api = "/api/v1",
@@ -100,14 +101,60 @@ test("Тракт → Убежище → Фандалин → Замок → Ру
         );
       v = res.json<View>();
     }
+    const spellId = (name: string) =>
+      library.spells.find((t) => t.nameRu === name)!.id;
     async function fight() {
+      let sleepCast = false;
       if (v.hasEncounter && !v.combat) await act("/combat/start");
       for (let n = 0; v.combat && n < 120; n++) {
         if (v.combat.pendingReaction)
           await act("/combat/reaction", { accept: true });
-        else await act("/combat/auto", { nonLethal: true });
+        else if (
+          !sleepCast &&
+          v.room === "ch_8" &&
+          v.combat.turnOrder[v.combat.turnIndex] === "aelarion" &&
+          !v.combat.combatants.aelarion?.hasUsedAction &&
+          v.party[3]?.spellcasting.slots[0]?.current
+        ) {
+          const sleep = library.spells.find((t) => t.nameRu === "Усыпление")!;
+          await act("/combat/intent", {
+            type: "cast_spell",
+            spellId: sleep.id,
+            slotLevel: 1,
+            targetPoint: { x: 27, y: 11 },
+          });
+          sleepCast = true;
+        } else if (
+          v.room === "we_19" &&
+          v.combat.turnOrder[v.combat.turnIndex] === "aelarion" &&
+          !v.combat.combatants.aelarion?.hasUsedAction &&
+          v.party[3]?.spellcasting.slots[1]?.current
+        ) {
+          const scroll = v.party[3].inventory.find(
+            (i) => i.customNotes === spellId("Огненный шар"),
+          );
+          if (scroll)
+            await act("/combat/intent", {
+              type: "cast_spell",
+              spellId: spellId("Огненный шар"),
+              slotLevel: 3,
+              sourceId: scroll.instanceId,
+              targetPoint: { x: 12, y: 14 },
+            });
+          else
+            await act("/combat/intent", {
+              type: "cast_spell",
+              spellId: spellId("Дребезги"),
+              slotLevel: 2,
+              targetPoint: { x: 11, y: 14 },
+            });
+        } else await act("/combat/auto", { nonLethal: true });
       }
       expect(v.combat).toBeUndefined();
+      expect(
+        v.party.filter((h) => h.deathSaves.failures === 3).map((h) => h.name),
+        v.room,
+      ).toEqual([]);
     }
     async function rest() {
       if (v.party.some((h) => h.currentHp < h.maxHp)) {
@@ -146,6 +193,7 @@ test("Тракт → Убежище → Фандалин → Замок → Ру
         await act("/characters/" + h.id + "/level-up", {
           classId: cls,
           subclassId: sub,
+          spells: n === 3 && cls === "wizard" ? [spellId("Дребезги")] : [],
           asi: n === 4 ? ["CON", "CON"] : undefined,
         });
       }
@@ -159,7 +207,9 @@ test("Тракт → Убежище → Фандалин → Замок → Ру
       expect(v.exits.some((d) => d.id === exit)).toBe(true);
     }
     await fight();
-    expect(v.log.filter((t) => t.kind === "CAPTURE").length).toBeGreaterThan(0);
+    expect(
+      v.log.filter((t) => t.kind === "CAPTURE").map((t) => t.actor),
+    ).toContain("enemy_7");
     await poi("interrogate");
     await rest();
     await travel("cragmaw_hideout");
@@ -186,6 +236,11 @@ test("Тракт → Убежище → Фандалин → Замок → Ру
     await rest();
     await enter("ch_8");
     await fight();
+    expect(
+      v.log.some(
+        (t) => t.kind === "SPELL_CAST" && t.text.includes("Усыпление"),
+      ),
+    ).toBe(true);
     await poi("cargo");
     await rest();
     await enter("ch_7");
@@ -196,9 +251,14 @@ test("Тракт → Убежище → Фандалин → Замок → Ру
     await level(2);
     await travel("phandalin");
     await enter("town_2");
-    const before = v.party[2]!.currency.gp;
+    const before = v.party.map((t) => t.currency.gp);
     await poi("wagon");
-    expect(v.party[2]!.currency.gp).toBe(before + 40);
+    expect(v.party.map((t) => t.currency.gp)).toEqual(
+      before.map((t) => t + 10),
+    );
+    expect(v.party.reduce((n, t, i) => n + t.currency.gp - before[i]!, 0)).toBe(
+      40,
+    );
     await act("/characters/milo/inventory", {
       action: "buy",
       itemId: "healing",
@@ -255,15 +315,39 @@ test("Тракт → Убежище → Фандалин → Замок → Ру
     });
     expect(imported.json<View>()).toEqual(v);
     expect((await app.inject(u + "/export")).json<unknown>()).toEqual(save);
+    await rest();
     await enter("we_2");
     await fight();
+    await rest();
     await enter("we_10");
     await enter("we_18");
     await fight();
     await poi("gloves");
     await rest();
+    const fire = v.party[2]!.inventory.find(
+      (i) => i.customNotes === spellId("Огненный шар"),
+    )!;
+    await act("/characters/milo/inventory", {
+      action: "transfer",
+      targetId: "aelarion",
+      itemId: fire.instanceId,
+    });
+    const mage = v.party[3]!;
+    await act("/characters/aelarion/prepare", {
+      spells: [...mage.spellcasting.preparedSpellIds, spellId("Доспехи мага")],
+    });
+    await act("/characters/aelarion/cast", {
+      spellId: spellId("Доспехи мага"),
+      level: 1,
+    });
     await enter("we_19");
     await fight();
+    expect(v.log.some((t) => t.kind === "SCROLL")).toBe(true);
+    expect(
+      v.party[3]!.inventory.some(
+        (t) => t.customNotes === spellId("Огненный шар"),
+      ),
+    ).toBe(false);
     await poi("treasury");
     await enter("we_20");
     await poi("brother");
@@ -279,3 +363,32 @@ test("Тракт → Убежище → Фандалин → Замок → Ру
     await app.close();
   }
 }, 60000);
+
+test("Офлайн-режим отключает сохранённый провайдер, сброс возвращает настройки окружения", async () => {
+  const app = buildServer(":memory:");
+  const url = api + "/settings/llm";
+  try {
+    const before = (await app.inject(url)).json<unknown>();
+    const data = {
+      provider: "openai",
+      model: "test",
+      apiKey: "sk-test-secret-123",
+      disabled: true,
+    };
+    const response = await app.inject({ method: "PUT", url, payload: data });
+    expect(response.statusCode).toBe(200);
+    expect(response.body).not.toContain(data.apiKey);
+    expect(response.json<unknown>()).toMatchObject({
+      active: false,
+      hasApiKey: true,
+    });
+    expect(
+      (await app.inject({ method: "POST", url: url + "/test" })).statusCode,
+    ).toBe(400);
+    expect(
+      (await app.inject({ method: "DELETE", url })).json<unknown>(),
+    ).toEqual(before);
+  } finally {
+    await app.close();
+  }
+});

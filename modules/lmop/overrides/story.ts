@@ -4,6 +4,7 @@ import type {
   NpcDefinition,
   FactionDefinition,
 } from "@chronicle/shared";
+import { spell } from "./catalog";
 import { areas, codes } from "./atlas";
 export const quests: QuestDefinition[] = [
   "meet_in_phandalin|Встретимся в Фандалине|Доставьте повозку Эльмару Бартену.",
@@ -134,7 +135,7 @@ export const choices: Choice[] = [
     "wagon",
     "Сдать повозку",
     "«Десять золотых на брата, как договаривались!»",
-    { complete: q(0), gold: 40, npc: "barthen" },
+    { complete: q(0), goldPerHero: 10, npc: "barthen" },
   ),
   c(
     "town_3",
@@ -152,6 +153,7 @@ export const choices: Choice[] = [
     requires: ["offer", "found_black_spider_letter"],
     gold: 100,
     flags: ["zhentarim_favor"],
+    reputation: { zhentarim: 25 },
     npc: "halia",
   }),
   c(
@@ -262,6 +264,7 @@ export const choices: Choice[] = [
       quest: q(9),
       unlock: ["cragmaw_castle", "thundertree"],
       items: ["defense_staff", "scroll", "scroll"],
+      scrolls: ["Очарование личности", "Огненный шар"].map(spell),
     },
   ),
   ...["книге Боуджентла", "замке", "руднике", "личности Паука"].map((n, i) =>
@@ -366,9 +369,11 @@ export const choices: Choice[] = [
     skill: "athletics",
     dc: 12,
     items: ["scroll"],
+    scrolls: [spell("Гадание")],
   }),
   c("we_12", "remains", "Освятить останки", "Огонь больше не вспыхнет.", {
     flags: ["purified"],
+    preventReform: true,
   }),
   c(
     "we_14",

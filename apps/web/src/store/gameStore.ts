@@ -22,6 +22,7 @@ type Save = {
 export type Config = {
   provider: string;
   model: string;
+  disabled?: boolean;
   active: boolean;
   last4?: string;
   hasApiKey: boolean;

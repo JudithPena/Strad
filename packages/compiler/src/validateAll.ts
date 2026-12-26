@@ -39,6 +39,7 @@ export function validateAll(m: Pack, l: Library) {
   rooms(m.startingRoomId);
   pin(m.startingLocationId);
   asset(m.art);
+  for (const t of m.moduleMonsters) asset(t.tokenAsset);
   asset(m.regionalMap.imageAsset);
   for (const p of m.regionalMap.pins) {
     rooms(m.entry[p.locationId]);
@@ -48,6 +49,13 @@ export function validateAll(m: Pack, l: Library) {
     asset(map.imageAsset);
     pin(map.locationId);
     check.equal(map.printedFeetPerSquare, 5 * map.subGridMultiplier);
+    for (const k of Object.keys(map.terrainCells)) {
+      const [x, y] = k.split(",").map(Number) as [number, number];
+      check(
+        x >= 0 && y >= 0 && x < map.gridCols && y < map.gridRows,
+        "Клетка вне карты " + map.id + " " + k,
+      );
+    }
     check(map.cellSizePx > 0 && map.gridRows > 0 && map.gridCols > 0);
   }
   for (const d of m.doors) {
@@ -67,12 +75,7 @@ export function validateAll(m: Pack, l: Library) {
     pin(e.locationId);
     check(
       m.battlemaps.some((b) => b.id === e.battlemapId) ||
-        [
-          "bm_goblin_ambush",
-          "bm_phandalin_street",
-          "bm_old_owl_well",
-          "bm_wyvern_tor",
-        ].includes(e.battlemapId),
+        Object.hasOwn(m.arenas, e.battlemapId),
     );
     for (const t of e.enemySpawns) {
       monster(t.monsterTemplateId);
@@ -97,7 +100,10 @@ export function validateAll(m: Pack, l: Library) {
     Object.keys(x.rewards.factionRepDelta ?? {}).forEach(faction);
   }
   for (const x of m.factions) x.representativeNpcIds.forEach(npc);
+  Object.keys(m.itemTraits).forEach(item);
   for (const x of m.choices) {
+    Object.keys(x.reputation ?? {}).forEach(faction);
+    x.scrolls?.forEach(spell);
     rooms(x.room);
     npc(x.npc);
     quest(x.quest);

@@ -1,6 +1,6 @@
 import ts from "typescript";
 import fs from "node:fs";
-for (const root of ["apps", "packages"])
+for (const root of ["apps", "packages", "modules"])
   for (const file of fs.readdirSync(root, { recursive: true })) {
     if (!/\.tsx?$/.test(file) || /node_modules|dist\//.test(file)) continue;
     const path = root + "/" + file,

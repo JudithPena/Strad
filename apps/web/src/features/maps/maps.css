@@ -146,6 +146,12 @@
 .spells {
   margin-top: 7px;
 }
+@media (min-width: 851px) and (min-height: 700px) {
+  .hotbar {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+}
 .hotbar label {
   padding-right: 10px;
 }

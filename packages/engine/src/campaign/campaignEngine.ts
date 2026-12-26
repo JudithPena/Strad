@@ -31,6 +31,8 @@ import {
   recalculate,
 } from "../inventory/inventoryManager";
 import { start, runEnemies } from "../combat/combat";
+import { unpack, load, light, lightRadius } from "./supplies";
+import { cast } from "../spells/spellExecutor";
 import { xp } from "../character/builder";
 export const theme = (m: Pack) => m.theme;
 export function init(
@@ -69,6 +71,10 @@ export function init(
     h.moduleExtensions ??= {};
   });
   const c = context(s, m, l);
+  for (const h of s.party) {
+    unpack(c, h);
+    load(c, h);
+  }
   if (m.quests[0]) s.quests[m.quests[0].id] = "active";
   for (const p of m.regionalMap.pins)
     if (p.initiallyDiscovered) s.flags["known_" + p.locationId] = true;
@@ -91,6 +97,16 @@ export function clock(c: Context, minutes: number) {
     old = s.time;
   ensure(Number.isInteger(minutes) && minutes >= 0 && minutes <= 10080);
   s.time += minutes;
+  for (const e of m.encounters) {
+    const key = "revive_" + e.id;
+    if (e.roomId && Number(s.flags[key]) <= s.time) {
+      delete s.flags[key];
+      s.flags["revived_" + e.id] = true;
+      delete s.flags["clear_" + e.roomId];
+      if (e.roomId === s.room)
+        log(c, "REFORM", "Из останков снова поднимается нежить!");
+    }
+  }
   for (const event of m.worldClockEvents ?? []) {
     if (
       s.time >= (event.triggerDay - 1) * 1440 + (event.triggerHour ?? 0) * 60 &&
@@ -103,7 +119,11 @@ export function clock(c: Context, minutes: number) {
     }
   }
   const director = m.antagonistDirector;
-  if (director)
+  if (director) {
+    s.flags[director.threatMeterFlag] = Math.min(
+      director.maxThreat,
+      Number(s.flags[director.threatMeterFlag]) || 0,
+    );
     for (const event of director.escalationThresholds)
       if (
         Number(s.flags[director.threatMeterFlag]) >= event.threshold &&
@@ -112,6 +132,7 @@ export function clock(c: Context, minutes: number) {
         s.flags[event.eventId] = true;
         log(c, "DIRECTOR", event.descriptionRu);
       }
+  }
   const ambient = room(c).ambientAudioTrack;
   if (ambient && Math.floor(old / 2) < Math.floor(s.time / 2))
     invoke(c, ambient);
@@ -138,6 +159,7 @@ export function clock(c: Context, minutes: number) {
         );
         if (key === "flight" && !h.moduleExtensions[key]) delete h.speed.fly;
       }
+    if (Number(h.moduleExtensions?.climbUntil) <= s.time) delete h.speed.climb;
     for (const illness of h.madness)
       if (illness.remainingMinutes) illness.remainingMinutes -= minutes;
     h.madness = h.madness.filter(
@@ -171,9 +193,17 @@ export const locked = (s: Game, d: DoorConnection) =>
   !s.flags[d.id + "_open"] &&
   !s.flags["key_" + d.toRoomId];
 export function encounter(c: Context) {
-  return c.m.encounters.find(
+  const e = c.m.encounters.find(
     (e) => e.roomId === c.s.room && !c.s.flags["clear_" + c.s.room],
   );
+  if (!e || !c.s.flags["revived_" + e.id]) return e;
+  return {
+    ...e,
+    xpRewardTotal: 0,
+    enemySpawns: e.enemySpawns.filter((t) =>
+      c.m.enemyFeatures[t.monsterTemplateId]?.includes("reform"),
+    ),
+  };
 }
 export function battle(c: Context) {
   const e = encounter(c);
@@ -214,7 +244,22 @@ export function uncover(c: Context, total: number) {
   return found;
 }
 export function search(c: Context, h: Hero) {
-  const a = check(c.r, h, "perception", 15, false, "normal", "Осмотреться");
+  const dark = room(c).lighting === "darkness" && !lightRadius(c);
+  const a = check(
+    c.r,
+    h,
+    "perception",
+    15,
+    false,
+    h.featIds.includes("feat_17")
+      ? dark
+        ? "normal"
+        : "advantage"
+      : dark
+        ? "disadvantage"
+        : "normal",
+    "Осмотреться",
+  );
   log(c, "ABILITY_CHECK_RESOLVED", h.name + " осматривает окрестности.", a);
   if (!uncover(c, a.total)) log(c, "SEARCH", "Ничего нового.");
   clock(c, 1);
@@ -222,14 +267,20 @@ export function search(c: Context, h: Hero) {
 function visit(c: Context, id: string) {
   const { s, m } = c;
   s.room = id;
+  delete s.speech;
   const r = room(c);
   ensure(r);
   s.flags["visited_" + id] = true;
   s.flags["known_" + r.locationId] = true;
   log(c, "ROOM_ENTERED", r.boxedTextRu ?? r.nameRu);
+  light(c);
   if (!s.flags["started_" + id]) {
     s.flags["started_" + id] = true;
-    uncover(c, s.party[0]!.senses.passivePerception);
+    uncover(
+      c,
+      s.party[0]!.senses.passivePerception -
+        (r.lighting === "darkness" && !lightRadius(c) ? 5 : 0),
+    );
   }
 }
 export function enter(c: Context, id: string) {
@@ -260,12 +311,22 @@ export function enter(c: Context, id: string) {
   }
   for (const trap of room(c).traps)
     if (!s.flags[trap.id + "_safe"]) {
-      const v = check(c.r, s.party[0]!, trap.saveAbility, trap.saveDc, true);
+      const v = check(
+        c.r,
+        s.party[0]!,
+        trap.saveAbility,
+        trap.saveDc,
+        true,
+        s.party[0]!.featIds.includes("feat_17") ? "advantage" : "normal",
+      );
       if (v.outcome === "failure") {
         damageHero(
           c.r,
           s.party[0]!,
-          dRoll(c, trap.damageDice),
+          Math.floor(
+            dRoll(c, trap.damageDice) /
+              (s.party[0]!.featIds.includes("feat_17") ? 2 : 1),
+          ),
           trap.damageType,
         );
         if (trap.effectCondition) add(s.party[0]!, trap.effectCondition, 1);
@@ -319,6 +380,46 @@ export function travel(c: Context, id: string, pace = 3) {
     runEnemies(c);
   }
 }
+export function rank(c: Context, id: string) {
+  const f = c.m.factions.find((f) => f.id === id);
+  ensure(f);
+  const rep = c.s.reputation[id] ?? f.initialReputation;
+  return f.rankThresholds
+    .filter((r) => rep >= r.rep)
+    .sort((a, b) => b.rep - a.rep)[0];
+}
+function reputation(c: Context, deltas?: Record<string, number>) {
+  for (const [id, n] of Object.entries(deltas ?? {})) {
+    const f = c.m.factions.find((f) => f.id === id);
+    ensure(f);
+    const old = rank(c, id);
+    const rep = Math.min(
+      f.reputationMax,
+      Math.max(
+        f.reputationMin,
+        (c.s.reputation[id] ?? f.initialReputation) + n,
+      ),
+    );
+    c.s.reputation[id] = rep;
+    const current = rank(c, id);
+    log(
+      c,
+      "FACTION",
+      f.nameRu +
+        " · Репутация " +
+        rep +
+        (current && current !== old
+          ? " · " + current.titleRu + ". " + current.perkRu
+          : ""),
+    );
+  }
+}
+export function price(c: Context, base: number) {
+  return (
+    Math.round(base * (c.m.factions.some((f) => rank(c, f.id)) ? 90 : 100)) /
+    100
+  );
+}
 export function complete(c: Context, id: string) {
   const { m, s } = c,
     q = m.quests.find((q) => q.id === id);
@@ -330,8 +431,7 @@ export function complete(c: Context, id: string) {
   for (const h of s.party) h.xp += reward.xp ?? 0;
   if (reward.milestoneId)
     s.level = Math.max(s.level, Number(reward.milestoneId.split("_").at(-1)));
-  for (const [k, n] of Object.entries(reward.factionRepDelta ?? {}))
-    s.reputation[k] = Math.min(100, (s.reputation[k] ?? 0) + n);
+  reputation(c, reward.factionRepDelta);
 }
 export const allowedLevel = (s: Game, h: Hero) =>
   s.settings.progressionMode === "milestone"
@@ -340,17 +440,65 @@ export const allowedLevel = (s: Game, h: Hero) =>
 export function applyChoice(c: Context, t: Choice, h: Hero) {
   const { s } = c;
   ensure(choices(c).includes(t));
+  if (t.preventReform) {
+    const e = c.m.encounters.find(
+      (e) => e.roomId === s.room && s.flags["revive_" + e.id],
+    );
+    ensure(e);
+    const bearer = s.party.find((member) =>
+      member.inventory.some(
+        (i) => i.nameRu.startsWith("Святая вода") && i.quantity,
+      ),
+    );
+    if (bearer)
+      consume(
+        bearer,
+        bearer.inventory.find(
+          (i) => i.nameRu.startsWith("Святая вода") && i.quantity,
+        )!,
+      );
+    else {
+      const book = h.spellcasting;
+      const spell = c.l.spells.find(
+        (t) =>
+          ["Рассеивание магии", "Снятие проклятия"].includes(t.nameRu) &&
+          [
+            ...book.preparedSpellIds,
+            ...book.knownSpellIds,
+            ...book.alwaysPreparedSpellIds,
+          ].includes(t.id),
+      );
+      const slot = book.slots.find((t) => t.level >= 3 && t.current);
+      const pact = book.pactMagic;
+      ensure(
+        spell && (slot || (pact?.current && pact.slotLevel >= 3)),
+        "Нужна святая вода, Рассеивание магии или Снятие проклятия",
+      );
+      cast(h, spell, slot?.level ?? pact!.slotLevel, {}, false, !slot);
+    }
+    delete s.flags["revive_" + e.id];
+  }
   if (t.script) invoke(c, t.script, h.id);
   if (t.parley) s.flags["clear_" + s.room] = true;
   s.flags[t.id] = true;
+  reputation(c, t.reputation);
   for (const k of t.flags ?? []) s.flags[k] = true;
   for (const k of t.unlock ?? []) s.flags["known_" + k] = true;
-  for (const id of t.items ?? [])
-    grant(
-      h,
-      items(c).find((t) => t.id === id)!,
-    );
+  const scrolls = [...(t.scrolls ?? [])];
+  for (const id of t.items ?? []) {
+    const template = items(c).find((t) => t.id === id)!;
+    const it = grant(h, template);
+    if (template.category === "scroll") {
+      const spellId = scrolls.shift(),
+        spell = c.l.spells.find((s) => s.id === spellId);
+      if (spell) {
+        it.customNotes = spell.id;
+        it.nameRu += " · " + spell.nameRu;
+      }
+    }
+  }
   if (t.gold) pay(h, -t.gold);
+  if (t.goldPerHero) for (const member of s.party) pay(member, -t.goldPerHero);
   if (t.quest && !s.quests[t.quest]) s.quests[t.quest] = "active";
   if (t.complete) complete(c, t.complete);
   log(c, "INTERACTION", t.textRu);
@@ -395,6 +543,10 @@ export function camp(
   ensure(!s.combat && !encounter(c));
   if (long) {
     ensure(
+      !attune && !identify,
+      "Для настройки или опознания нужен отдельный короткий отдых",
+    );
+    ensure(
       s.lastRest === undefined || s.time - s.lastRest >= 1440,
       "Между долгими отдыхами должны пройти сутки",
     );
@@ -404,7 +556,17 @@ export function camp(
     const own = h.id === actor;
     let fed = true;
     if (long && s.settings.trackRationsAndWater) {
-      for (const n of ["Рационы (1 день)", "Бурдюк"]) {
+      const berries = s.party.find(
+        (t) =>
+          Number(t.moduleExtensions?.berries) > 0 &&
+          Number(t.moduleExtensions?.berriesExpire) > s.time,
+      );
+      if (berries) {
+        berries.moduleExtensions!.berries =
+          Number(berries.moduleExtensions!.berries) - 1;
+        heal(h, 1);
+      }
+      for (const n of berries ? ["Бурдюк"] : ["Рационы (1 день)", "Бурдюк"]) {
         const it = h.inventory.find((i) => i.nameRu === n);
         if (it) consume(h, it);
         else fed = false;
@@ -436,6 +598,8 @@ export function camp(
     );
     recalculate(h, items(c));
   }
+  if (c.m.ruleModifiers?.customRestRulesRu)
+    log(c, "REST_RULE", c.m.ruleModifiers.customRestRulesRu);
   clock(c, long ? 480 : 60);
   log(
     c,

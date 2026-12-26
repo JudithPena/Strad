@@ -1,3 +1,4 @@
+import { terrain } from "../../../../modules/lmop/overrides/terrain";
 import fs from "node:fs";
 import sharp from "sharp";
 import {
@@ -22,6 +23,7 @@ import {
 import {
   items,
   heroes,
+  portraits,
   variants,
 } from "../../../../modules/lmop/overrides/catalog";
 import {
@@ -78,7 +80,10 @@ const chapter = [1, 1, 2, 2, 3, 3, 4, 3, 3, 3],
     book(f).split("\n"),
   );
 const roomId = (a: number, n: number) => codes[a] + "_" + n;
-const moduleMonsters = appendix();
+const moduleMonsters = appendix().map((t) => ({
+  ...t,
+  tokenAsset: portraits[t.id],
+}));
 const scripts = {
   flood: "cragmaw_flood_wave",
   retreat: "venomfang_retreat_check",
@@ -190,8 +195,7 @@ export function buildPack(): Pack {
       cellSizePx: cell * ratio,
       gridCols: Math.floor((scale - ox) / cell),
       gridRows: Math.floor((h! / ratio - oy) / cell),
-      terrainCells: {},
-      visionWalls: [],
+      ...terrain(locationId),
       spoilerOverlays: (masks[a] ?? []).map(([flag, x, y, r], i) => ({
         id: "patch_" + i,
         revealConditionFlag: flag,
@@ -462,6 +466,16 @@ export function buildPack(): Pack {
     choices,
     entry,
     scripts,
+    itemTraits: {
+      dragonguard: ["dragon_breath_advantage"],
+      lightbringer: ["radiant_light"],
+    },
+    arenas: {
+      bm_goblin_ambush: "road",
+      bm_phandalin_street: "street",
+      bm_old_owl_well: "tower",
+      bm_wyvern_tor: "cave",
+    },
     variants,
     shops: {
       barthen: [
@@ -473,6 +487,15 @@ export function buildPack(): Pack {
       linene: equipment
         .filter((t) => t.weaponData || t.armorData)
         .map((t) => t.id),
+    },
+    protectedTerms: {
+      found_black_spider_letter: [
+        "ярно",
+        "альбрек",
+        "черный паук",
+        "черного паука",
+      ],
+      visited_we_19: ["неззнар"],
     },
     art: "art_glava_1_illustratsiya.jpg",
     roaming: [

@@ -13,6 +13,7 @@ const input = z
     provider: LlmProviderTypeSchema,
     model: z.string().trim().min(1).max(150),
     apiKey: z.string().max(1024).optional(),
+    disabled: z.boolean().optional(),
   })
   .strict();
 export class SettingsStore {
@@ -59,26 +60,35 @@ export class SettingsStore {
       enableCompanionBanter: true,
       baseUrl: process.env[prefix + "_BASE_URL"] || undefined,
     });
-    return { config, secret };
+    return { config, secret, stored: !!data.apiKey, disabled: !!data.disabled };
   }
   get() {
-    const { config, secret } = this.load();
+    const { config, secret, disabled } = this.load();
     return {
       provider: config.provider,
       model: config.model,
       hasApiKey: !!secret,
       last4: secret && secret.length > 8 ? secret.slice(-4) : undefined,
-      active: !!provider(config, secret),
+      disabled,
+      active: !disabled && !!provider(config, secret),
     };
   }
   adapter() {
-    const { config, secret } = this.load();
-    return provider(config, secret);
+    const { config, secret, disabled } = this.load();
+    return disabled ? undefined : provider(config, secret);
+  }
+  reset() {
+    this.repo.db.prepare("DELETE FROM app_settings WHERE key='llm'").run();
+    return this.get();
   }
   set(body: unknown) {
     const data = input.parse(body);
     const previous = this.load();
-    if (data.apiKey === undefined && previous.config.provider === data.provider)
+    if (
+      data.apiKey === undefined &&
+      previous.stored &&
+      previous.config.provider === data.provider
+    )
       data.apiKey = previous.secret;
     if (data.apiKey) {
       const iv = randomBytes(12),

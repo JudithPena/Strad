@@ -1824,8 +1824,282 @@
       "cellSizePx": 54.442142857142855,
       "gridCols": 30,
       "gridRows": 20,
-      "terrainCells": {},
-      "visionWalls": [],
+      "terrainCells": {
+        "10,19": [
+          "water_shallow"
+        ],
+        "10,18": [
+          "water_shallow"
+        ],
+        "10,17": [
+          "water_shallow"
+        ],
+        "10,16": [
+          "water_shallow"
+        ],
+        "11,15": [
+          "water_shallow"
+        ],
+        "11,14": [
+          "water_shallow"
+        ],
+        "12,13": [
+          "water_shallow"
+        ],
+        "12,12": [
+          "water_shallow"
+        ],
+        "12,11": [
+          "water_shallow"
+        ],
+        "12,10": [
+          "water_shallow"
+        ],
+        "12,9": [
+          "water_shallow"
+        ],
+        "12,8": [
+          "water_shallow"
+        ],
+        "13,7": [
+          "water_shallow"
+        ],
+        "14,6": [
+          "water_shallow"
+        ],
+        "15,5": [
+          "water_shallow",
+          "elevation_high"
+        ],
+        "16,5": [
+          "water_shallow"
+        ],
+        "17,5": [
+          "water_shallow"
+        ],
+        "18,4": [
+          "water_shallow"
+        ],
+        "19,4": [
+          "water_shallow"
+        ],
+        "24,4": [
+          "water_shallow"
+        ],
+        "25,5": [
+          "water_shallow"
+        ],
+        "25,6": [
+          "water_shallow"
+        ],
+        "26,7": [
+          "water_shallow"
+        ],
+        "27,7": [
+          "water_shallow"
+        ],
+        "22,5": [
+          "water_shallow"
+        ],
+        "23,5": [
+          "water_shallow"
+        ],
+        "24,5": [
+          "water_shallow"
+        ],
+        "7,14": [
+          "difficult"
+        ],
+        "8,14": [
+          "difficult"
+        ],
+        "9,13": [
+          "difficult"
+        ],
+        "12,17": [
+          "difficult",
+          "half_cover"
+        ],
+        "13,16": [
+          "difficult",
+          "half_cover"
+        ],
+        "14,16": [
+          "difficult",
+          "half_cover"
+        ],
+        "15,15": [
+          "difficult",
+          "half_cover"
+        ],
+        "16,16": [
+          "difficult",
+          "half_cover"
+        ],
+        "17,16": [
+          "difficult",
+          "half_cover"
+        ],
+        "18,17": [
+          "difficult"
+        ],
+        "16,11": [
+          "difficult"
+        ],
+        "17,12": [
+          "difficult"
+        ],
+        "14,4": [
+          "elevation_high"
+        ],
+        "16,6": [
+          "elevation_high"
+        ],
+        "23,13": [
+          "half_cover"
+        ],
+        "23,14": [
+          "half_cover"
+        ]
+      },
+      "visionWalls": [
+        {
+          "x1": 3,
+          "y1": 10,
+          "x2": 9,
+          "y2": 10,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 9,
+          "y1": 10,
+          "x2": 10,
+          "y2": 9,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 10,
+          "y1": 9,
+          "x2": 7,
+          "y2": 7,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 4,
+          "y1": 4,
+          "x2": 6,
+          "y2": 4,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 6,
+          "y1": 4,
+          "x2": 7,
+          "y2": 5,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 11,
+          "y1": 7,
+          "x2": 10,
+          "y2": 6,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 10,
+          "y1": 6,
+          "x2": 8,
+          "y2": 6,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 13,
+          "y1": 12,
+          "x2": 15,
+          "y2": 14,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 15,
+          "y1": 14,
+          "x2": 18,
+          "y2": 14,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 18,
+          "y1": 14,
+          "x2": 18,
+          "y2": 12,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 20,
+          "y1": 10,
+          "x2": 20,
+          "y2": 8,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 20,
+          "y1": 8,
+          "x2": 17,
+          "y2": 6,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 24,
+          "y1": 10,
+          "x2": 22,
+          "y2": 10,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 22,
+          "y1": 10,
+          "x2": 22,
+          "y2": 11,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 21,
+          "y1": 15,
+          "x2": 24,
+          "y2": 17,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 24,
+          "y1": 17,
+          "x2": 27,
+          "y2": 17,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 27,
+          "y1": 17,
+          "x2": 28,
+          "y2": 16,
+          "blocksLight": true,
+          "blocksMovement": true
+        }
+      ],
       "spoilerOverlays": []
     },
     {
@@ -1862,8 +2136,222 @@
       "cellSizePx": 44.589999999999996,
       "gridCols": 30,
       "gridRows": 19,
-      "terrainCells": {},
-      "visionWalls": [],
+      "terrainCells": {
+        "10,7": [
+          "pit"
+        ],
+        "11,8": [
+          "pit"
+        ],
+        "11,10": [
+          "pit"
+        ],
+        "11,11": [
+          "pit"
+        ],
+        "11,12": [
+          "pit"
+        ],
+        "11,13": [
+          "pit"
+        ],
+        "11,16": [
+          "pit"
+        ],
+        "12,17": [
+          "pit"
+        ],
+        "12,18": [
+          "pit"
+        ],
+        "3,9": [
+          "half_cover"
+        ],
+        "4,9": [
+          "half_cover"
+        ],
+        "16,16": [
+          "half_cover"
+        ],
+        "17,16": [
+          "half_cover"
+        ],
+        "18,16": [
+          "half_cover"
+        ],
+        "8,5": [
+          "half_cover"
+        ],
+        "9,5": [
+          "half_cover"
+        ],
+        "14,9": [
+          "difficult"
+        ],
+        "13,10": [
+          "difficult"
+        ],
+        "18,9": [
+          "difficult"
+        ],
+        "18,10": [
+          "difficult"
+        ]
+      },
+      "visionWalls": [
+        {
+          "x1": 2,
+          "y1": 3,
+          "x2": 2,
+          "y2": 7,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 2,
+          "y1": 7,
+          "x2": 6,
+          "y2": 7,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 6,
+          "y1": 3,
+          "x2": 6,
+          "y2": 4,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 6,
+          "y1": 5,
+          "x2": 6,
+          "y2": 6,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 6,
+          "y1": 6,
+          "x2": 9,
+          "y2": 6,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 12,
+          "y1": 3,
+          "x2": 15,
+          "y2": 3,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 15,
+          "y1": 3,
+          "x2": 15,
+          "y2": 6,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 16,
+          "y1": 7,
+          "x2": 16,
+          "y2": 11,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 20,
+          "y1": 8,
+          "x2": 20,
+          "y2": 10,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 23,
+          "y1": 9,
+          "x2": 27,
+          "y2": 9,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 27,
+          "y1": 9,
+          "x2": 27,
+          "y2": 6,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 16,
+          "y1": 13,
+          "x2": 16,
+          "y2": 16,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 16,
+          "y1": 16,
+          "x2": 19,
+          "y2": 16,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 20,
+          "y1": 14,
+          "x2": 20,
+          "y2": 16,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 2,
+          "y1": 13,
+          "x2": 2,
+          "y2": 18,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 2,
+          "y1": 18,
+          "x2": 7,
+          "y2": 18,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 7,
+          "y1": 18,
+          "x2": 7,
+          "y2": 15,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 2,
+          "y1": 8,
+          "x2": 2,
+          "y2": 12,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 2,
+          "y1": 12,
+          "x2": 4,
+          "y2": 12,
+          "blocksLight": true,
+          "blocksMovement": true
+        }
+      ],
       "spoilerOverlays": [
         {
           "id": "patch_0",
@@ -1927,8 +2415,248 @@
       "cellSizePx": 44.8,
       "gridCols": 30,
       "gridRows": 19,
-      "terrainCells": {},
-      "visionWalls": [],
+      "terrainCells": {
+        "3,5": [
+          "difficult"
+        ],
+        "4,5": [
+          "difficult"
+        ],
+        "5,5": [
+          "difficult"
+        ],
+        "6,4": [
+          "difficult"
+        ],
+        "11,5": [
+          "difficult"
+        ],
+        "12,6": [
+          "difficult"
+        ],
+        "13,6": [
+          "difficult"
+        ],
+        "14,7": [
+          "difficult"
+        ],
+        "14,8": [
+          "difficult"
+        ],
+        "12,10": [
+          "difficult"
+        ],
+        "13,10": [
+          "difficult"
+        ],
+        "14,11": [
+          "difficult"
+        ],
+        "15,11": [
+          "difficult"
+        ],
+        "16,10": [
+          "difficult"
+        ],
+        "17,10": [
+          "difficult"
+        ],
+        "18,9": [
+          "difficult"
+        ],
+        "20,7": [
+          "difficult"
+        ],
+        "20,6": [
+          "difficult"
+        ],
+        "20,5": [
+          "difficult"
+        ],
+        "20,4": [
+          "difficult"
+        ],
+        "8,15": [
+          "difficult"
+        ],
+        "9,15": [
+          "difficult"
+        ],
+        "10,15": [
+          "difficult"
+        ],
+        "21,14": [
+          "difficult"
+        ],
+        "22,14": [
+          "difficult"
+        ],
+        "23,15": [
+          "difficult"
+        ],
+        "24,15": [
+          "difficult"
+        ],
+        "4,8": [
+          "half_cover"
+        ],
+        "4,9": [
+          "half_cover"
+        ],
+        "4,10": [
+          "half_cover"
+        ],
+        "9,8": [
+          "half_cover"
+        ],
+        "9,9": [
+          "half_cover"
+        ],
+        "9,10": [
+          "half_cover"
+        ],
+        "14,14": [
+          "half_cover"
+        ],
+        "15,14": [
+          "half_cover"
+        ],
+        "16,14": [
+          "half_cover"
+        ],
+        "17,14": [
+          "half_cover"
+        ],
+        "22,9": [
+          "half_cover"
+        ],
+        "23,10": [
+          "half_cover"
+        ],
+        "26,13": [
+          "half_cover"
+        ],
+        "26,14": [
+          "half_cover"
+        ],
+        "26,15": [
+          "half_cover"
+        ]
+      },
+      "visionWalls": [
+        {
+          "x1": 2,
+          "y1": 6,
+          "x2": 2,
+          "y2": 8,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 2,
+          "y1": 8,
+          "x2": 3,
+          "y2": 8,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 7,
+          "y1": 4,
+          "x2": 7,
+          "y2": 2,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 7,
+          "y1": 2,
+          "x2": 9,
+          "y2": 2,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 16,
+          "y1": 2,
+          "x2": 18,
+          "y2": 2,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 18,
+          "y1": 2,
+          "x2": 19,
+          "y2": 3,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 19,
+          "y1": 3,
+          "x2": 18,
+          "y2": 5,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 18,
+          "y1": 5,
+          "x2": 17,
+          "y2": 5,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 7,
+          "y1": 13,
+          "x2": 7,
+          "y2": 16,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 7,
+          "y1": 16,
+          "x2": 9,
+          "y2": 16,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 24,
+          "y1": 4,
+          "x2": 24,
+          "y2": 2,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 24,
+          "y1": 2,
+          "x2": 26,
+          "y2": 2,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 26,
+          "y1": 16,
+          "x2": 26,
+          "y2": 18,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 26,
+          "y1": 18,
+          "x2": 28,
+          "y2": 18,
+          "blocksLight": true,
+          "blocksMovement": true
+        }
+      ],
       "spoilerOverlays": []
     },
     {
@@ -1946,8 +2674,263 @@
       "cellSizePx": 42.559999999999995,
       "gridCols": 32,
       "gridRows": 20,
-      "terrainCells": {},
-      "visionWalls": [],
+      "terrainCells": {
+        "8,13": [
+          "difficult"
+        ],
+        "9,14": [
+          "difficult"
+        ],
+        "10,14": [
+          "difficult"
+        ],
+        "15,7": [
+          "difficult"
+        ],
+        "16,8": [
+          "difficult"
+        ],
+        "15,11": [
+          "difficult"
+        ],
+        "16,11": [
+          "difficult"
+        ],
+        "17,11": [
+          "difficult"
+        ],
+        "17,13": [
+          "difficult"
+        ],
+        "17,14": [
+          "difficult"
+        ],
+        "17,3": [
+          "difficult"
+        ],
+        "18,4": [
+          "difficult"
+        ],
+        "19,4": [
+          "difficult"
+        ],
+        "4,8": [
+          "three_quarters_cover"
+        ],
+        "4,9": [
+          "three_quarters_cover"
+        ],
+        "5,14": [
+          "three_quarters_cover"
+        ],
+        "6,14": [
+          "three_quarters_cover"
+        ],
+        "11,12": [
+          "half_cover"
+        ],
+        "11,13": [
+          "half_cover"
+        ],
+        "13,12": [
+          "half_cover"
+        ],
+        "13,13": [
+          "half_cover"
+        ],
+        "24,7": [
+          "half_cover"
+        ],
+        "25,7": [
+          "half_cover"
+        ]
+      },
+      "visionWalls": [
+        {
+          "x1": 4,
+          "y1": 5,
+          "x2": 4,
+          "y2": 7,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 4,
+          "y1": 7,
+          "x2": 6,
+          "y2": 9,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 7,
+          "y1": 4,
+          "x2": 7,
+          "y2": 5,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 8,
+          "y1": 7,
+          "x2": 10,
+          "y2": 7,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 10,
+          "y1": 7,
+          "x2": 10,
+          "y2": 5,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 11,
+          "y1": 4,
+          "x2": 11,
+          "y2": 8,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 11,
+          "y1": 10,
+          "x2": 11,
+          "y2": 11,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 11,
+          "y1": 11,
+          "x2": 14,
+          "y2": 11,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 4,
+          "y1": 14,
+          "x2": 5,
+          "y2": 16,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 5,
+          "y1": 16,
+          "x2": 7,
+          "y2": 17,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 12,
+          "y1": 16,
+          "x2": 15,
+          "y2": 16,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 15,
+          "y1": 16,
+          "x2": 15,
+          "y2": 13,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 19,
+          "y1": 6,
+          "x2": 22,
+          "y2": 6,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 22,
+          "y1": 6,
+          "x2": 22,
+          "y2": 4,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 23,
+          "y1": 3,
+          "x2": 26,
+          "y2": 3,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 26,
+          "y1": 3,
+          "x2": 28,
+          "y2": 5,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 28,
+          "y1": 5,
+          "x2": 28,
+          "y2": 7,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 28,
+          "y1": 7,
+          "x2": 26,
+          "y2": 9,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 26,
+          "y1": 9,
+          "x2": 23,
+          "y2": 9,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 19,
+          "y1": 10,
+          "x2": 22,
+          "y2": 10,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 22,
+          "y1": 10,
+          "x2": 22,
+          "y2": 12,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 18,
+          "y1": 16,
+          "x2": 20,
+          "y2": 18,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 20,
+          "y1": 18,
+          "x2": 22,
+          "y2": 16,
+          "blocksLight": true,
+          "blocksMovement": true
+        }
+      ],
       "spoilerOverlays": [
         {
           "id": "patch_0",
@@ -1984,8 +2967,743 @@
       "cellSizePx": 19.24,
       "gridCols": 72,
       "gridRows": 103,
-      "terrainCells": {},
-      "visionWalls": [],
+      "terrainCells": {
+        "6,28": [
+          "water_deep"
+        ],
+        "6,29": [
+          "water_deep"
+        ],
+        "6,30": [
+          "water_deep"
+        ],
+        "6,31": [
+          "water_deep"
+        ],
+        "6,32": [
+          "water_deep"
+        ],
+        "6,33": [
+          "water_deep"
+        ],
+        "6,34": [
+          "water_deep"
+        ],
+        "6,35": [
+          "water_deep"
+        ],
+        "6,36": [
+          "water_deep"
+        ],
+        "7,27": [
+          "water_deep"
+        ],
+        "7,28": [
+          "water_deep"
+        ],
+        "7,29": [
+          "water_deep"
+        ],
+        "7,30": [
+          "water_deep"
+        ],
+        "7,31": [
+          "water_deep"
+        ],
+        "7,32": [
+          "water_deep"
+        ],
+        "7,33": [
+          "water_deep"
+        ],
+        "7,34": [
+          "water_deep"
+        ],
+        "7,35": [
+          "water_deep"
+        ],
+        "7,36": [
+          "water_deep"
+        ],
+        "8,26": [
+          "water_deep"
+        ],
+        "8,27": [
+          "water_deep"
+        ],
+        "8,28": [
+          "water_deep"
+        ],
+        "8,29": [
+          "water_deep"
+        ],
+        "8,30": [
+          "water_deep"
+        ],
+        "8,31": [
+          "water_deep"
+        ],
+        "8,32": [
+          "water_deep"
+        ],
+        "8,33": [
+          "water_deep"
+        ],
+        "8,34": [
+          "water_deep"
+        ],
+        "8,35": [
+          "water_deep"
+        ],
+        "9,26": [
+          "water_deep"
+        ],
+        "9,27": [
+          "water_deep"
+        ],
+        "9,28": [
+          "water_deep"
+        ],
+        "9,29": [
+          "water_deep"
+        ],
+        "9,30": [
+          "water_deep"
+        ],
+        "9,31": [
+          "water_deep"
+        ],
+        "9,32": [
+          "water_deep"
+        ],
+        "9,33": [
+          "water_deep"
+        ],
+        "9,34": [
+          "water_deep"
+        ],
+        "9,35": [
+          "water_deep"
+        ],
+        "10,27": [
+          "water_deep"
+        ],
+        "10,28": [
+          "water_deep"
+        ],
+        "10,29": [
+          "water_deep"
+        ],
+        "10,30": [
+          "water_deep"
+        ],
+        "10,31": [
+          "water_deep"
+        ],
+        "10,32": [
+          "water_deep"
+        ],
+        "10,33": [
+          "water_deep"
+        ],
+        "10,34": [
+          "water_deep"
+        ],
+        "10,35": [
+          "water_deep"
+        ],
+        "11,27": [
+          "water_deep"
+        ],
+        "11,28": [
+          "water_deep"
+        ],
+        "11,29": [
+          "water_deep"
+        ],
+        "11,30": [
+          "water_deep"
+        ],
+        "11,31": [
+          "water_deep"
+        ],
+        "11,32": [
+          "water_deep"
+        ],
+        "11,33": [
+          "water_deep"
+        ],
+        "11,34": [
+          "water_deep"
+        ],
+        "12,28": [
+          "water_deep"
+        ],
+        "12,29": [
+          "water_deep"
+        ],
+        "12,30": [
+          "water_deep"
+        ],
+        "12,31": [
+          "water_deep"
+        ],
+        "12,32": [
+          "water_deep"
+        ],
+        "53,19": [
+          "water_deep"
+        ],
+        "54,20": [
+          "water_deep"
+        ],
+        "55,20": [
+          "water_deep"
+        ],
+        "56,21": [
+          "water_deep"
+        ],
+        "57,21": [
+          "water_deep"
+        ],
+        "58,22": [
+          "water_deep"
+        ],
+        "52,21": [
+          "water_deep"
+        ],
+        "53,21": [
+          "water_deep"
+        ],
+        "54,21": [
+          "water_deep"
+        ],
+        "55,21": [
+          "water_deep"
+        ],
+        "56,22": [
+          "water_deep"
+        ],
+        "57,22": [
+          "water_deep"
+        ],
+        "59,22": [
+          "water_deep"
+        ],
+        "60,22": [
+          "water_deep"
+        ],
+        "53,17": [
+          "water_deep"
+        ],
+        "54,17": [
+          "water_deep"
+        ],
+        "55,17": [
+          "water_deep"
+        ],
+        "56,17": [
+          "water_deep"
+        ],
+        "57,16": [
+          "water_deep"
+        ],
+        "58,16": [
+          "water_deep"
+        ],
+        "59,16": [
+          "water_deep"
+        ],
+        "56,19": [
+          "water_deep"
+        ],
+        "56,18": [
+          "water_deep"
+        ],
+        "56,16": [
+          "water_deep"
+        ],
+        "57,15": [
+          "water_deep"
+        ],
+        "57,14": [
+          "water_deep"
+        ],
+        "57,13": [
+          "water_deep"
+        ],
+        "57,12": [
+          "water_deep"
+        ],
+        "28,18": [
+          "difficult"
+        ],
+        "28,17": [
+          "difficult"
+        ],
+        "29,16": [
+          "difficult"
+        ],
+        "29,15": [
+          "difficult"
+        ],
+        "29,14": [
+          "difficult"
+        ],
+        "29,13": [
+          "difficult"
+        ],
+        "30,12": [
+          "difficult"
+        ],
+        "30,11": [
+          "difficult"
+        ],
+        "31,10": [
+          "difficult"
+        ],
+        "31,9": [
+          "difficult"
+        ],
+        "40,18": [
+          "difficult"
+        ],
+        "40,19": [
+          "difficult"
+        ],
+        "40,20": [
+          "difficult"
+        ],
+        "40,21": [
+          "difficult"
+        ],
+        "40,22": [
+          "difficult"
+        ],
+        "40,23": [
+          "difficult"
+        ],
+        "40,24": [
+          "difficult"
+        ],
+        "40,25": [
+          "difficult"
+        ],
+        "40,26": [
+          "difficult"
+        ],
+        "40,27": [
+          "difficult"
+        ],
+        "41,28": [
+          "difficult"
+        ],
+        "42,29": [
+          "difficult"
+        ],
+        "43,29": [
+          "difficult"
+        ],
+        "44,30": [
+          "difficult"
+        ],
+        "45,31": [
+          "difficult"
+        ],
+        "14,48": [
+          "difficult"
+        ],
+        "13,47": [
+          "difficult"
+        ],
+        "13,46": [
+          "difficult"
+        ],
+        "12,45": [
+          "difficult"
+        ],
+        "21,70": [
+          "difficult"
+        ],
+        "22,70": [
+          "difficult"
+        ],
+        "23,71": [
+          "difficult"
+        ],
+        "24,71": [
+          "difficult"
+        ],
+        "53,68": [
+          "hazard"
+        ],
+        "54,69": [
+          "hazard"
+        ],
+        "55,70": [
+          "hazard"
+        ],
+        "56,70": [
+          "hazard"
+        ],
+        "57,71": [
+          "hazard"
+        ],
+        "58,71": [
+          "hazard"
+        ],
+        "59,71": [
+          "hazard"
+        ],
+        "60,72": [
+          "hazard"
+        ],
+        "61,72": [
+          "hazard"
+        ],
+        "58,69": [
+          "hazard"
+        ],
+        "59,68": [
+          "hazard"
+        ],
+        "34,48": [
+          "half_cover"
+        ],
+        "35,48": [
+          "half_cover"
+        ],
+        "36,48": [
+          "half_cover"
+        ],
+        "45,48": [
+          "half_cover"
+        ],
+        "46,48": [
+          "half_cover"
+        ],
+        "47,48": [
+          "half_cover"
+        ],
+        "37,34": [
+          "half_cover"
+        ],
+        "38,34": [
+          "half_cover"
+        ],
+        "46,61": [
+          "half_cover"
+        ],
+        "47,61": [
+          "half_cover"
+        ],
+        "48,61": [
+          "half_cover"
+        ],
+        "18,22": [
+          "elevation_high"
+        ],
+        "19,22": [
+          "elevation_high"
+        ],
+        "20,22": [
+          "elevation_high"
+        ],
+        "21,22": [
+          "elevation_high"
+        ],
+        "22,22": [
+          "elevation_high"
+        ],
+        "45,32": [
+          "elevation_high"
+        ],
+        "46,31": [
+          "elevation_high"
+        ]
+      },
+      "visionWalls": [
+        {
+          "x1": 3,
+          "y1": 8,
+          "x2": 3,
+          "y2": 19,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 3,
+          "y1": 19,
+          "x2": 7,
+          "y2": 19,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 9,
+          "y1": 19,
+          "x2": 12,
+          "y2": 19,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 12,
+          "y1": 19,
+          "x2": 12,
+          "y2": 17,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 13,
+          "y1": 9,
+          "x2": 13,
+          "y2": 13,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 19,
+          "y1": 8,
+          "x2": 19,
+          "y2": 12,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 19,
+          "y1": 12,
+          "x2": 21,
+          "y2": 12,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 6,
+          "y1": 21,
+          "x2": 14,
+          "y2": 21,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 14,
+          "y1": 24,
+          "x2": 16,
+          "y2": 24,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 16,
+          "y1": 24,
+          "x2": 16,
+          "y2": 29,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 21,
+          "y1": 30,
+          "x2": 21,
+          "y2": 35,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 21,
+          "y1": 35,
+          "x2": 29,
+          "y2": 35,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 34,
+          "y1": 29,
+          "x2": 37,
+          "y2": 29,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 37,
+          "y1": 29,
+          "x2": 37,
+          "y2": 32,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 45,
+          "y1": 29,
+          "x2": 48,
+          "y2": 29,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 48,
+          "y1": 29,
+          "x2": 48,
+          "y2": 31,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 40,
+          "y1": 39,
+          "x2": 43,
+          "y2": 39,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 43,
+          "y1": 39,
+          "x2": 43,
+          "y2": 43,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 60,
+          "y1": 39,
+          "x2": 60,
+          "y2": 45,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 60,
+          "y1": 45,
+          "x2": 68,
+          "y2": 45,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 45,
+          "y1": 56,
+          "x2": 45,
+          "y2": 61,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 45,
+          "y1": 61,
+          "x2": 49,
+          "y2": 61,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 33,
+          "y1": 58,
+          "x2": 38,
+          "y2": 58,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 38,
+          "y1": 58,
+          "x2": 38,
+          "y2": 62,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 19,
+          "y1": 57,
+          "x2": 22,
+          "y2": 57,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 22,
+          "y1": 57,
+          "x2": 22,
+          "y2": 59,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 13,
+          "y1": 66,
+          "x2": 13,
+          "y2": 69,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 13,
+          "y1": 69,
+          "x2": 17,
+          "y2": 69,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 25,
+          "y1": 84,
+          "x2": 25,
+          "y2": 89,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 25,
+          "y1": 89,
+          "x2": 33,
+          "y2": 89,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 41,
+          "y1": 82,
+          "x2": 44,
+          "y2": 82,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 44,
+          "y1": 82,
+          "x2": 44,
+          "y2": 89,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 44,
+          "y1": 89,
+          "x2": 41,
+          "y2": 89,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 15,
+          "y1": 72,
+          "x2": 20,
+          "y2": 72,
+          "blocksLight": true,
+          "blocksMovement": true
+        },
+        {
+          "x1": 20,
+          "y1": 72,
+          "x2": 22,
+          "y2": 75,
+          "blocksLight": true,
+          "blocksMovement": true
+        }
+      ],
       "spoilerOverlays": []
     }
   ],
@@ -9481,6 +11199,7 @@
       "reactions": [],
       "legendaryActions": [],
       "tacticalArchetype": "ambusher",
+      "tokenAsset": "art_prilozhenie_b_kustik.jpg",
       "loreSummaryRu": "Класс Доспеха\n13 (природный доспех)\nХиты\n4 (1к6 + 1)\nСкорость\n20 фт.\nСИЛ\nЛОВ\nТЕЛ\nИНТ\nМДР\nХАР\n6 (−2)\n13 (+1)\n12 (+1)\n4 (−3)\n8 (−1)\n3 (−4)\nНавыки\nСкрытность +3\nУязвимость к урону огонь\nИммунитет к состоянию ослепление, глухота\nЧувства слепое зрение 60 фт. (слепо вне этого радиуса), пассивная Внимательность 9\nЯзыки понимает Общий, но не разговаривает\nВызов\n1/8 (25 опыта)\nОбманчивая внешность.\nЭто создание напоминает м рт создание напоминает мёртвый кустарник. Пока оно оста тся неподвижным среди другой растительности, оно может скрываться, оставаясь на виду.\nДействия\nКогти\n.\nРукопашная атака оружием:\n+3 к попаданию, досягаемость 5 фт., одна цель.\nПопадание:\nКолющий урон 3\n(1к4 + 1).\nЭто проворное существо напоминает маленькое подвижное растение без листьев. Ветвистые заразы часто прячутся среди обычных растений.\nВолк\nСредний зверь, без мировоззрения",
       "sourceBook": "MODULE"
     },
@@ -9623,6 +11342,7 @@
       "reactions": [],
       "legendaryActions": [],
       "tacticalArchetype": "ambusher",
+      "tokenAsset": "art_glava_2_pauki.jpg",
       "loreSummaryRu": "Класс Доспеха\n14 (природный доспех)\nХиты\n26 (4к10 + 4)\nСкорость\n30 фт., лазая 30 фт.\nСИЛ\nЛОВ\nТЕЛ\nИНТ\nМДР\nХАР\n14 (+2)\n16 (+3)\n12 (+1)\n2 (−4)\n11 (+0)\n4 (−3)\nНавыки\nСкрытность +7\nЧувства слепое зрение 10 фт., т мное зрение 60 фт., пассивная\nВнимательность\n10\nЯзыки\n—\nОпасность\n1 (200 опыта)\nПаучье лазанье.\nПаук может лазать по сложным поверхностям, включая потолки, без совершения проверок характеристик.\nЧувство паутины\n.\nНаходясь в контакте с паутиной, паук знает точное местоположение всех существ, находящихся в контакте с этой же паутиной.\nХождение по паутине.\nПаук игнорирует ограничения перемещения, вызванные паутиной.\nДействия\nУкус\n.\nРукопашная атака оружием:\n+5 к попаданию, досягаемость 5 фт., одно существо.\nПопадание:\nКолющий урон\n7 (1к8 + 3), и цель должна совершить спасбросок Телосложения со Сл 11, получая урон ядом 9 (2к8) при провале, или половину этого урона при успехе. Если урон ядом уменьшает хиты цели до 0, цель оста тся стабилизированной, но отравленной на 1 час, и парализованной, пока отравлена этим ядом.\nПаутина (перезарядка 5–6).\nДальнобойная атака оружием:\n+5 к попаданию, дистанция 30 фт./60 фт., одно существо.\nПопадание:\nЦель становится опутанной паутиной. Опутанная цель может действием совершить проверку Силы со Сл 12, разрывая паутину при успехе. Паутину можно атаковать и уничтожить (КД 10; хиты 5; уязвимость к урону огн м; иммунитет к дробящему урону, урону ядом и урону психической энергией).\nОбычно находящееся под землёй, логово гигантского паука часто увешано паутиной, опутывающей беспомощных жертв.\nГоблин\nМаленький гуманоид (гоблиноид), нейтрально-злой",
       "sourceBook": "MODULE"
     },
@@ -9804,6 +11524,7 @@
       "reactions": [],
       "legendaryActions": [],
       "tacticalArchetype": "ambusher",
+      "tokenAsset": "art_glava_3_grik.jpg",
       "loreSummaryRu": "Класс Доспеха\n14 (природный доспех)\nХиты\n27 (6к8)\nСкорост\nЬ\n30 фт., лазая 30 фт.\nСИЛ\nЛОВ\nТЕЛ\nИНТ\nМДР\nХАР\n14 (+2)\n14 (+2)\n11 (+0)\n3 (−4)\n14 (+2)\n5 (−3)\nСопротивление урону дробящий, колющий и рубящий урон от немагического оружия\nЧувства\nТ\nмное зрение 60 фт., пассивная Внимательность 12\nЯзыки\n—\nОпасность\n2 (450 опыта)\nКаменный камуфляж\n.\nГрик совершает с преимуществом проверки Ловкости (Скрытность), когда пытается спрятаться на каменистой местности.\nДействия\nМультиатака\n. Грик совершает одну атаку щупальцами.\nЕсли атака попадает, грик может совершить атаку клювом по этой же цели.\nЩупальца\n.\nРукопашная атака оружием:\n+4 к попаданию, досягаемость 5 фт., одна цель.\nПопадание:\nРубящий урон\n9 (2к6 + 2).\nКлюв\n.\nРукопашная атака оружием:\n+4 к попаданию, досягаемость 5 фт., одна цель.\nПопадание:\nКолющий урон 5\n(1к6 + 2).\nЧервеобразный грик таится в своём логове, сливаясь с каменной породой. Только когда добыча подходит ближе, он выпрямляется во весь рост, расплетая четыре щупальца и обнажая жадно щёлкающий клюв.\nДоппельгангер\nСредний монстр (перевёртыш), нейтральный",
       "sourceBook": "MODULE"
     },
@@ -9901,6 +11622,7 @@
       "reactions": [],
       "legendaryActions": [],
       "tacticalArchetype": "ambusher",
+      "tokenAsset": "art_prilozhenie_b_doppelganger.jpg",
       "loreSummaryRu": "Класс Доспеха\n14\nХиты\n52 (8к8 + 16)\nСкорость\n30 фт.\nСИЛ\nЛОВ\nТЕЛ\nИНТ\nМДР\nХАР\n11 (+0)\n18 (+4)\n14 (+2)\n11 (+0)\n12 (+1)\n14 (+2)\nНавыки\nОбман +6, Проницательность +3\nИммунитет к состоянию очарование\nЧувства\nТ\nмное зрение 60 фт., пассивная Внимательность 11\nЯзыки\nОбщий\nОпасность\n3 (700 опыта)\nПеревёртыш\n. Доппельгангер может действием принять облик любого Маленького или Среднего гуманоида, которого он когда либо видел, или свой естественный облик. Его характеристики, кроме размера, одинаковы в любом облике. Его снаряжение не трансформируется. Будучи убитым, доппельгангер принимает свой естественный облик.\nМастер устраивать засады\n. Доппельгангер совершает с преимуществом броски атаки по всем существам, которых он застал врасплох.\nВнезапная атака.\nЕсли доппельгангер заста т врасплох существо и попадает по нему атакой в первом раунде сражения, цель получает от атаки дополнительный урон 10\n(3к6).\nДействия\nМультиатака\n. Доппельгангер совершает две рукопашные атаки.\nРазмашистый удар\n.\nРукопашная атака оружием:\n+6 к попаданию, досягаемость 5 фт., одна цель.\nПопадание:\nДробящий урон 7 (1к6 + 4).\nЧтение мыслей\n. Доппельгангер читает с помощью магии поверхностные мысли одного существа в пределах 60 футов от него. Эффект может проникать через препятствия, но 3 фута древесины или грунта, 2 фута камня, 2 дюйма металла или тонкий лист свинца блокируют его. Пока цель находится в пределах дистанции, доппельгангер может продолжать чтение мыслей, при условии, что концентрация доппельгангера не прерывается. Читая мысли цели, доппельгангер совершает с преимуществом проверки Мудрости (Проницательность) и Харизмы (Запугивание, Обман и Убеждение) против цели.\nДоппельгангер\n\n## Доппельгангер\n\n![Доппельгангер](Gotovoe_priklyuchenie_zateryannye_rudniki_fandelvera-prilozhenie-b-doppelganger.jpg)\n\n<!-- Страница 56 -->\n\nПринимая облик других гуманоидов, доппельгангеры уходят от преследователей или доводят своих жертв до гибели, маскируясь и сбивая их с толку.\nЗлой маг\nСредний гуманоид (человек), законно-злой",
       "sourceBook": "MODULE"
     },
@@ -10420,6 +12142,7 @@
       "reactions": [],
       "legendaryActions": [],
       "tacticalArchetype": "brute",
+      "tokenAsset": "art_prilozhenie_b_medvezhatnik.jpg",
       "loreSummaryRu": "Класс Доспеха\n16 (шкурный доспех, щит)\nХиты\n27 (5к8 + 5)\nСкорость\n30 фт.\nСИЛ\nЛОВ\nТЕЛ\nИНТ\nМДР\nХАР\n15 (+2)\n14 (+2)\n13 (+1)\n8 (−1)\n11 (+0)\n9 (−1)\nНавыки\nВыживание +2, Скрытность +6\nЧувства\nТ\nмное зрение 60 фт., пассивная Внимательность\n10\nЯзыки\nГоблинский, Общий\nОпасность\n1 (200 опыта)\nЖестокость\n. Когда медвежатник попадает атакой рукопашным оружием\n, атака причиняет цели одну дополнительную кость урона оружия (учтено ниже).\nВнезапная атака.\nЕсли медвежатник заста т врасплох существо и попадает по нему атакой в первом раунде сражения, цель получает от атаки дополнительный урон 7 (2к6).\nДействия\nМоргенштерн\n.\nРукопашная атака оружием:\n+4 к попаданию, досягаемость 5 фт., одна цель.\nПопадание:\nКолющий урон 11 (2к8 + 2).\nМетательное копьё\n.\nРукопашная или дальнобойная атака оружием\n: +4 к попаданию, досягаемость 5 фт. или дистанция 30 фт./120 фт., одна цель.\nПопадание:\nКолющий урон 5 (1к6 + 2) или колющий урон 9 (2к6 + 2) от рукопашной атаки.\nМедвежатники — жестокие несдержанные гуманоиды, которые запугивают слабых и не любят подчиняться приказам. Несмотря на грузное телосложение, медвежатники двигаются удивительно проворно и любят устраивать засады.\nМолодой зелёный дракон\nБольшой дракон, законно-злой",
       "sourceBook": "MODULE"
     },
@@ -10533,6 +12256,7 @@
       "legendaryActions": [],
       "tacticalArchetype": "boss_dragon",
       "moraleThresholdHpRatio": 0.5,
+      "tokenAsset": "art_glava_3_venomfang.jpg",
       "loreSummaryRu": "Класс Доспеха\n18 (природный доспех)\nХиты\n136 (16к10 + 48)\nСкорость\n40 фт., летая 60 фт., плавая 40 фт.\nКровопийца\n\n## Кустик\n\n![Кустик](Gotovoe_priklyuchenie_zateryannye_rudniki_fandelvera-prilozhenie-b-kustik.jpg)\n\n<!-- Страница 58 -->\n\nСИЛ\nЛОВ\nТЕЛ\nИНТ\nМДР\nХАР\n19 (+4)\n12 (+1)\n17 (+3)\n16 (+3)\n13 (+1)\n15 (+2)\nСпасброски\nЛов +4, Тел +6, Мдр +4, Хар +5\nНавыки\nВнимательность +7, Обман +5, Скрытность +4\nИммунитет к урону яд\nИммунитет к состоянию отравление\nЧувства слепое зрение 30 фт., т мное зрение 120 фт., пассивная Внимательность 17\nЯзыки\nДраконий, Общий\nОпасность\n8 (3900 опыта)\nАмфибия\n. Дракон может дышать воздухом и на воздухе и под водой.\nДействия\nМультиатака\n. Дракон совершает три атаки, одну укусом, и две — когтями.\nУкус\n.\nРукопашная атака оружием:\n+7 к попаданию, досягаемость 10 фт., одна цель.\nПопадание:\nКолющий урон 15\n(2к10 + 4) плюс урон ядом 7 (2к6).\nКоготь\n.\nРукопашная атака оружием:\n+7 к попаданию, досягаемость 5 фт., одна цель.\nПопадание:\nРубящий урон 11\n(2к6 + 4).\nЯдовитое дыхание\n(перезарядка 5–6)\n. Дракон выдыхает ядовитый газ 30\nфутовым конусом. Все существа в конусе должны совершить спасбросок Телосложения со Сл 16, получая урон ядом 42 (12к6) при провале, или половину этого урона при успехе.\nБудучи абсолютно злыми, зелёные драконы наслаждаются развращением добродетельных. Эти древние рептилии предпочитают жить в древних лесах.\nНаблюдатель\nСредняя аберрация, законно-нейтральная",
       "sourceBook": "MODULE"
     },
@@ -10685,6 +12409,7 @@
       "reactions": [],
       "legendaryActions": [],
       "tacticalArchetype": "caster",
+      "tokenAsset": "art_glava_4_nezznar_chyornyy_pauk.jpg",
       "loreSummaryRu": "Класс Доспеха\n11 (14 с доспехами мага)\nХиты\n27 (6к8)\nСкорость\n30 фт.\nСИЛ\nЛОВ\nТЕЛ\nИНТ\nМДР\nХАР\n9 (−1)\n13 (+1)\n10 (+0)\n16 (+3)\n14 (+2)\n13 (+1)\nСпасброски\nИнт +5, Мдр +4\nНавыки\nВнимательность +4, Магия +5, Скрытность +3\nЧувства\nТ\nмное зрение 120 фт., пассивная Внимательность 14\nЯзыки\nПодземный, Эльфийский\nОпасность\n2 (450 опыта)\nОсобое снаряжение.\nУ Неззнара есть посох паука\n.\nНаследие фей\n. Неззнар совершает с преимуществом спасброски от очарования, и магия не может усыпить его.\nЧувствительность к солнечному свету.\nНеззнар совершает с помехой броски атаки, когда он или его цель находится на солнечном свету.\nВрождённое колдовство.\nНеззнар может накладывать следующие заклинания, не используя никаких материальных компонентов:\n\n- Неограниченно:\nпляшущие огоньки\n\n- 1/день каждое:\nтьма, огонь фей\n(Сл спасброска 12)\nИспользование заклинаний.\nНеззнар является заклинателем 4 уровня, использующим Интеллект в качестве базовой характеристики (Сл спасброска от заклинаний 13; +5 к попаданию атакам заклинаний). У Неззнара есть следующие подготовленные заклинания из списка волшебника:\n\n- Заговоры (неограниченно):\nволшебная рука, луч холода, электрошок\n\n- 1 уровень (4 ячейки):\nволшебная стрела, доспехи мага, щит\n\n- 2 уровень (3 ячейки):\nвнушение, невидимость\nДействия\nПаучий посох.\nРукопашная атака оружием:\n+1 к попаданию, досягаемость 5 фт., одна цель.\nПопадание:\nДробящий урон 2 (1к6 − 1) плюс урон ядом 3 (1к6).\nДроу (тёмные эльфы) являются хитрой и коварной подземной расой, которая поклоняется Лолс — Демонической Королеве Пауков. Общество дроу имеет строгую матриархальную иерархию. Мужчинам дроу отводится роль слуг, и в то время как большинство тренируется как воины, лишь немногие, такие как\nНеззнар, становятся способными волшебниками.\nНотик\nСредняя аберрация, нейтрально-злая",
       "sourceBook": "MODULE"
     },
@@ -10778,6 +12503,7 @@
       "reactions": [],
       "legendaryActions": [],
       "tacticalArchetype": "caster",
+      "tokenAsset": "art_prilozhenie_b_notik.jpg",
       "loreSummaryRu": "Класс Доспеха\n15 (природный доспех)\nХиты\n45 (6к8 + 18)\nСкорость\n30 фт.\nСИЛ\nЛОВ\nТЕЛ\nИНТ\nМДР\nХАР\n14 (+2)\n16 (+3)\n16 (+3)\n13 (+1)\n10 (+0)\n8 (−1)\nНавыки\nВнимательность +2, Магия +3, Проницательность\n+4, Скрытность +5\nЧувства истинное зрение 120 фт., пассивная Внимательность 12\nЯзыки\nПодземный\nОпасность\n2 (450 опыта)\nОстрое зрение.\nНотик совершает с преимуществом проверки Мудрости (Внимательность), основанные на зрении.\nДействия\nМультиатака\n. Нотик совершает две атаки когтями.\nКогти\n.\nРукопашная атака оружием:\n+4 к попаданию, досягаемость 5 фт., одна цель.\nПопадание:\nРубящий урон 6\n(1к6 + 3).\nРазлагающий взгляд.\nНотик выбирает одно существо в пределах 30 футов, которое он может видеть. Цель должна преуспеть в спасброске Телосложения со Сл 12 от этой магии, иначе она получит урон некротической энергией 10\n(3к6).\nМистическая проницательность.\nНотик выбирает одно существо в пределах 30 футов, которое он может видеть.\nЦель должна противопоставить свою проверку Харизмы\n(Обман) проверке Мудрости (Проницательность) нотика.\nЕсли нотик победит, он узнает один секрет или факт о существе.\nНотики были когда-то волшебниками, осмелившимися открыть магические тайны, которые не смогли постичь. Хотя они стали одарены странной колоссальной проницательностью, которая позволяет им извлекать знания из разума других существ, нотики перестали быть волшебниками. У них больше нет воспоминаний о прошлой жизни.\nОбыватель\nСредний гуманоид (любая раса), любое мировоззрение",
       "sourceBook": "MODULE"
     },
@@ -10915,6 +12641,7 @@
       "reactions": [],
       "legendaryActions": [],
       "tacticalArchetype": "brute",
+      "tokenAsset": "art_prilozhenie_b_ogr.jpg",
       "loreSummaryRu": "Класс Доспеха\n11 (шкурный доспех)\nХиты\n59 (7к10 + 21)\nСкорость\n40 фт.\nСИЛ\nЛОВ\nТЕЛ\nИНТ\nМДР\nХАР\n19 (+4)\n8 (−1)\n16 (+3)\n5 (−3)\n7 (−2)\n7 (−2)\nЧувства\nТ\nмное зрение 60 фт., пассивная Внимательность 8\nЯзыки\nВеликаний, Общий\nОпасность\n2 (450 опыта)\nДействия\nПалица\n.\nРукопашная атака оружием:\n+6 к попаданию, досягаемость 5 фт., одна цель.\nПопадание:\nДробящий урон\n13 (2к8 + 4).\nМетательное копьё.\nРукопашная или дальнобойная атака оружием:\n+6 к попаданию, досягаемость 5 фт. или дистанция 30 фт./120 фт., одна цель.\nПопадание:\nКолющий урон 11 (2к6 + 4).\nОгры — ленивые злые великаны ростом в 10 футов, которые выживают, роясь в мусоре, или за счёт налётов.\nОрк\nСредний гуманоид (орк), хаотично-злой",
       "sourceBook": "MODULE"
     },
@@ -11216,6 +12943,7 @@
       "reactions": [],
       "legendaryActions": [],
       "tacticalArchetype": "caster",
+      "tokenAsset": "art_glava_4_pylayushchiy_cherep.jpg",
       "loreSummaryRu": "Класс Доспеха\n13\nХиты\n40 (9к4 + 18)\nСкорость\n0 фт., летая 40 фт.\nСИЛ\nЛОВ\nТЕЛ\nИНТ\nМДР\nХАР\n1 (−5)\n17 (+3)\n14 (+2)\n16 (+3)\n10 (+0)\n11 (+0)\nНавыки\nВнимательность +2, Магия +5\nСопротивление к урону некротическая энергия, электричество, колющий урон\nИммунитет к урону огонь, холод, яд\nИммунитет к состоянию отравление, очарование, паралич, страх\nЧувства\nТ\nмное зрение 60 фт., пассивная Внимательность\n12\nЯзыки\nОбщий\nОпасность\n4 (1100 опыта)\nСвечение\n. Пылающий череп излучает либо тусклый свет в радиусе 15 футов, либо яркий свет в радиусе 15 футов и тусклый в радиусе ещ\n15 футов. Он может переключаться между этими вариантами действием.\nСопротивление магии.\nПылающий череп совершает с преимуществом спасброски от заклинаний и других магических эффектов.\nВосстановление\n. Если пылающий череп уничтожен, он восстанавливает все хиты через 1 час, если его останки не были обрызганы святой водой или на них не было наложено заклинание рассеивание магии или снятие проклятья\n.\nИспользование заклинаний.\nПылающий череп является заклинателем 5 уровня, использующим Интеллект в качестве базовой характеристики (Сл спасбросков от заклинаний 13,\n+5 к попаданию атаками заклинаний). При накладывании своих заклинаний, он нуждается только в вербальных компонентах. Пылающий череп знает следующие заклинания из списка волшебника:\n\n- Заговоры (неограниченно):\nволшебная рука\n\n- 1 уровень (3 ячейки):\nволшебная стрела, щит\n\n- 2 уровень (2 ячейки):\nпылающий шар, размытый образ\n\n- 3 уровень (1 ячейка):\nогненный шар\nДействия\nМультиатака\n. Пылающий череп совершает две атаки Огненным лучом.\nОгненный луч.\nДальнобойная атака заклинанием:\n+5 к попаданию, дистанция 30 фт., одна цель.\nПопадание:\nУрон огн м 10 (3к6).\nЗаклинатели создают пылающие черепа из останков мёртвых волшебников. Когда ритуал совершён, зелёное пламя вспыхивает в глазницах черепа, завершая ужасную трансформацию.\nСильдар холлвинтер\nСредний гуманоид (человек), нейтрально-добрый",
       "sourceBook": "MODULE"
     },
@@ -11460,6 +13188,7 @@
       "reactions": [],
       "legendaryActions": [],
       "tacticalArchetype": "brute",
+      "tokenAsset": "art_glava_3_sovomed.jpg",
       "loreSummaryRu": "Класс Доспеха\n13 (природный доспех)\nХиты\n59 (7к10 + 21)\nСкорость\n40 фт.\nСИЛ\nЛОВ\nТЕЛ\nИНТ\nМДР\nХАР\n20 (+5)\n12 (+1)\n17 (+3)\n3 (−4)\n12 (+1)\n7 (−2)\nНавыки\nВнимательность +3\nЧувства\nТ\nмное зрение 60 фт., пассивная Внимательность\n13\nЯзыки\n—\nОпасность\n3 (700 опыта)\nОстрое зрение и тонкий нюх\n. Совомед совершает с преимуществом проверки Мудрости (Внимательность), полагающиеся на зрение или нюх.\nДействия\nМультиатака\n. Совомед совершает две атаки: одну клювом, другую когтями.\nКлюв\n.\nРукопашная атака оружием:\n+7 к попаданию, досягаемость 5 фт., одна цель.\nПопадание:\nКолющий урон 10\n(1к10 + 5).\nКогти\n.\nРукопашная атака оружием:\n+7 к попаданию, досягаемость 5 фт., одна цель.\nПопадание:\nРубящий урон 14\n(2к8 + 5).\nРепутация совомедов как свирепых, упрямых зверей со скверным характером делает их одним из самых опасных хищников в дикой природе. На свете существует немного вещей, которых испугается голодный совомед.\nУпырь\nСредняя нежить, хаотично-злая",
       "sourceBook": "MODULE"
     },
@@ -11538,6 +13267,7 @@
       "reactions": [],
       "legendaryActions": [],
       "tacticalArchetype": "undead_controller",
+      "tokenAsset": "art_glava_4_upyr.jpg",
       "loreSummaryRu": "Класс Доспеха\n12\nХиты\n22 (5к8)\nСкорость\n30 фт.\nСИЛ\nЛОВ\nТЕЛ\nИНТ\nМДР\nХАР\n13 (+1)\n15 (+2)\n10 (+0)\n7 (−2)\n10 (+0)\n6 (−2)\nИммунитет к урону яд\nИммунитет к состояниям отравление, очарование\nЧувства\nТ\nмное зрение 60 фт., пассивная Внимательность\n10\nЯзыки\nОбщий\nОпасность\n1 (200 опыта)\nДействия\nУкус\n.\nРукопашная атака оружием:\n+2 к попаданию, досягаемость 5 фт., одна цель.\nПопадание:\nКолющий урон 9\n(2к6 + 2).\nКогти\n.\nРукопашная атака оружием:\n+4 к попаданию, досягаемость 5 фт., одна цель.\nПопадание:\nРубящий урон 7\n(2к4 + 2). Если цель — существо, не являющееся ни эльфом, ни нежитью, она должна преуспеть в спасброске Телосложения со Сл 10, иначе станет парализованной на 1\nминуту. Существо может повторять спасбросок в конце каждого своего хода, оканчивая эффект при успехе.\nУпыри бродят стаями по ночам, движимые неутолимой жаждой свежей плоти. Словно личинки мух или жуки-падальщики, они множатся в местах, где присутствуют разложение и смерть.\nХобгоблин\nСредний гуманоид (гоблиноид), законно-злой",
       "sourceBook": "MODULE"
     },
@@ -11620,6 +13350,7 @@
       "reactions": [],
       "legendaryActions": [],
       "tacticalArchetype": "soldier",
+      "tokenAsset": "art_glava_3_hobgoblin.jpg",
       "loreSummaryRu": "Класс Доспеха\n18 (кольчуга, щит)\nХиты\n11 (2к8 + 2)\nСкорость\n30 фт.\nСИЛ\nЛОВ\nТЕЛ\nИНТ\nМДР\nХАР\n13 (+1)\n12 (+1)\n12 (+1)\n10 (+0)\n10 (+0)\n9 (−1)\nЧувства\nТ\nмное зрение 60 фт., пассивная Внимательность\n10\nЯзыки\nГоблинский, Общий\nОпасность\n1/2 (100 опыта)\nВоинское превосходство.\nОдин раз в ход хобгоблин может причинить дополнительный урон 7 (2к6) существу, по которому он попал атакой оружием, если это существо находится в пределах 5 футов от дееспособного союзника хобгоблина.\nДействия\nДлинный меч\n.\nРукопашная атака оружием:\n+3 к попаданию, досягаемость 5 фт., одна цель.\nПопадание:\nРубящий урон 5 (1к8 + 1).\nДлинный лук.\nДальнобойная атака оружием:\n+3 к попаданию, дистанция 150 фт./600 фт., одна цель.\nПопадание:\nКолющий урон 5 (1к8 + 1).\nХобгоблины — хитрые, дисциплинированные воины, жаждущие завоеваний. Они придерживаются строгой военной иерархии и часто встречаются в сопровождении гоблинов и медвежатников.\nПеречень ссылок с полезной информацией по местам в Забытых Королевствах, которые описаны в этом приключение.\nВНИМАНИЕ!!! Информация по ссылкам на английском.\n1 http://forgottenrealms.wikia.com/wiki/Old_Owl_Well\n2 http://forgottenrealms.wikia.com/wiki/Wyvern_Tor\n3 http://forgottenrealms.wikia.com/wiki/Thundertree\n4 http://forgottenrealms.wikia.com/wiki/Delzoun\n5 http://forgottenrealms.wikia.com/wiki/Triboar_Trail\n6 http://forgottenrealms.wikia.com/wiki/Lionshields\n7 http://forgottenrealms.wikia.com/wiki/Triboar\n8 http://forgottenrealms.wikia.com/wiki/Thundertree\n9 http://forgottenrealms.wikia.com/wiki/Agatha\n10 http://forgottenrealms.wikia.com/wiki/Iriaebor\n11 http://forgottenrealms.wikia.com/wiki/Arthindol\n12 http://fang.wikidot.com/tod\norgs:emerald\nenclave\n",
       "sourceBook": "MODULE"
     }
@@ -14535,7 +16266,7 @@
       "room": "town_2",
       "nameRu": "Сдать повозку",
       "textRu": "«Десять золотых на брата, как договаривались!»",
-      "gold": 40,
+      "goldPerHero": 10,
       "complete": "q_meet_in_phandalin",
       "npc": "barthen"
     },
@@ -14575,6 +16306,9 @@
       "flags": [
         "zhentarim_favor"
       ],
+      "reputation": {
+        "zhentarim": 25
+      },
       "gold": 100,
       "npc": "halia"
     },
@@ -14743,6 +16477,10 @@
         "defense_staff",
         "scroll",
         "scroll"
+      ],
+      "scrolls": [
+        "spell_194",
+        "spell_177"
       ],
       "quest": "q_cragmaw_castle",
       "complete": "q_redbrand_menace"
@@ -14956,6 +16694,9 @@
       "items": [
         "scroll"
       ],
+      "scrolls": [
+        "spell_40"
+      ],
       "skill": "athletics",
       "dc": 12
     },
@@ -14966,7 +16707,8 @@
       "textRu": "Огонь больше не вспыхнет.",
       "flags": [
         "purified"
-      ]
+      ],
+      "preventReform": true
     },
     {
       "id": "pact",
@@ -15254,6 +16996,31 @@
     "retreat": "venomfang_retreat_check",
     "ambient": "wave_echo_rolling_thunder",
     "empower": "spell_forge_empower"
+  },
+  "itemTraits": {
+    "dragonguard": [
+      "dragon_breath_advantage"
+    ],
+    "lightbringer": [
+      "radiant_light"
+    ]
+  },
+  "arenas": {
+    "bm_goblin_ambush": "road",
+    "bm_phandalin_street": "street",
+    "bm_old_owl_well": "tower",
+    "bm_wyvern_tor": "cave"
+  },
+  "protectedTerms": {
+    "found_black_spider_letter": [
+      "ярно",
+      "альбрек",
+      "черный паук",
+      "черного паука"
+    ],
+    "visited_we_19": [
+      "неззнар"
+    ]
   },
   "art": "art_glava_1_illustratsiya.jpg",
   "roaming": [

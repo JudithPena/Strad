@@ -69,6 +69,8 @@ export function MutationValidator(
       case "resolve_combat_stunt":
         return (
           !!s.combat &&
+          s.combat.turnOrder[s.combat.turnIndex] === t.actorId &&
+          !s.combat.combatants[t.actorId]?.hasUsedAction &&
           member(t.actorId) &&
           !!t.requiredCheck &&
           Number.isInteger(t.requiredCheck.dc) &&
@@ -85,7 +87,9 @@ export function MutationValidator(
   return {
     toolCall: t,
     accepted,
-    awaitsPlayerDiceRoll: accepted && t.tool.startsWith("request_"),
+    awaitsPlayerDiceRoll:
+      accepted &&
+      (t.tool.startsWith("request_") || t.tool === "resolve_combat_stunt"),
     rejectionReason: accepted
       ? undefined
       : "Предложение противоречит текущему состоянию.",

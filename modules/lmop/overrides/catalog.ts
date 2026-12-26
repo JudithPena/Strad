@@ -22,7 +22,7 @@ const find = (name: string) =>
     equipment.find((t) => key(t.nameRu) === key(name)),
     name,
   );
-const spell = (name: string) =>
+export const spell = (name: string) =>
   requireEntry(
     spells.find((t) => key(t.nameRu) === key(name)),
     name,
@@ -246,3 +246,19 @@ export const variants: ItemTemplate[] = [
   })),
   { ...items[0]!, nameRu: "Драконий страж", id: "dragonguard" },
 ];
+
+export const portraits: Record<string, string> = {
+  twig_blight: "art_prilozhenie_b_kustik.jpg",
+  giant_spider: "art_glava_2_pauki.jpg",
+  grick: "art_glava_3_grik.jpg",
+  doppelganger: "art_prilozhenie_b_doppelganger.jpg",
+  bugbear: "art_prilozhenie_b_medvezhatnik.jpg",
+  green_dragon: "art_glava_3_venomfang.jpg",
+  spider_mage: "art_glava_4_nezznar_chyornyy_pauk.jpg",
+  nothic: "art_prilozhenie_b_notik.jpg",
+  ogre: "art_prilozhenie_b_ogr.jpg",
+  flameskull: "art_glava_4_pylayushchiy_cherep.jpg",
+  owlbear: "art_glava_3_sovomed.jpg",
+  ghoul: "art_glava_4_upyr.jpg",
+  hobgoblin: "art_glava_3_hobgoblin.jpg",
+};

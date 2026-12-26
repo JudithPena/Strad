@@ -1,4 +1,5 @@
-import { useGame, get } from "../store/gameStore";
+import { SeededRng } from "@chronicle/engine";
+import { useGame, get, request } from "../store/gameStore";
 class WebAudioEngine {
   ctx = new AudioContext();
   effects = this.ctx.createGain();
@@ -8,6 +9,7 @@ class WebAudioEngine {
     this.ctx.sampleRate * 3,
     this.ctx.sampleRate,
   );
+  tracks = request<string[]>("/audio").catch(() => []);
   mood = "";
   loop?: AudioBufferSourceNode;
   bed?: GainNode;
@@ -15,7 +17,9 @@ class WebAudioEngine {
     this.ambient.connect(this.ctx.destination);
     this.effects.connect(this.ctx.destination);
     const data = this.noise.getChannelData(0);
-    for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+    const noiseGenerator = new SeededRng(98214);
+    for (let i = 0; i < data.length; i++)
+      data[i] = noiseGenerator.nextInt(-32767, 32767) / 32767;
     this.sync();
   }
   source(hz: number, quality: number) {
@@ -49,7 +53,7 @@ class WebAudioEngine {
       this.burst(210, 0.35, 2);
       this.burst(2480, 0.47, 1.1, 0.04, 14);
     } else if (type === "ROOM_ENTERED") this.burst(240, 0.8, 0.75);
-    else if (type === "TRADE" || type === "LEVEL_UP") {
+    else if (type === "ITEM_TRANSFERRED" || type === "LEVEL_UP_APPLIED") {
       this.burst(4400, 0.43, 1, 0, 30);
       this.burst(3680, 0.3, 1, 0.05, 42);
     } else
@@ -102,6 +106,33 @@ class WebAudioEngine {
     source.onended = () => lfo.stop();
     this.bed = amp;
     this.loop = source;
+    void this.playLocal(mood, source);
+  }
+  async playLocal(mood: string, original: AudioBufferSourceNode) {
+    const file = (await this.tracks).find((f) => f.startsWith(mood + "."));
+    if (!file || this.loop !== original) return;
+    try {
+      const res = await fetch("/api/v1/audio/" + file);
+      if (!res.ok) return;
+      const buffer = await this.ctx.decodeAudioData(await res.arrayBuffer());
+      if (this.loop !== original) return;
+      const source = this.ctx.createBufferSource(),
+        amp = this.ctx.createGain(),
+        now = this.ctx.currentTime;
+      source.buffer = buffer;
+      source.loop = true;
+      source.connect(amp).connect(this.ambient);
+      amp.gain.setValueAtTime(0, now);
+      amp.gain.linearRampToValueAtTime(0.45, now + 1.5);
+      this.bed?.gain.cancelAndHoldAtTime(now);
+      this.bed?.gain.linearRampToValueAtTime(0, now + 1.5);
+      original.stop(now + 1.6);
+      source.start();
+      this.loop = source;
+      this.bed = amp;
+    } catch {
+      /* Keep the procedural ambience when a local track cannot be decoded. */
+    }
   }
 }
 let audio: WebAudioEngine | undefined;
@@ -128,8 +159,8 @@ useGame.subscribe((state, last) => {
     "BREATH",
     "ATTACK",
     "ROOM_ENTERED",
-    "LEVEL_UP",
-    "TRADE",
+    "LEVEL_UP_APPLIED",
+    "ITEM_TRANSFERRED",
     "DICE_ROLLED",
   ].find((k) => events.some((e) => e.kind === k));
   if (cue) audio.sound(cue);

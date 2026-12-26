@@ -373,8 +373,85 @@ for (const m of range(6684, 6698).matchAll(
     weightLb: 0,
     rarity: "common",
   });
-for(const s of spells){
- if(s.nameRu==='Молния')s.aoe={shape:'line',sizeFeet:100,widthFeet:5}
- if(s.nameRu==='Паутина'){s.aoe={shape:'cube',sizeFeet:20};delete s.damageFormula;s.appliesConditions=['restrained']}
- if(s.nameRu==='Усыпление'){delete s.damageFormula;s.aoe={shape:'sphere',sizeFeet:20}}
+for (const s of spells) {
+  if (s.nameRu === "Молния")
+    s.aoe = { shape: "line", sizeFeet: 100, widthFeet: 5 };
+  if (s.nameRu === "Паутина") {
+    s.aoe = { shape: "cube", sizeFeet: 20 };
+    delete s.damageFormula;
+    s.appliesConditions = ["restrained"];
+  }
+  if (s.nameRu === "Усыпление") {
+    delete s.damageFormula;
+    s.aoe = { shape: "sphere", sizeFeet: 20 };
+  }
+}
+
+const controls: Record<
+  string,
+  NonNullable<SpellTemplate["appliesConditions"]>
+> = {
+  "Удержание личности": ["paralyzed"],
+  "Удержание чудовища": ["paralyzed"],
+  Опутывание: ["restrained"],
+  "Гипнотический узор": ["charmed", "incapacitated"],
+  "Глухота/слепота": ["blinded"],
+  "Жуткий смех Таши": ["prone", "incapacitated"],
+  Страх: ["frightened"],
+  "Ядовитый луч": ["poisoned"],
+  "Слепящая кара": ["blinded"],
+  Изгнание: ["incapacitated"],
+};
+for (const spell of spells) {
+  const n = spell.nameRu;
+  const effects = controls[n];
+  if (effects?.length) {
+    spell.appliesConditions = effects;
+    spell.resolutionMode = "deterministic_engine";
+  }
+  if (["Огонь фей", "Опутывание", "Гипнотический узор"].includes(n))
+    spell.aoe = {
+      shape: "cube",
+      sizeFeet: n === "Гипнотический узор" ? 30 : 20,
+    };
+  if (n === "Страх") spell.aoe = { shape: "cone", sizeFeet: 30 };
+  if (n === "Духовные стражи") spell.aoe = { shape: "sphere", sizeFeet: 15 };
+  if (n === "Туманное облако") spell.aoe = { shape: "sphere", sizeFeet: 20 };
+  if (
+    [
+      "Благословение",
+      "Порча",
+      "Волшебная стрела",
+      "Удержание личности",
+      "Невидимость",
+    ].includes(n)
+  )
+    spell.upcastScaling = { extraTargetsPerSlot: 1 };
+  if (
+    [
+      "Щит веры",
+      "Порча",
+      "Огонь фей",
+      "Туманный шаг",
+      "Доспех Агатиса",
+      "Дубовая кора",
+      "Малое восстановление",
+      "Поиск ловушек",
+      "Опознание",
+      "Обнаружение магии",
+      "Обнаружение добра и зла",
+      "Уход за умирающим",
+      "Высшая невидимость",
+      "Туманное облако",
+      "Ускорение",
+      "Защита от оружия",
+    ].includes(n)
+  )
+    spell.resolutionMode = "deterministic_engine";
+  if (n === "Туманный шаг") spell.rangeFeet = 30;
+  if (n === "Поиск скакуна") spell.resolutionMode = "hybrid_ai_adjudicated";
+  const dur = spell.durationTextRu.match(/(\d+) (раунд|минут|час)/);
+  if (dur)
+    spell.durationRounds =
+      Number(dur[1]) * (dur[2] === "час" ? 600 : dur[2] === "минут" ? 10 : 1);
 }

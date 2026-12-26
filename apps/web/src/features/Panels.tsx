@@ -1,3 +1,6 @@
+import { FeatPicker } from "./FeatPicker";
+import type { FeatOptions } from "@chronicle/engine";
+import { Spellbook } from "./Spellbook";
 import { useState, useEffect } from "react";
 import { ArrowUp, Coins, Download, Plus, RotateCcw } from "lucide-react";
 import {
@@ -60,8 +63,8 @@ export function Journal() {
         v.factions.map((t) => (
           <div className="line" key={t.name}>
             {t.name} · {t.rep}
-            {t.rep >= 25 ? " · Союзник" : ""}
-            <progress max="200" value={100 + t.rep} />
+            {t.rank && " · " + t.rank.titleRu + " · " + t.rank.perkRu}
+            <progress max={t.max - t.min} value={t.rep - t.min} />
           </div>
         ))}
       {tab === 3 &&
@@ -80,6 +83,7 @@ export function Level() {
     h = view!.party[selected]!;
   const [cls, choose] = useState(h.classes[0]!.classId),
     [sub, pick] = useState(""),
+    [featOptions, options] = useState<FeatOptions>({}),
     [feat, setFeat] = useState(""),
     [a, stat] = useState<AbilityKey>("CON"),
     [b, second] = useState<AbilityKey>("CON"),
@@ -122,7 +126,13 @@ export function Level() {
         {asi && (
           <>
             <Field title="Развитие">
-              <select value={feat} onChange={(e) => setFeat(e.target.value)}>
+              <select
+                value={feat}
+                onChange={(e) => {
+                  setFeat(e.target.value);
+                  options({});
+                }}
+              >
                 <option value="">Увеличение характеристик</option>
                 {lib!.feats.map((t) => (
                   <option key={t.id} value={t.id}>
@@ -131,6 +141,13 @@ export function Level() {
                 ))}
               </select>
             </Field>
+            {feat && (
+              <FeatPicker
+                id={feat}
+                options={featOptions}
+                update={(change) => options({ ...featOptions, ...change })}
+              />
+            )}
             {!feat && (
               <div className="columns">
                 {[stat, second].map((fn, i) => (
@@ -182,6 +199,7 @@ export function Level() {
                 classId: cls,
                 subclassId: start ? sub || paths[0]?.id : undefined,
                 asi: asi && !feat ? [a, b] : undefined,
+                ...featOptions,
                 featId: asi && feat ? feat : undefined,
                 rollHp,
                 spells: learn ? [learn] : [],
@@ -226,7 +244,8 @@ export function Sheet({
         {detail(h)} · {entry("backgrounds", h.backgroundId)}{" "}
         <span className="ml-auto row">
           <Coins />
-          {money(h) / 100} зм
+          {money(h) / 100} зм · {Number(h.moduleExtensions?.carriedLb ?? 0)} /{" "}
+          {h.abilities.STR * 15} фнт.
         </span>
       </div>
       <Tabs
@@ -331,26 +350,7 @@ export function Sheet({
             {b.pactMagic &&
               " · Договор " + b.pactMagic.current + "/" + b.pactMagic.max}
           </p>
-          {lib!.spells
-            .filter((t) =>
-              [
-                ...b.knownCantripIds,
-                ...b.preparedSpellIds,
-                ...b.knownSpellIds,
-                ...b.alwaysPreparedSpellIds,
-              ].includes(t.id),
-            )
-            .map((t) => (
-              <details key={t.id}>
-                <summary>
-                  {t.nameRu} · {t.level || "заговор"} {t.ritual && " · Ритуал"}
-                </summary>
-                <p>
-                  {t.castingTime} · {t.durationTextRu}
-                </p>
-                <p className="prose">{t.descriptionRu}</p>
-              </details>
-            ))}
+          <Spellbook hero={h} />
         </>
       )}
       {tab === 3 && (
@@ -402,6 +402,17 @@ export function Sheet({
                   {worn ? "◆ " : ""}
                   {t.nameRu} × {t.quantity} {t.isAttuned ? " · Настроено" : ""}
                 </summary>
+                {t.isIdentified && (
+                  <p>
+                    {
+                      v.carried.find((item) => item.id === t.templateId)
+                        ?.descriptionRu
+                    }
+                  </p>
+                )}
+                {t.chargesRemaining !== undefined && (
+                  <p>Заряды · {t.chargesRemaining}</p>
+                )}
                 <div className="row wrap">
                   {worn ? (
                     <button
@@ -460,12 +471,12 @@ export function Sheet({
           {v.shop && (
             <>
               <h3>В продаже</h3>
-              {v.shop.map((id) => {
-                const t = lib!.equipment.find((t) => t.id === id);
+              {v.wares.map((t) => {
+                const id = t.id;
                 return (
                   <button key={id} onClick={() => deal("buy", id)}>
-                    {t?.nameRu ?? "Зелье лечения"}
-                    <span className="ml-auto">{t?.costGp ?? 50} зм</span>
+                    {t.nameRu}
+                    <span className="ml-auto">{t.costGp} зм</span>
                     <Plus />
                   </button>
                 );

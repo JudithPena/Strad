@@ -13,6 +13,7 @@ import {
 } from "@chronicle/shared";
 import { ensure, SeededRng } from "../rng/seededRng";
 import { d } from "../rng/diceParser";
+import { acquire, type FeatOptions } from "./feats";
 import { pb } from "../rules/rules";
 import { recalculate } from "../inventory/inventoryManager";
 export const xp = [0, 300, 900, 2700, 6500, 14000, 23000, 34000, 48000, 64000];
@@ -193,11 +194,32 @@ function features(h: Hero) {
   }
   h.initiativeBonus =
     mod(h.abilities.DEX) + (h.featIds.includes("feat_3") ? 5 : 0);
+  h.senses.passiveInvestigation =
+    10 +
+    mod(h.abilities.INT) +
+    h.skillProficiencies.investigation * h.proficiencyBonus +
+    (h.featIds.includes("feat_8") ? 5 : 0);
+  h.senses.passiveInsight =
+    10 +
+    mod(h.abilities.WIS) +
+    h.skillProficiencies.insight * h.proficiencyBonus;
   h.senses.passivePerception =
     10 +
     mod(h.abilities.WIS) +
     h.skillProficiencies.perception * h.proficiencyBonus +
     (h.featIds.includes("feat_8") ? 5 : 0);
+}
+export function startingSpells(id: string) {
+  const limits: Record<string, [number, number]> = {
+    bard: [2, 4],
+    cleric: [3, 6],
+    druid: [2, 6],
+    wizard: [3, 6],
+    sorcerer: [4, 2],
+    warlock: [2, 2],
+  };
+  const [cantrips, spells] = limits[id] ?? [0, 0];
+  return { cantrips, spells };
 }
 export function builder(l: Library, input: Draft, seed: number, id = "hero") {
   const {
@@ -337,10 +359,7 @@ export function builder(l: Library, input: Draft, seed: number, id = "hero") {
     h.currency.gp = Math.floor(gold);
     h.currency.cp = Math.round((gold % 1) * 100);
   }
-  if (sub === "variant") {
-    ensure(input.featId && l.feats.some((t) => t.id === input.featId));
-    h.featIds = [input.featId];
-  }
+
   if (race === "dragonborn")
     h.damageResistances.push({
       type: ["black", "copper"].includes(sub)
@@ -374,16 +393,41 @@ export function builder(l: Library, input: Draft, seed: number, id = "hero") {
       h.spellcasting.preparedSpellIds.push(id);
     }
   }
+  const capacity = startingSpells(c),
+    book = h.spellcasting;
+  ensure(
+    book.knownCantripIds.length <= capacity.cantrips &&
+      book.knownSpellIds.length <= capacity.spells,
+    "Проверьте количество заклинаний и заговоров",
+  );
+  if (["wizard", "cleric", "druid"].includes(c)) {
+    const limit = Math.max(1, 1 + mod(h.abilities[casting[c]!]));
+    if (c === "wizard")
+      book.preparedSpellIds = book.preparedSpellIds.slice(0, limit);
+    else
+      ensure(
+        book.preparedSpellIds.length <= limit,
+        "Слишком много подготовленных заклинаний",
+      );
+  } else book.preparedSpellIds = [];
   if (subclassId === "life_domain")
     h.spellcasting.alwaysPreparedSpellIds = l.spells
       .filter((s) => ["Благословение", "Лечение ран"].includes(s.nameRu))
       .map((s) => s.id);
+  if (sub === "variant") {
+    ensure(input.featId, "Выберите черту");
+    const old = mod(h.abilities.CON);
+    acquire(h, l, input.featId, input);
+    h.maxHp += mod(h.abilities.CON) - old;
+    h.currentHp = h.maxHp;
+    recalculate(h, l.equipment);
+  }
   if (h.featIds.includes("feat_18")) h.currentHp = h.maxHp += 2;
   if (subclassId === "sorcerer_path_1") h.currentHp = h.maxHp += 1;
   features(h);
   return h;
 }
-export type LevelChoice = {
+export type LevelChoice = FeatOptions & {
   classId: string;
   subclassId?: string;
   asi?: AbilityKey[];
@@ -432,7 +476,7 @@ export function levelUp(
       ensure(
         l.feats.some((t) => t.id === featId) && !h.featIds.includes(featId),
       );
-      h.featIds.push(featId);
+      acquire(h, l, featId, choice);
     }
   } else ensure(!asi && !featId);
   const gain =
@@ -475,5 +519,17 @@ export function levelUp(
       ? h.spellcasting.knownSpellIds
       : h.spellcasting.knownCantripIds;
     if (!list.includes(sid)) list.push(sid);
+    if (
+      s.level &&
+      ["cleric", "druid", "paladin", "wizard"].includes(id) &&
+      !h.spellcasting.preparedSpellIds.includes(sid) &&
+      h.spellcasting.preparedSpellIds.length <
+        Math.max(
+          1,
+          mod(h.abilities[casting[id]!]) +
+            Math.floor(n / (id === "paladin" ? 2 : 1)),
+        )
+    )
+      h.spellcasting.preparedSpellIds.push(sid);
   }
 }

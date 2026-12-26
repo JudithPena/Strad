@@ -16,6 +16,7 @@ import {
   items,
   invoke,
 } from "../campaign/state";
+import { light, lightRadius } from "../campaign/supplies";
 import { ensure } from "../rng/seededRng";
 import { roll, d, criticalDice } from "../rng/diceParser";
 import {
@@ -28,10 +29,22 @@ import {
   mode,
 } from "../rules/rules";
 import { has, status, add, remove } from "../conditions/conditionEngine";
+import { itemSpells, useSource } from "../spells/itemCasting";
 import { potion, recoverArrows } from "../inventory/inventoryManager";
-import { cast, missiles, sleep, spellRoll } from "../spells/spellExecutor";
+import {
+  cast,
+  combatSpell,
+  spellBonus,
+  targetLimit,
+  missiles,
+  sleep,
+  spellRoll,
+} from "../spells/spellExecutor";
 import {
   arena,
+  withZones,
+  cubeOrigin,
+  distance,
   gap,
   cover,
   at,
@@ -47,7 +60,11 @@ import { choose, approach, adjacent } from "./tacticalAi";
 export const units = (b: Battle) => Object.values(b.combatants);
 export const current = (b: Battle) => b.combatants[b.turnOrder[b.turnIndex]!]!;
 export const grid = (c: Context) =>
-  c.m.battlemaps.find((g) => g.id === c.s.combat?.battlemapId) ?? arena();
+  withZones(
+    c.m.battlemaps.find((g) => g.id === c.s.combat?.battlemapId) ??
+      arena(c.m.arenas[c.s.combat!.battlemapId]),
+    c.s.combat?.activeZones ?? [],
+  );
 const hero = (c: Context, u: Unit) =>
   c.s.party.find((h) => h.id === u.sourceId);
 const monster = (c: Context, u: Unit) =>
@@ -59,6 +76,26 @@ function sync(u: Unit, h: Hero) {
   u.tempHp = h.tempHp;
   u.conditions = h.conditions;
 }
+const sightCache = new WeakMap<
+  ReturnType<typeof grid>,
+  Map<string, string[]>
+>();
+function observe(...args: Parameters<typeof sight>) {
+  const [p, g, light, darkvision] = args;
+  let memo = sightCache.get(g);
+  if (!memo) {
+    memo = new Map();
+    sightCache.set(g, memo);
+  }
+  const id = [key(p), light, darkvision].join("/");
+  let seen = memo.get(id);
+  if (!seen) {
+    seen = sight(...args);
+    if (memo.size >= 256) memo.clear();
+    memo.set(id, seen);
+  }
+  return seen;
+}
 export function reveal(c: Context) {
   const b = c.s.combat!,
     g = grid(c);
@@ -67,10 +104,12 @@ export function reveal(c: Context) {
       units(b)
         .filter((u) => u.faction === "party" && u.currentHp > 0)
         .flatMap((u) =>
-          sight(
+          observe(
             at(u),
             g,
-            room(c).lighting === "darkness" ? (u.lightRadiusDimFt ?? 40) : 60,
+            room(c).lighting === "darkness"
+              ? (u.lightRadiusDimFt ?? lightRadius(c))
+              : 60,
             hero(c, u)?.senses.darkvision,
           ),
         ),
@@ -81,6 +120,7 @@ export function reveal(c: Context) {
 export function start(c: Context, e: EncounterDefinition) {
   const { s, m, r } = c;
   ensure(!s.combat && s.party.some((h) => h.currentHp > 0));
+  light(c);
   const ambush = e.defeatFallbackHook === "robbed" ? d(r, "1d20") + 6 : 0;
   const b: Battle = {
     combatId: "fight_" + s.turn,
@@ -108,7 +148,10 @@ export function start(c: Context, e: EncounterDefinition) {
       size = h?.size ?? t!.size,
       maxHp = h?.maxHp ?? spawn?.hpOverride ?? t!.maxHp,
       speedFt = h
-        ? h.speed.walk * status(h, h.exhaustionLevel).speed
+        ? Math.max(
+            0,
+            h.speed.walk - Number(h.moduleExtensions?.weightPenalty ?? 0),
+          ) * status(h, h.exhaustionLevel).speed
         : (t!.speed.fly ?? t!.speed.walk);
     const u: Unit = {
       combatantId,
@@ -130,7 +173,12 @@ export function start(c: Context, e: EncounterDefinition) {
       maxHp,
       currentHp: h?.currentHp ?? maxHp,
       tempHp: h?.tempHp ?? 0,
-      ac: h?.calculatedAc ?? t!.ac,
+      ac:
+        h &&
+        Number(h.moduleExtensions?.mageArmorUntil) > s.time &&
+        !h.equipped.armor
+          ? Math.max(h.calculatedAc, 13 + mod(h.abilities.DEX))
+          : (h?.calculatedAc ?? t!.ac),
       speedFt,
       remainingMovementFt: speedFt,
       hasUsedAction: false,
@@ -144,6 +192,32 @@ export function start(c: Context, e: EncounterDefinition) {
       monsterCooldowns: {},
       monsterUsesLeft: {},
     };
+    if (
+      h &&
+      room(c).lighting === "darkness" &&
+      !lightRadius(c) &&
+      !h.senses.darkvision
+    )
+      u.monsterCooldowns!.unlit = true;
+    if (h && Number(h.moduleExtensions?.lightUntil) > s.time) {
+      u.lightRadiusBrightFt = 20;
+      u.lightRadiusDimFt = 40;
+    }
+    if (
+      h &&
+      Number(h.moduleExtensions?.invisibleUntil) > s.time &&
+      s.party.some(
+        (owner) =>
+          owner.id === h.moduleExtensions?.invisibleBy &&
+          owner.spellcasting.concentration?.spellNameRu === "Невидимость",
+      )
+    )
+      add(
+        u,
+        "invisible",
+        Math.floor((Number(h.moduleExtensions?.invisibleUntil) - s.time) * 10),
+        String(h.moduleExtensions?.invisibleBy),
+      );
     b.combatants[combatantId] = u;
   }
   b.turnOrder = units(b)
@@ -157,6 +231,11 @@ export function start(c: Context, e: EncounterDefinition) {
   log(c, "COMBAT_STARTED", "Начинается бой. " + e.nameRu);
   reveal(c);
   begin(c);
+}
+export function parasites(b: Battle, u: Unit) {
+  return units(b).filter(
+    (t) => t.currentHp > 0 && t.monsterCooldowns?.["attached_" + u.combatantId],
+  );
 }
 function begin(c: Context) {
   const b = c.s.combat!,
@@ -177,8 +256,24 @@ function begin(c: Context) {
   }
   if (u.monsterCooldowns?.breath && d(c.r, "d6") >= 5)
     u.monsterCooldowns.breath = false;
-  const drain = u.monsterUsesLeft?.drain;
-  if (drain && u.currentHp > 0) hurt(c, u, d(c.r, "d4+3"), "necrotic");
+  if (special(c, u, "attach")) {
+    u.monsterCooldowns!.feeding = false;
+    const host = units(b).find(
+      (t) => u.monsterCooldowns?.["attached_" + t.combatantId],
+    );
+    if (host) {
+      const key = "attached_" + host.combatantId;
+      if (!host.currentHp) delete u.monsterCooldowns![key];
+      else {
+        const n = d(c.r, "d4+3");
+        hurt(c, host, n, "necrotic");
+        const drained = (u.monsterUsesLeft?.blood ?? 0) + n;
+        u.monsterUsesLeft!.blood = drained;
+        if (drained >= 10 || !host.currentHp) delete u.monsterCooldowns![key];
+        u.monsterCooldowns!.feeding = true;
+      }
+    }
+  }
   u.isDodging =
     u.isDisengaging =
     u.hasUsedAction =
@@ -186,7 +281,18 @@ function begin(c: Context) {
     u.hasUsedReaction =
     u.hasUsedFreeObjectInteraction =
       false;
-  u.remainingMovementFt = u.speedFt * status(u).speed;
+  u.remainingMovementFt = Math.floor(u.speedFt * status(u).speed);
+  if (u.monsterCooldowns?.chilled) {
+    u.remainingMovementFt = Math.max(0, u.remainingMovementFt - 10);
+    u.monsterCooldowns.chilled = false;
+  }
+  if (u.monsterCooldowns) {
+    for (const k of Object.keys(u.monsterCooldowns))
+      if (k.startsWith("turn_") || k === "ward") delete u.monsterCooldowns[k];
+  }
+  if (u.monsterUsesLeft) u.monsterUsesLeft.run = 0;
+  if (Number(u.monsterUsesLeft?.calm) <= b.round)
+    u.monsterCooldowns!.rage = false;
   b.cast = {};
   b.extra = 0;
   if (u.monsterCooldowns) u.monsterCooldowns.sneak = false;
@@ -199,7 +305,21 @@ function end(c: Context) {
     (t) => t.remainingRounds === undefined || --t.remainingRounds > 0,
   );
   const h = hero(c, u);
-  if (h) h.conditions = u.conditions;
+  if (h) {
+    for (const effect of u.conditions) {
+      const source = b.combatants[effect.sourceEntityId ?? ""];
+      if (
+        source &&
+        effect.id === "paralyzed" &&
+        special(c, source, "paralysis")
+      ) {
+        const v = check(c.r, h, "CON", 10, true);
+        log(c, "DICE_ROLLED", "Спасбросок от паралича", v);
+        if (v.outcome === "success") remove(u, "paralyzed");
+      }
+    }
+    h.conditions = u.conditions;
+  }
   if (++b.turnIndex >= b.turnOrder.length) {
     b.turnIndex = 0;
     b.round++;
@@ -251,9 +371,38 @@ export function hurt(
     split(c, u);
     return;
   }
+  if (
+    amount > 0 &&
+    u.currentHp > 0 &&
+    u.conditions.some((t) => t.sourceEffectName === "Усыпление")
+  )
+    remove(u, "unconscious");
+  if (
+    (u.monsterCooldowns?.ward || u.monsterCooldowns?.rage) &&
+    ["piercing", "bludgeoning", "slashing"].includes(type)
+  )
+    amount = Math.floor(amount / 2);
   if (h) {
     h.conditions = u.conditions;
+    if (
+      !magic &&
+      h.featIds.includes("feat_24") &&
+      ["slashing", "bludgeoning", "piercing"].includes(type)
+    ) {
+      const armor = h.inventory.find((t) => t.instanceId === h.equipped.armor);
+      if (
+        items(c).some(
+          (t) =>
+            t.id === armor?.templateId &&
+            t.armorData?.armorClassCategory === "heavy",
+        )
+      )
+        amount = Math.max(0, amount - 3);
+    }
+    const concentration = h.spellcasting.concentration;
     const outcome = damageHero(c.r, h, amount, type, crit, magic);
+    if (concentration && !h.spellcasting.concentration)
+      endEffect(b, h, concentration);
     amount = outcome.damage;
     sync(u, h);
     if (outcome.save)
@@ -273,7 +422,7 @@ export function hurt(
       add(u, "unconscious");
       u.monsterCooldowns!.stabilized = true;
       c.s.flags["captured_" + c.s.room] = true;
-      log(c, "CAPTURE", u.nameRu + " в плену.");
+      log(c, "CAPTURE", u.nameRu + " в плену.", undefined, u.combatantId);
     }
     if (
       t?.moraleThresholdHpRatio &&
@@ -315,10 +464,17 @@ function profile(c: Context, u: Unit, ranged: boolean) {
       (w?.magicAttackBonus ?? 0) +
       buff +
       (rangedWeapon && h.featureIds.includes("archery") ? 2 : 0);
-    const damage = ability + (w?.magicDamageBonus ?? 0) + buff;
+    const damage =
+      ability +
+      (w?.magicDamageBonus ?? 0) +
+      buff +
+      (!dex && !rangedWeapon && u.monsterCooldowns?.rage ? 2 : 0);
     return {
       bonus,
-      formula: (w?.damageDice ?? "1") + (damage >= 0 ? "+" : "") + damage,
+      formula:
+        (w?.damageDice ?? (h.featIds.includes("feat_12") ? "1d4" : "1")) +
+        (damage >= 0 ? "+" : "") +
+        damage,
       range: w?.maxRangeFt ?? (w?.properties.includes("reach") ? 10 : 5),
       ranged: rangedWeapon,
       type: w?.damageType ?? ("bludgeoning" as const),
@@ -350,15 +506,29 @@ export function canHit(c: Context, u: Unit, t: Unit) {
     cover(at(u), at(t), grid(c)) !== Infinity
   );
 }
+function shieldItem(c: Context, h: Hero) {
+  return itemSpells(h, items(c), c.l.spells).find(
+    (t) => t.spell.nameRu === "Щит",
+  );
+}
 function shieldAvailable(c: Context, u: Unit) {
   const h = hero(c, u);
   return (
     h &&
     !u.hasUsedReaction &&
     !u.isSurprised &&
-    h.spellcasting.slots.some((t) => t.level === 1 && t.current > 0) &&
-    h.spellcasting.preparedSpellIds.some(
-      (id) => c.l.spells.find((s) => s.id === id)?.nameRu === "Щит",
+    (shieldItem(c, h) ||
+      (h.spellcasting.slots.some((t) => t.level === 1 && t.current > 0) &&
+        h.spellcasting.preparedSpellIds.some(
+          (id) => c.l.spells.find((s) => s.id === id)?.nameRu === "Щит",
+        )))
+  );
+}
+function polearm(c: Context, u: Unit) {
+  return (
+    hero(c, u)?.featIds.includes("feat_21") &&
+    ["Боевой посох", "Глефа", "Алебарда", "Пика"].includes(
+      equipped(c, u)?.nameRu ?? "",
     )
   );
 }
@@ -368,6 +538,9 @@ function strike(
   t: Unit,
   nonlethal = false,
   reaction = false,
+  power = false,
+  butt = false,
+  charging = false,
 ) {
   const b = c.s.combat!,
     h = hero(c, u),
@@ -383,7 +556,32 @@ function strike(
       canHit(c, u, t),
     "Цель недоступна",
   );
-  const melee = near && !p.ranged;
+  const weapon = equipped(c, u)?.weaponData;
+  const melee =
+    !p.ranged && dist <= (weapon?.properties.includes("reach") ? 10 : 5);
+  const attacker = h?.featIds ?? [],
+    defender = hero(c, t);
+  if (melee && attacker.includes("feat_32"))
+    u.monsterCooldowns!["turn_evade_" + t.combatantId] = true;
+  if (power) {
+    ensure(
+      p.ranged
+        ? attacker.includes("feat_27")
+        : melee &&
+            attacker.includes("feat_20") &&
+            weapon?.properties.includes("heavy") &&
+            !butt,
+      "Подберите подходящее оружие для мощной атаки",
+    );
+    p.bonus -= 5;
+  }
+  if (butt) {
+    ensure(
+      melee && weapon && polearm(c, u) && equipped(c, u)?.nameRu !== "Пика",
+    );
+    p.formula = p.formula.replace(/^\d+d\d+/, "1d4");
+    p.type = "bludgeoning";
+  }
   if (p.ranged && h && c.s.settings.trackAmmunition) {
     const ammo = h.inventory.find(
       (i) =>
@@ -396,9 +594,14 @@ function strike(
   }
   const ally = adjacent(u, t, units(b)),
     adv = !!(
-      a.invisible ||
-      u.isHidden ||
+      ((a.invisible || u.isHidden) && !defender?.featIds.includes("feat_3")) ||
+      (attacker.includes("feat_5") &&
+        t.conditions.some(
+          (cond) => cond.id === "grappled" && cond.sourceEntityId === h?.id,
+        )) ||
       v.exposed ||
+      t.monsterCooldowns?.lit ||
+      t.monsterCooldowns?.unlit ||
       (has(t, "prone") && near) ||
       (ally &&
         (special(c, u, "pack") || c.s.settings.enableFlankingAdvantage)) ||
@@ -406,10 +609,15 @@ function strike(
     );
   const dis =
     a.attackPenalty ||
+    !!h?.moduleExtensions?.heavyLoad ||
+    u.monsterCooldowns?.unlit ||
     t.isDodging ||
-    v.invisible ||
+    (v.invisible && !t.monsterCooldowns?.lit) ||
     (has(t, "prone") && !near) ||
-    (p.ranged && near);
+    (p.ranged && near && !attacker.includes("feat_41")) ||
+    (!!weapon?.normalRangeFt &&
+      dist > weapon.normalRangeFt &&
+      !attacker.includes("feat_27"));
   const m = mode(+adv, +dis);
   const result = roll(
     c.r,
@@ -419,9 +627,22 @@ function strike(
     "Атака",
     h?.raceId === "halfling",
   );
+  if (u.monsterCooldowns?.turn_luck) {
+    const alternative = d(c.r, "d20");
+    result.rawRolls.push(alternative);
+    const initial = result.keptRolls[0]!;
+    result.total += Math.max(0, alternative - initial);
+    result.keptRolls[0] = Math.max(initial, alternative);
+    u.monsterCooldowns.turn_luck = false;
+  }
   if (u.monsterCooldowns?.blessed) result.total += d(c.r, "d4");
+  if (u.monsterCooldowns?.bane) result.total -= d(c.r, "d4");
   if (t.monsterCooldowns) t.monsterCooldowns.help = false;
-  const ac = t.ac + (near ? 0 : cover(at(u), at(t), grid(c), units(b))),
+  const ac =
+      t.ac +
+      (near || (p.ranged && attacker.includes("feat_27"))
+        ? 0
+        : cover(at(u), at(t), grid(c), units(b))),
     natural = result.keptRolls[0]!;
   const hit = attack(
     natural,
@@ -442,10 +663,31 @@ function strike(
       (!hit.hit ? "промах" : crit ? "критическое попадание" : "попадание"),
     result,
   );
-  u.isHidden = false;
-  remove(u, "invisible");
+  if (hit.hit || !p.ranged || !attacker.includes("feat_34")) u.isHidden = false;
+  if (
+    !u.conditions.some(
+      (t) =>
+        t.id === "invisible" && t.sourceEffectName === "Высшая невидимость",
+    )
+  )
+    remove(u, "invisible");
   if (!hit.hit) return;
-  let formula = p.formula;
+  if (
+    melee &&
+    defender?.featIds.includes("feat_29") &&
+    !t.hasUsedReaction &&
+    !crit &&
+    !t.isSurprised &&
+    !v.disabled &&
+    result.total < ac + defender.proficiencyBonus &&
+    equipped(c, t)?.weaponData?.properties.includes("finesse")
+  ) {
+    t.hasUsedReaction = true;
+    log(c, "REACTION", "Оборонительный дуэлянт парирует атаку.");
+    return;
+  }
+  if (reaction && attacker.includes("feat_38")) t.remainingMovementFt = 0;
+  let formula = p.formula + (power ? "+10" : "") + (charging ? "+5" : "");
   const rogue = h?.classes.find((t) => t.classId === "rogue");
   if (
     rogue &&
@@ -462,6 +704,7 @@ function strike(
     (special(c, u, "surprise") && t.isSurprised)
   )
     formula += "+2d6";
+  const kind = monster(c, t)?.creatureType;
   const damage = roll(
     c.r,
     crit ? criticalDice(formula) : formula,
@@ -469,6 +712,44 @@ function strike(
     { id: u.combatantId, name: u.nameRu },
     "Урон",
   );
+  if (
+    melee &&
+    weapon &&
+    attacker.includes("feat_11") &&
+    !u.monsterCooldowns?.turn_savage
+  ) {
+    u.monsterCooldowns!.turn_savage = true;
+    const rerolled = roll(
+      c.r,
+      crit
+        ? criticalDice(butt ? "1d4" : weapon.damageDice)
+        : butt
+          ? "1d4"
+          : weapon.damageDice,
+      "normal",
+      h,
+      "Дикий атакующий",
+    );
+    const n = rerolled.keptRolls.length;
+    const original = damage.keptRolls.slice(0, n).reduce((a, b) => a + b, 0);
+    damage.rawRolls.push(...rerolled.rawRolls);
+    if (rerolled.total > original) {
+      damage.total += rerolled.total - original;
+      damage.keptRolls.splice(0, n, ...rerolled.keptRolls);
+    }
+  }
+  if (
+    weapon &&
+    weapon.extraDamageCondition === kind &&
+    kind === "plant" &&
+    !weapon.extraDamageDice
+  ) {
+    const size = Number(weapon.damageDice.split("d")[1]);
+    if (size)
+      damage.total += damage.keptRolls
+        .slice(0, crit ? 2 : 1)
+        .reduce((sum, n) => sum + size - n, 0);
+  }
   log(c, "DICE_ROLLED", "Урон оружием", damage);
   if (!reaction && shieldAvailable(c, t) && !crit && result.total < ac + 5) {
     b.pendingReaction = {
@@ -482,6 +763,26 @@ function strike(
     return;
   }
   hurt(c, t, damage.total, p.type, crit, p.magic, nonlethal && melee);
+  if (melee && attacker.includes("feat_20") && (crit || !t.currentHp))
+    u.monsterCooldowns!.turn_cleave = true;
+  if (
+    t.currentHp &&
+    weapon?.extraDamageDice &&
+    weapon.extraDamageType &&
+    (!weapon.extraDamageCondition || weapon.extraDamageCondition === kind)
+  )
+    hurt(
+      c,
+      t,
+      d(
+        c.r,
+        crit ? criticalDice(weapon.extraDamageDice) : weapon.extraDamageDice,
+      ),
+      weapon.extraDamageType,
+      false,
+      true,
+      nonlethal && melee,
+    );
   const target = hero(c, t);
   if (target && t.currentHp > 0) {
     if (
@@ -493,14 +794,27 @@ function strike(
       special(c, u, "paralysis") &&
       target.raceId !== "elf" &&
       check(c.r, target, "CON", 10, true).outcome === "failure"
-    )
-      add(t, "paralyzed", 2);
+    ) {
+      add(t, "paralyzed", 10, u.combatantId);
+      target.conditions = t.conditions;
+    }
     if (
       special(c, u, "drain") &&
       check(c.r, target, "CON", 13, true).outcome === "failure"
-    )
+    ) {
+      target.moduleExtensions = {
+        ...target.moduleExtensions,
+        undrainedMaxHp: target.moduleExtensions?.undrainedMaxHp ?? target.maxHp,
+      };
       target.maxHp = t.maxHp = Math.max(0, target.maxHp - damage.total);
-    if (special(c, u, "attach")) t.monsterUsesLeft!.drain = 1;
+      target.currentHp = t.currentHp = Math.min(target.maxHp, t.currentHp);
+      if (!t.maxHp) target.deathSaves.failures = 3;
+    }
+    if (special(c, u, "attach")) {
+      u.monsterCooldowns!["attached_" + t.combatantId] = true;
+      u.monsterUsesLeft!.blood = 0;
+      log(c, "ATTACH", u.nameRu + " цепляется за " + t.nameRu + ".");
+    }
     if (
       !reaction &&
       !t.hasUsedReaction &&
@@ -519,7 +833,8 @@ function strike(
 }
 export function move(c: Context, u: Unit, route: Point[], auto = false) {
   const b = c.s.combat!,
-    g = grid(c),
+    phase = special(c, u, "phase"),
+    g = phase ? { ...grid(c), terrainCells: {}, visionWalls: [] } : grid(c),
     all = units(b);
   ensure(route.length <= 100 && route.length > 0);
   for (const [i, p] of route.entries()) {
@@ -542,10 +857,14 @@ export function move(c: Context, u: Unit, route: Point[], auto = false) {
         !t.hasUsedReaction &&
         !status(t).disabled &&
         t.faction !== u.faction &&
-        gap(t, u) <= 5 &&
-        gap(t, { ...u, gridX: p.x, gridY: p.y }) > 5,
+        (!u.isDisengaging || hero(c, t)?.featIds.includes("feat_38")) &&
+        !u.monsterCooldowns?.["turn_evade_" + t.combatantId] &&
+        gap(t, u) <= (polearm(c, t) ? profile(c, t, false).range : 5) &&
+        canHit(c, t, u) &&
+        gap(t, { ...u, gridX: p.x, gridY: p.y }) >
+          (polearm(c, t) ? profile(c, t, false).range : 5),
     );
-    if (threat && !u.isDisengaging) {
+    if (threat) {
       if (threat.kind === "pc" && !auto) {
         b.pendingReaction = {
           triggerType: "opportunity_attack",
@@ -556,11 +875,39 @@ export function move(c: Context, u: Unit, route: Point[], auto = false) {
       }
       strike(c, threat, u, false, true);
       threat.hasUsedReaction = true;
-      if (!u.currentHp) break;
+      if (!u.currentHp || u.remainingMovementFt < cost) break;
+    }
+    const incoming = all.find(
+      (t) =>
+        t.currentHp > 0 &&
+        t.faction !== u.faction &&
+        !t.isSurprised &&
+        !t.hasUsedReaction &&
+        !status(t).disabled &&
+        polearm(c, t) &&
+        gap(t, u) > profile(c, t, false).range &&
+        gap(t, { ...u, gridX: p.x, gridY: p.y }) <=
+          profile(c, t, false).range &&
+        (!u.isDisengaging || hero(c, t)?.featIds.includes("feat_38")),
+    );
+    if (u.monsterCooldowns?.turn_dash) {
+      const left = u.monsterUsesLeft!;
+      const dir = (p.x - u.gridX) * 3 + p.y - u.gridY;
+      left.run = (left.direction === dir ? (left.run ?? 0) : 0) + 5;
+      left.direction = dir;
+    }
+    for (const parasite of parasites(b, u)) {
+      parasite.gridX = u.gridX;
+      parasite.gridY = u.gridY;
     }
     u.gridX = p.x;
     u.gridY = p.y;
     u.remainingMovementFt -= cost;
+    if (incoming && canHit(c, incoming, u)) {
+      incoming.hasUsedReaction = true;
+      strike(c, incoming, u, false, true);
+      if (!u.currentHp || !u.remainingMovementFt) break;
+    }
   }
 }
 export function react(c: Context, accept: boolean) {
@@ -575,7 +922,9 @@ export function react(c: Context, accept: boolean) {
     ensure(!u.hasUsedReaction);
     u.hasUsedReaction = true;
     if (p.triggerType === "spell_shield") {
-      h.spellcasting.slots[0]!.current--;
+      const focus = shieldItem(c, h);
+      if (focus) useSource(c, h, focus.it.instanceId, focus.spell, 1);
+      else h.spellcasting.slots[0]!.current--;
       u.ac += 5;
       u.monsterCooldowns!.shield = true;
       log(c, "SPELL_CAST", "Щит отражает удар.");
@@ -588,41 +937,107 @@ export function react(c: Context, accept: boolean) {
   } else if (p.triggerType === "spell_shield")
     hurt(c, u, p.incomingDamage!, b.pendingType as DamageType);
 }
+function endEffect(
+  b: Battle,
+  h: Hero,
+  effect: NonNullable<Hero["spellcasting"]["concentration"]>,
+) {
+  b.activeZones = b.activeZones.filter(
+    (z) => z.sourceCombatantId !== h.id || z.spellId !== effect.spellId,
+  );
+  for (const id of effect.affectedEntityIds) {
+    const t = b.combatants[id];
+    if (!t) continue;
+    t.conditions = t.conditions.filter(
+      (v) =>
+        v.sourceEntityId !== h.id || v.sourceEffectName !== effect.spellNameRu,
+    );
+    const flags = t.monsterCooldowns!;
+    switch (effect.spellNameRu) {
+      case "Благословение":
+        flags.blessed = false;
+        break;
+      case "Порча":
+        flags.bane = false;
+        break;
+      case "Огонь фей":
+        flags.lit = false;
+        break;
+      case "Щит веры":
+        if (flags.faith) t.ac -= 2;
+        flags.faith = false;
+        break;
+      case "Ускорение":
+        if (flags.haste) {
+          t.ac -= 2;
+          t.speedFt = Math.floor(t.speedFt / 2);
+        }
+        flags.haste = false;
+        break;
+    }
+  }
+}
 function spellAction(
   c: Context,
   u: Unit,
   h: Hero,
   a: Extract<Intent, { type: "cast_spell" }>,
+  sourceId?: string,
 ) {
   const b = c.s.combat!,
     s = c.l.spells.find((s) => s.id === a.spellId);
-  ensure(s && ["action", "bonus_action"].includes(s.actionCost));
+  ensure(
+    !c.m.ruleModifiers?.blockedPlaneTravel || s?.nameRu !== "Изгнание",
+    "Переход на другой план здесь невозможен",
+  );
+  ensure(s && combatSpell(s), "Примените заклинание вне боя или опишите трюк");
   const bonus = s.actionCost === "bonus_action";
   ensure(bonus ? !u.hasUsedBonusAction : !u.hasUsedAction);
   const range =
     typeof s.rangeFeet === "number"
-      ? s.rangeFeet
+      ? s.rangeFeet * (s.attackType && h.featIds.includes("feat_26") ? 2 : 1)
       : s.rangeFeet === "touch"
         ? 5
         : s.rangeFeet === "self"
           ? 0
           : 500;
-  const center =
+  const teleport = s.nameRu === "Туманный шаг";
+  const focus =
     s.rangeFeet === "self"
       ? at(u)
-      : (a.targetPoint ?? at(b.combatants[a.targetIds?.[0] ?? ""] ?? u));
+      : (s.aoe || teleport) && a.targetPoint
+        ? a.targetPoint
+        : at(b.combatants[a.targetIds?.[0] ?? ""] ?? u);
+  const center =
+    s.rangeFeet === "self" && s.aoe?.shape === "cube"
+      ? cubeOrigin(at(u), a.directionDeg ?? 0, s.aoe.sizeFeet)
+      : focus;
+  if (teleport)
+    ensure(
+      a.targetPoint &&
+        b.visibleCells.includes(key(focus)) &&
+        !units(b).some(
+          (t) =>
+            t.currentHp > 0 &&
+            gap({ ...u, gridX: focus.x, gridY: focus.y }, t) === 0,
+        ) &&
+        !grid(c).terrainCells[key(focus)]?.some(
+          (x) => x === "pit" || x === "wall",
+        ),
+      "Нужна свободная видимая клетка",
+    );
   ensure(
-    within(center, grid(c)) &&
-      Math.max(Math.abs(center.x - u.gridX), Math.abs(center.y - u.gridY)) *
-        5 <=
-        range &&
-      cover(at(u), center, grid(c)) !== Infinity,
+    within(focus, grid(c)) &&
+      distance(at(u), focus) <= range &&
+      cover(at(u), focus, grid(c)) !== Infinity,
     "Вне дистанции",
   );
   const targets = s.aoe
     ? units(b).filter(
         (v) =>
           v.currentHp > 0 &&
+          (s.nameRu !== "Духовные стражи" || v.faction !== u.faction) &&
+          (!s.healingFormula || v.faction === u.faction) &&
           inside(
             at(v),
             center,
@@ -632,28 +1047,74 @@ function spellAction(
             s.aoe!.widthFeet,
           ),
       )
-    : s.rangeFeet === "self"
+    : s.rangeFeet === "self" || teleport
       ? [u]
       : (a.targetIds ?? []).map((id) => b.combatants[id]!);
   ensure(
-    targets.every((t) => !!t) &&
-      targets.length > 0 &&
-      (!s.aoe ? targets.length <= 1 : true),
+    targets.every(
+      (t) =>
+        !!t &&
+        (s.aoe ||
+          teleport ||
+          t === u ||
+          (gap(u, t) <= range &&
+            cover(at(u), at(t), grid(c)) !== Infinity &&
+            (!t.isHidden || t.faction === u.faction))),
+    ) &&
+      (s.aoe ||
+        (targets.length > 0 &&
+          targets.length <= targetLimit(s, a.slotLevel))) &&
+      (s.nameRu === "Волшебная стрела" ||
+        new Set(targets).size === targets.length),
+    "Проверьте цели заклинания",
   );
-  cast(
-    h,
-    s,
-    a.slotLevel,
-    b.cast,
-    false,
-    !h.spellcasting.slots.some(
-      (k) => k.level === a.slotLevel && k.current > 0,
-    ) && !!h.spellcasting.pactMagic,
-    c.s.settings.requireCostlySpellComponents,
-  );
+  const result = sourceId
+    ? useSource(c, h, sourceId, s, a.slotLevel)
+    : cast(
+        h,
+        s,
+        a.slotLevel,
+        b.cast,
+        false,
+        !h.spellcasting.slots.some(
+          (k) => k.level === a.slotLevel && k.current > 0,
+        ) && !!h.spellcasting.pactMagic,
+        c.s.settings.requireCostlySpellComponents,
+      );
+  if ("success" in result && !result.success) {
+    u.hasUsedAction = true;
+    return;
+  }
+  if (result.previous) endEffect(b, h, result.previous);
+  if (s.concentration && h.spellcasting.concentration)
+    h.spellcasting.concentration.affectedEntityIds = targets.map(
+      (t) => t.combatantId,
+    );
   if (bonus) u.hasUsedBonusAction = true;
   else u.hasUsedAction = true;
-  log(c, "SPELL_CAST", h.name + " · " + s.nameRu);
+  log(
+    c,
+    "SPELL_CAST",
+    h.name +
+      " · " +
+      s.nameRu +
+      " " +
+      (c.m.ruleModifiers?.cosmeticSpellOverrides?.[s.id] ?? ""),
+  );
+  if (teleport) {
+    u.gridX = focus.x;
+    u.gridY = focus.y;
+    reveal(c);
+    return;
+  }
+  if (s.nameRu === "Волшебная стрела" && targets.length > 1) {
+    for (let i = 0; i < a.slotLevel + 2; i++) {
+      const t = targets[i % targets.length]!;
+      if (!t.monsterCooldowns?.shield)
+        hurt(c, t, d(c.r, "d4+1"), "force", false, true);
+    }
+    return;
+  }
   if (s.nameRu === "Усыпление") {
     for (const target of sleep(
       targets.map((t) => ({
@@ -663,8 +1124,12 @@ function spellAction(
         immune: hero(c, t)?.raceId === "elf",
       })),
       d(c.r, 5 + (a.slotLevel - 1) * 2 + "d8"),
-    ))
+    )) {
       add(target.t, "unconscious", 10);
+      target.t.conditions.find(
+        (t) => t.id === "unconscious",
+      )!.sourceEffectName = s.nameRu;
+    }
     return;
   }
   if (s.aoe)
@@ -677,17 +1142,60 @@ function spellAction(
       originY: center.y,
       directionDeg: a.directionDeg,
       radiusFt: s.aoe.sizeFeet,
-      remainingRounds: s.concentration ? 10 : 1,
-      isDifficultTerrain: s.nameRu === "Паутина",
+      spellId: s.id,
+      remainingRounds: s.concentration ? (s.durationRounds ?? 10) : 1,
+      isHeavilyObscured: s.nameRu === "Туманное облако",
+      isDifficultTerrain: ["Паутина", "Опутывание"].includes(s.nameRu),
     });
-  for (const t of targets) {
-    const target = hero(c, t),
-      save = s.saveAbility,
-      passed =
-        !!save &&
-        d(c.r, "d20") + mod((target ?? monster(c, t))!.abilities[save]) >=
-          (h.spellcasting.spellSaveDc ?? 10);
+  for (let t of targets) {
+    let target = hero(c, t);
+    const save = s.saveAbility;
+    let passed =
+      !!save &&
+      d(c.r, "d20") + mod((target ?? monster(c, t))!.abilities[save]) >=
+        (("dc" in result && typeof result.dc === "number"
+          ? result.dc
+          : undefined) ?? 8 + spellBonus(h, s));
     const value = spellRoll(c.r, s, a.slotLevel, h);
+    let missed =
+      !!s.attackType &&
+      d(c.r, "d20") + spellBonus(h, s) <
+        t.ac +
+          (h.featIds.includes("feat_26")
+            ? 0
+            : cover(at(u), at(t), grid(c), units(b)));
+    if (
+      (missed || passed) &&
+      targets.length === 1 &&
+      !s.aoe &&
+      special(c, t, "reflect") &&
+      !t.hasUsedReaction &&
+      !status(t).disabled &&
+      gap(t, u) <= 30
+    ) {
+      t.hasUsedReaction = true;
+      log(
+        c,
+        "REACTION",
+        t.nameRu + " отражает заклинание в сторону заклинателя.",
+      );
+      t = u;
+      target = h;
+      if (save)
+        passed =
+          check(c.r, h, save, 8 + spellBonus(h, s), true).outcome === "success";
+      if (s.attackType) missed = d(c.r, "d20") + spellBonus(h, s) < u.ac;
+    }
+    if (missed) continue;
+    const flags = t.monsterCooldowns!;
+    if (!passed)
+      for (const id of s.appliesConditions ?? []) {
+        if (!has(t, id)) {
+          add(t, id, s.durationRounds ?? 10, h.id);
+          t.conditions.at(-1)!.sourceEffectName = s.nameRu;
+          if (target) target.conditions = t.conditions;
+        }
+      }
     if (s.healingFormula && target) {
       heal(target, value);
       sync(t, target);
@@ -701,11 +1209,6 @@ function spellAction(
         true,
       );
     else if (s.damageFormula) {
-      if (
-        s.attackType &&
-        d(c.r, "d20") + (h.spellcasting.spellAttackBonus ?? 0) < t.ac
-      )
-        continue;
       hurt(
         c,
         t,
@@ -714,26 +1217,60 @@ function spellAction(
         false,
         true,
       );
+      if (s.nameRu === "Волна грома" && !passed && t.currentHp) {
+        for (let i = 0; i < 2; i++) {
+          const dest = {
+            x: t.gridX + Math.sign(t.gridX - u.gridX),
+            y: t.gridY + Math.sign(t.gridY - u.gridY),
+          };
+          if (step(at(t), dest, grid(c), t, units(b), true) === Infinity) break;
+          t.gridX = dest.x;
+          t.gridY = dest.y;
+        }
+      }
+      if (s.nameRu === "Луч холода") flags.chilled = true;
+    } else if (s.nameRu === "Порча" && !passed) flags.bane = true;
+    else if (s.nameRu === "Огонь фей" && !passed) flags.lit = true;
+    else if (s.nameRu === "Дубовая кора") t.ac = Math.max(t.ac, 16);
+    else if (s.nameRu === "Доспех Агатиса") {
+      t.tempHp = Math.max(t.tempHp, a.slotLevel * 5);
+      h.tempHp = t.tempHp;
+    } else if (s.nameRu === "Защита от оружия") flags.ward = true;
+    else if (s.nameRu === "Ускорение" && !flags.haste) {
+      flags.haste = true;
+      t.speedFt *= 2;
+      t.ac += 2;
+    } else if (s.nameRu === "Малое восстановление") {
+      const cond = t.conditions.find((v) =>
+        ["poisoned", "blinded", "deafened", "paralyzed"].includes(v.id),
+      );
+      if (cond) remove(t, cond.id);
+      if (target) target.conditions = t.conditions;
     } else if (s.nameRu === "Благословение") t.monsterCooldowns!.blessed = true;
     else if (s.nameRu === "Доспехи мага")
       t.ac = Math.max(t.ac, 13 + mod(t.initiativeTieBreakerDex));
-    else if (s.nameRu === "Щит веры") t.ac += 2;
-    else if (s.nameRu === "Свет") {
+    else if (s.nameRu === "Щит веры" && !flags.faith) {
+      t.ac += 2;
+      flags.faith = true;
+    } else if (s.nameRu === "Свет") {
       t.lightRadiusBrightFt = 20;
       t.lightRadiusDimFt = 40;
-    } else if (s.nameRu === "Невидимость") add(t, "invisible", 10);
-    else if (
+    } else if (["Невидимость", "Высшая невидимость"].includes(s.nameRu)) {
+      if (!has(t, "invisible")) {
+        add(t, "invisible", s.durationRounds ?? 10, h.id);
+        t.conditions.at(-1)!.sourceEffectName = s.nameRu;
+      }
+    } else if (
       s.nameRu === "Уход за умирающим" &&
       target &&
       target.currentHp === 0
     )
       target.deathSaves.stabilized = true;
-    else if (!passed)
-      for (const effect of s.appliesConditions ?? []) add(t, effect, 10, h.id);
+    if (target) target.conditions = t.conditions;
   }
 }
 
-export function intent(c: Context, a: Intent) {
+export function intent(c: Context, a: Intent, sourceId?: string) {
   const b = c.s.combat;
   ensure(b && !b.pendingReaction && b.status === "active");
   const u = current(b),
@@ -749,20 +1286,32 @@ export function intent(c: Context, a: Intent) {
     return;
   }
   if (a.type === "stand_up") {
-    const n = Math.floor(u.speedFt / 2);
+    const n = h.featIds.includes("feat_2") ? 5 : Math.floor(u.speedFt / 2);
     ensure(n && u.remainingMovementFt >= n && has(u, "prone"));
     remove(u, "prone");
     u.remainingMovementFt -= n;
     return;
   }
   if (a.type === "cast_spell") {
-    spellAction(c, u, h, a);
+    ensure(!u.monsterCooldowns?.rage, "В ярости нельзя накладывать заклинания");
+    spellAction(c, u, h, a, sourceId);
     return;
   }
   if (a.type === "use_feature") {
+    if (a.featureId === "detach") {
+      const parasite = parasites(b, u)[0];
+      ensure(parasite && !u.hasUsedAction);
+      u.hasUsedAction = true;
+      delete parasite.monsterCooldowns!["attached_" + u.combatantId];
+      log(c, "DETACH", h.name + " сбрасывает кровопийцу.");
+      return;
+    }
     const res = h.resources.find((r) => r.id === a.featureId);
     ensure(res && res.current > 0);
-    if (res.id === "surge") {
+    if (res.id === "luck") {
+      ensure(!u.monsterCooldowns?.turn_luck);
+      u.monsterCooldowns!.turn_luck = true;
+    } else if (res.id === "surge") {
       ensure(u.hasUsedAction);
       u.hasUsedAction = false;
     } else if (res.id === "hands") {
@@ -779,8 +1328,15 @@ export function intent(c: Context, a: Intent) {
           d(c.r, "d10") + h.classes.find((v) => v.classId === "fighter")!.level,
         );
         sync(u, h);
-      } else if (res.id === "rage") u.monsterCooldowns!.rage = true;
-      else if (res.id === "ki") u.isDodging = true;
+      } else if (res.id === "rage") {
+        ensure(!u.monsterCooldowns?.rage, "Ярость уже действует");
+        if (h.spellcasting.concentration) {
+          endEffect(b, h, h.spellcasting.concentration);
+          delete h.spellcasting.concentration;
+        }
+        u.monsterCooldowns!.rage = true;
+        u.monsterUsesLeft!.calm = b.round + 10;
+      } else if (res.id === "ki") u.isDodging = true;
       else ensure(false, "Это умение применяется вне боя");
     }
     res.current--;
@@ -791,7 +1347,32 @@ export function intent(c: Context, a: Intent) {
     rogue &&
     !u.hasUsedBonusAction &&
     ["dash", "hide", "disengage"].includes(a.type);
-  if (quick) u.hasUsedBonusAction = true;
+  const bonusAttack =
+    a.type === "attack" && u.hasUsedAction && !b.extra && !u.hasUsedBonusAction;
+  const butt =
+    bonusAttack &&
+    u.monsterCooldowns?.turn_pole &&
+    !u.monsterCooldowns.turn_cleave;
+  const charge =
+    bonusAttack &&
+    u.monsterCooldowns?.turn_dash &&
+    h.featIds.includes("feat_28");
+  const bonusShove =
+    a.type === "shove" &&
+    u.monsterCooldowns?.turn_attack &&
+    h.equipped.shield &&
+    h.featIds.includes("feat_25") &&
+    !u.hasUsedBonusAction;
+  if (
+    quick ||
+    bonusShove ||
+    (bonusAttack &&
+      (butt ||
+        charge ||
+        u.monsterCooldowns?.turn_cleave ||
+        u.monsterCooldowns?.turn_bolt))
+  )
+    u.hasUsedBonusAction = true;
   else if (a.type === "attack" && u.hasUsedAction && b.extra) {
     b.extra--;
   } else {
@@ -810,6 +1391,8 @@ export function intent(c: Context, a: Intent) {
   }
   switch (a.type) {
     case "dash":
+      u.monsterCooldowns!.turn_dash = true;
+      u.monsterCooldowns!.turn_mobile = h.featIds.includes("feat_32");
       u.remainingMovementFt += u.speedFt * status(u).speed;
       break;
     case "disengage":
@@ -829,7 +1412,27 @@ export function intent(c: Context, a: Intent) {
     case "attack": {
       const t = b.combatants[a.targetCombatantId];
       ensure(t);
-      strike(c, u, t, a.nonLethal);
+      if (charge) ensure(!profile(c, u, false).ranged && gap(u, t) <= 5);
+      strike(
+        c,
+        u,
+        t,
+        a.nonLethal,
+        false,
+        a.weaponOrActionId === "power",
+        !!butt,
+        !!charge && Number(u.monsterUsesLeft?.run) >= 10,
+      );
+      if (!bonusAttack) {
+        u.monsterCooldowns!.turn_attack = true;
+        if (polearm(c, u) && equipped(c, u)?.nameRu !== "Пика")
+          u.monsterCooldowns!.turn_pole = true;
+        if (
+          h.featIds.includes("feat_41") &&
+          equipped(c, u)?.nameRu === "Арбалет, ручной"
+        )
+          u.monsterCooldowns!.turn_bolt = true;
+      }
       break;
     }
     case "use_item": {
@@ -880,7 +1483,12 @@ export function auto(c: Context, nonlethal = true) {
     h = hero(c, u),
     m = monster(c, u);
   ensure(!b.pendingReaction);
-  if (!u.currentHp || u.isSurprised || status(u).disabled) {
+  if (
+    !u.currentHp ||
+    u.isSurprised ||
+    status(u).disabled ||
+    u.monsterCooldowns?.feeding
+  ) {
     end(c);
     return;
   }
@@ -923,7 +1531,8 @@ export function auto(c: Context, nonlethal = true) {
           v.kind === "pc" &&
           v.currentHp === 0 &&
           hero(c, v)!.deathSaves.failures < 3 &&
-          gap(u, v) <= 5,
+          gap(u, v) <= 5 &&
+          cover(at(u), at(v), g) !== Infinity,
       );
       const slot = h.spellcasting.slots.findLast((s) => s.current > 0);
       const healing = friend && slot && find("Лечение ран");
@@ -956,7 +1565,10 @@ export function auto(c: Context, nonlethal = true) {
       }
     }
     if (!canHit(c, u, t)) {
-      const steps = approach(u, t, all, g);
+      const pass = feature("phase")
+        ? { ...g, terrainCells: {}, visionWalls: [] }
+        : g;
+      const steps = approach(u, t, all, pass);
       if (steps.length) move(c, u, steps, true);
     }
     if (!u.currentHp) {
@@ -981,10 +1593,41 @@ export function auto(c: Context, nonlethal = true) {
             ? inside(at(v), at(t), "sphere", 20)
             : inside(at(v), at(u), "cone", 30, angle)),
       )) {
-        const success =
-          d(c.r, "d20") + mod((hero(c, v) ?? monster(c, v))!.abilities[stat]) >=
-          dc;
-        hurt(c, v, success ? Math.floor(amount / 2) : amount, type);
+        const target = hero(c, v);
+        const armor = target?.inventory.find(
+          (t) => target.equipped.armor === t.instanceId,
+        );
+        const guarded =
+          feature("breath") &&
+          armor &&
+          c.m.itemTraits[armor.templateId]?.includes("dragon_breath_advantage");
+        const success = target
+          ? check(
+              c.r,
+              target,
+              stat,
+              dc,
+              true,
+              guarded ||
+                (type === "fire" &&
+                  target.featIds.includes("feat_39") &&
+                  gap(u, v) <= 5)
+                ? "advantage"
+                : "normal",
+            ).outcome === "success"
+          : d(c.r, "d20") + mod(monster(c, v)!.abilities[stat]) >= dc;
+        if (
+          success &&
+          stat === "DEX" &&
+          target?.featIds.includes("feat_25") &&
+          target.equipped.shield &&
+          !v.hasUsedReaction &&
+          !status(v).disabled &&
+          !v.isSurprised
+        ) {
+          v.hasUsedReaction = true;
+          log(c, "REACTION", v.nameRu + " закрывается щитом.");
+        } else hurt(c, v, success ? Math.floor(amount / 2) : amount, type);
       }
     };
     if (feature("breath") && dist <= 30 && !u.monsterCooldowns?.breath) {
@@ -1011,9 +1654,21 @@ export function auto(c: Context, nonlethal = true) {
         b.pendingType = "force";
       } else hurt(c, t, dmg, "force", false, true);
     } else if (feature("rays") && dist <= 90) {
-      const ray = d(c.r, "d4");
-      if (check(c.r, hero(c, t)!, "WIS", 13, true).outcome === "failure") {
-        if (ray === 4) hurt(c, t, d(c.r, "3d10"), "necrotic");
+      const first = d(c.r, "d4"),
+        second = d(c.r, "d3");
+      for (const ray of [first, second >= first ? second + 1 : second]) {
+        if (!t.currentHp) break;
+        const passed =
+          check(
+            c.r,
+            hero(c, t)!,
+            ray === 2 || ray === 4 ? "CON" : "WIS",
+            13,
+            true,
+          ).outcome === "success";
+        if (ray === 4)
+          hurt(c, t, Math.floor(d(c.r, "3d10") / (passed ? 2 : 1)), "necrotic");
+        else if (passed) continue;
         else
           add(
             t,
@@ -1027,7 +1682,21 @@ export function auto(c: Context, nonlethal = true) {
           );
       }
     } else if (feature("gaze") && dist <= 30) {
-      if (check(c.r, hero(c, t)!, "CON", 12, true).outcome === "failure")
+      const victim = hero(c, t)!;
+      if (!u.monsterCooldowns?.insight) {
+        u.monsterCooldowns!.insight = true;
+        const defense = check(c.r, victim, "deception", 10);
+        if (d(c.r, "d20") + 4 > defense.total)
+          log(
+            c,
+            "INSIGHT",
+            u.nameRu +
+              " читает мысли. " +
+              (victim.personality.campaignHook ||
+                victim.personality.traits[0] ||
+                "Чужой голос шепчет в голове."),
+          );
+      } else if (check(c.r, hero(c, t)!, "CON", 12, true).outcome === "failure")
         hurt(c, t, d(c.r, "3d6"), "necrotic");
     } else if (canHit(c, u, t)) {
       strike(c, u, t, nonlethal && !!h);
@@ -1055,9 +1724,12 @@ export function resolve(c: Context) {
   b.status = win ? "victory" : "defeat";
   const e = c.m.encounters.find((e) => e.id === b.encounterId);
   if (win) {
+    const earned = e && !c.s.flags["revived_" + e.id] ? e.xpRewardTotal : 0;
     for (const flag of e?.victoryFlagsToSet ?? []) c.s.flags[flag] = true;
+    if (e && units(b).some((u) => special(c, u, "reform")))
+      c.s.flags["revive_" + e.id] = c.s.time + 60;
     for (const h of c.s.party) {
-      h.xp += Math.floor((e?.xpRewardTotal ?? 0) / c.s.party.length);
+      h.xp += Math.floor(earned / c.s.party.length);
       const ammo = h.inventory.find(
         (i) =>
           c.l.equipment.find((t) => t.id === i.templateId)?.category ===
@@ -1065,11 +1737,7 @@ export function resolve(c: Context) {
       );
       if (ammo) ammo.quantity += recoverArrows(b.shots[h.id] ?? 0);
     }
-    log(
-      c,
-      "COMBAT_ENDED",
-      "Победа! Получено опыта за бой — " + (e?.xpRewardTotal ?? 0) + ".",
-    );
+    log(c, "COMBAT_ENDED", "Победа! Получено опыта за бой — " + earned + ".");
   } else if (e?.defeatFallbackHook === "robbed") {
     c.s.time += 60;
     c.s.flags["clear_" + c.s.room] = true;

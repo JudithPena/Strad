@@ -9,6 +9,9 @@ import {
   type Grid,
   at,
   area,
+  targetLimit,
+  withZones,
+  cubeOrigin,
   arena,
   current,
   key,
@@ -45,7 +48,7 @@ function disc(
     ctx.stroke();
   }
 }
-function outdoor(ctx: Ctx, g: Grid) {
+function outdoor(ctx: Ctx, g: Grid, kind = "road") {
   const w = g.gridCols * cell,
     h = g.gridRows * cell;
   const ground = ctx.createLinearGradient(0, 0, w, h);
@@ -94,6 +97,28 @@ function outdoor(ctx: Ctx, g: Grid) {
         30 - j * 1.6,
         ["#142725bf", "#2c4637b8", "#455c3c85"][j % 3]!,
       );
+  }
+  if (kind === "street" || kind === "cave") {
+    ctx.fillStyle = kind === "street" ? "#807465" : "#423c36";
+    ctx.fillRect(0, 0, w, h);
+    for (let n = 0; n < 700; n++) {
+      const x = (n * 29) % w,
+        y = Math.floor((n * 29) / w) * 31;
+      ctx.fillStyle = n % 2 ? "#f5ce8a13" : "#1e180e25";
+      ctx.fillRect(x, y, 27, 29);
+    }
+  } else if (kind === "tower") {
+    disc(ctx, 4.5 * cell, 4.5 * cell, 2.6 * cell, "#776955", "#a5a293");
+    ctx.fillStyle = "#964d33";
+    ctx.fillRect(13 * cell, 0, 4 * cell, 4 * cell);
+  } else {
+    for (const y of [4.2, 10.5]) {
+      ctx.fillStyle = "#34251b";
+      ctx.beginPath();
+      ctx.ellipse(10 * cell, y * cell, 40, 16, 0.22, 0, Math.PI * 2);
+      ctx.fill();
+      disc(ctx, 10 * cell + 38, y * cell + 13, 11, "#38251c");
+    }
   }
   for (const [k, flags] of Object.entries(g.terrainCells)) {
     const [a, b] = k.split(",").map(Number) as [number, number],
@@ -148,7 +173,13 @@ function reachable(
   return best;
 }
 const center = (p: Point) => ({ x: p.x + 0.5, y: p.y + 0.5 });
-function token(ctx: Ctx, t: Unit, active: boolean, marked: boolean) {
+function token(
+  ctx: Ctx,
+  t: Unit,
+  active: boolean,
+  marked: boolean,
+  portrait?: HTMLImageElement,
+) {
   const n = t.footprintCells,
     x = (t.gridX + n / 2) * cell,
     y = (t.gridY + n / 2) * cell,
@@ -172,7 +203,27 @@ function token(ctx: Ctx, t: Unit, active: boolean, marked: boolean) {
   ctx.textAlign = "center";
   ctx.fillStyle = "#fff2d6";
   ctx.font = "bold " + Math.round(r * 0.94) + "px Alegreya,serif";
-  ctx.fillText(t.currentHp ? t.nameRu.slice(0, 2) : "×", x, y + 6);
+  if (t.currentHp && portrait) {
+    const w = portrait.naturalWidth,
+      h = portrait.naturalHeight,
+      d = Math.min(w, h);
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(x, y, r - 1.5, 0, 2 * Math.PI);
+    ctx.clip();
+    ctx.drawImage(
+      portrait,
+      (w - d) / 2,
+      (h - d) / 3,
+      d,
+      d,
+      x - r,
+      y - r,
+      r * 2,
+      r * 2,
+    );
+    ctx.restore();
+  } else ctx.fillText(t.currentHp ? t.nameRu.slice(0, 2) : "×", x, y + 6);
   ctx.fillStyle = "#110e10";
   ctx.fillRect(x - r, y + r - 4, r * 2, 7);
   ctx.fillStyle = team;
@@ -190,8 +241,10 @@ type Props = {
   spell?: SpellTemplate;
   slot?: number;
   item?: string;
+  sourceId?: string;
   grid: number;
   nonLethal: boolean;
+  power: boolean;
   marked: string;
 };
 export function TacticalCanvasViewport({
@@ -199,8 +252,10 @@ export function TacticalCanvasViewport({
   spell,
   slot,
   item,
+  sourceId,
   grid,
   nonLethal,
+  power,
   marked,
 }: Props) {
   const v = useGame((s) => s.view)!,
@@ -208,7 +263,27 @@ export function TacticalCanvasViewport({
     u = current(b),
     all = units(b),
     m = v.map?.id === b.battlemapId ? v.map : undefined,
-    g = m ?? arena();
+    g = withZones(m ?? arena(v.arenaStyle), b.activeZones);
+  const [portraits, paint] = useState<Record<string, HTMLImageElement>>({});
+  const files = [...new Set(Object.values(v.tokenArt))].sort().join(",");
+  useEffect(() => {
+    if (!files) return;
+    let cancelled = false;
+    for (const file of files.split(",")) {
+      if (portraits[file]) continue;
+      const image = new Image();
+      image.onload = () => {
+        if (!cancelled) paint((old) => ({ ...old, [file]: image }));
+      };
+      image.src = asset(v.moduleId, file);
+    }
+    return () => {
+      cancelled = true;
+    };
+  }, [files, v.moduleId]);
+  const [selected, targets] = useState<string[]>([]);
+  const max = spell && !spell.aoe ? targetLimit(spell, slot ?? spell.level) : 1;
+  useEffect(() => targets([]), [b, spell, slot, mode]);
   const [hover, point] = useState<Point>(),
     [img, load] = useState<HTMLImageElement>(),
     board = useRef<HTMLCanvasElement>(null),
@@ -239,7 +314,12 @@ export function TacticalCanvasViewport({
       Math.min(140, u.remainingMovementFt + u.speedFt) / multiplier,
     );
   const trail = hover && mode === "move" && !hovered ? route(hover) : undefined;
-  const origin = (p: Point) => (spell?.rangeFeet === "self" ? at(u) : p);
+  const origin = (p: Point) =>
+    spell?.rangeFeet === "self"
+      ? spell.aoe?.shape === "cube"
+        ? cubeOrigin(at(u), angle(p), spell.aoe.sizeFeet)
+        : at(u)
+      : p;
   const angle = (p: Point) =>
     (Math.atan2(p.y - u.gridY, p.x - u.gridX) * 180) / Math.PI;
   const previous = useRef<Unit[]>([]);
@@ -275,7 +355,7 @@ export function TacticalCanvasViewport({
   useEffect(() => {
     const ctx = ground.current!.getContext("2d")!;
     ctx.clearRect(0, 0, w, h);
-    if (!m) outdoor(ctx, g);
+    if (!m) outdoor(ctx, g, v.arenaStyle);
     else if (img)
       ctx.drawImage(
         img,
@@ -299,6 +379,17 @@ export function TacticalCanvasViewport({
           ctx.fillStyle = explored.has(k) ? "#343a43a3" : "#080b10f5";
           ctx.fillRect(px, py, cell, cell);
           continue;
+        }
+        const surface = g.terrainCells[k];
+        if (m && surface?.length) {
+          ctx.fillStyle = surface.includes("pit")
+            ? "#0c0c0cb0"
+            : surface.some((t) => t.startsWith("water"))
+              ? "#2e82ad45"
+              : surface.includes("hazard")
+                ? "#d4414045"
+                : "#c47f2a3b";
+          ctx.fillRect(px, py, cell, cell);
         }
         const n = reach?.get(k);
         if (n !== undefined && n && !target({ x, y })) {
@@ -369,6 +460,7 @@ export function TacticalCanvasViewport({
               !t.isSurprised &&
               t.faction !== u.faction &&
               near(t, prev) &&
+              cover(at(t), prev, g) !== Infinity &&
               !near(t, p),
           )
         ) {
@@ -394,10 +486,14 @@ export function TacticalCanvasViewport({
         ctx,
         t,
         u === t,
-        t === hovered || marked === t.combatantId || inside.has(key(at(t))),
+        selected.includes(t.combatantId) ||
+          t === hovered ||
+          marked === t.combatantId ||
+          inside.has(key(at(t))),
+        portraits[v.tokenArt[t.combatantId] ?? ""],
       );
-  }, [b, hover, mode, marked, spell]);
-  function choose(p: Point) {
+  }, [b, hover, mode, marked, spell, selected, portraits]);
+  function choose(p: Point, multi: boolean) {
     if (!within(p, g) || b.pendingReaction || v.pendingRoll) return;
     const t = target(p);
     if (mode === "move") {
@@ -412,15 +508,28 @@ export function TacticalCanvasViewport({
     }
     if (mode === "cast_spell" && spell) {
       if (slot === undefined) return set({ error: "Нет подходящей ячейки" });
-      if (!spell.aoe && !t && spell.rangeFeet !== "self")
+      if (max > 1 && multi && t) {
+        const id = t.combatantId;
+        targets(
+          selected.includes(id)
+            ? selected.filter((v) => v !== id)
+            : [...selected.slice(0, max - 1), id],
+        );
+        return;
+      }
+      const teleport = spell.nameRu === "Туманный шаг";
+      if (!spell.aoe && !teleport && !t && spell.rangeFeet !== "self")
         return set({ error: "Выберите цель" });
       return send({
         type: "cast_spell",
+        sourceId,
         spellId: spell.id,
         slotLevel: slot,
-        targetPoint: spell.aoe ? origin(p) : undefined,
+        targetPoint: teleport ? p : spell.aoe ? origin(p) : undefined,
         directionDeg: angle(p),
-        targetIds: t ? [t.combatantId] : [],
+        targetIds: t
+          ? [...new Set([...selected, t.combatantId])].slice(-max)
+          : [],
       });
     }
     if (!t) return set({ error: "Выберите цель" });
@@ -429,7 +538,7 @@ export function TacticalCanvasViewport({
       return send({
         type: "attack",
         targetCombatantId,
-        weaponOrActionId: "main",
+        weaponOrActionId: power ? "power" : "main",
         nonLethal,
       });
     if (mode === "push" || mode === "shove")
@@ -487,7 +596,7 @@ export function TacticalCanvasViewport({
               data-area={spell?.aoe && hover ? spell.aoe.shape : undefined}
               onPointerMove={(e) => point(position(e))}
               onPointerLeave={() => point(undefined)}
-              onClick={(e) => choose(position(e))}
+              onClick={(e) => choose(position(e), e.shiftKey)}
             />
             {flashes.map((p, i) => (
               <b
@@ -505,6 +614,11 @@ export function TacticalCanvasViewport({
         )}
       </Camera>
       <div className="readout">
+        {max > 1 && (
+          <span>
+            Shift + щелчок · цели {selected.length}/{max} ·{" "}
+          </span>
+        )}
         {hovered
           ? hovered.nameRu +
             " · КД " +

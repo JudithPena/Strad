@@ -1,9 +1,8 @@
 import { chromium } from "playwright";
-import { buildServer } from "../apps/server/src/app.ts";
+import { spawn } from "node:child_process";
+import { once } from "node:events";
 import assert from "node:assert/strict";
 import { checkMaps } from "./maps.mjs";
-const app = buildServer(":memory:");
-const url = await app.listen({ port: 0, host: "127.0.0.1" });
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM || undefined,
 });
@@ -30,7 +29,37 @@ async function shot(name) {
       path: process.env.SNAPSHOTS + "/" + name + ".png",
     });
 }
+const env = {
+  ...process.env,
+  DB_FILE: ":memory:",
+  PORT: "0",
+  LLM_PROVIDER: "openai",
+  OPENAI_API_KEY: "",
+};
+const child = spawn(process.execPath, ["apps/server/dist/index.js"], {
+  env,
+  stdio: ["ignore", "pipe", "inherit"],
+});
+const stopped = once(child, "exit");
 try {
+  const line = await Promise.race([
+    once(child.stdout, "data").then(([data]) => data.toString()),
+    stopped.then(() => {
+      throw Error("Сервер завершил работу до запуска");
+    }),
+  ]);
+  const url = line.match(/http:\/\/127\.0\.0\.1:\d+/)?.[0];
+  assert.ok(url);
+  console.log("Production", url);
+  for (const path of [
+    "/.env",
+    "/modules/lmop/manifest.json",
+    "/storage/settings.key",
+    "/sources/",
+  ]) {
+    const res = await page.request.get(url + path);
+    assert.equal(res.status(), 404);
+  }
   for (const endpoint of ["health", "modules"]) {
     const res = await page.request.get(url + "/api/v1/" + endpoint);
     assert.equal(res.status(), 200);
@@ -72,5 +101,8 @@ try {
   throw error;
 } finally {
   await browser.close();
-  await app.close();
+  if (child.exitCode === null) child.kill("SIGTERM");
+  const [code] = await stopped;
+  assert.equal(code, 0);
+  console.log("Сервер остановлен");
 }

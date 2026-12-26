@@ -59,6 +59,7 @@ export function provider(
 ): LlmAdapter | undefined {
   const { provider, model, temperature, maxOutputTokens, timeoutMs } = config;
   if (!secret && !["ollama", "openai_compatible"].includes(provider)) return;
+  if (provider === "openai_compatible" && !config.baseUrl) return;
   const url = (config.baseUrl || base[provider]).replace(/\/$/, "");
   return {
     async generate(system, prompt) {

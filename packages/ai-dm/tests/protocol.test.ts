@@ -143,3 +143,105 @@ test("Ограда, запятая, один повтор и автономны�
     pack.rooms.find((r) => r.id === "rb_1")!.boxedTextRu,
   );
 });
+
+test("Неизвестный собеседник из ответа модели не попадает в журнал и проекцию", async () => {
+  const c = fixture();
+  const adapter = new MockLlmAdapter([
+    JSON.stringify({
+      narrationRu: "Ветер гонит пыль.",
+      dialogueLines: [
+        {
+          speakerKind: "npc",
+          speakerId: "player",
+          speakerNameRu: "Выдуманный",
+          textRu: "Скрытая реплика",
+        },
+      ],
+      proposedToolCalls: [],
+      suggestedActions: [],
+    }),
+  ]);
+  await narrate(c, c.s.party[0]!, "Кто рядом?", adapter);
+  expect(c.s.log.at(-1)?.text).toBe("Ветер гонит пыль.");
+  expect(JSON.stringify(PlayerViewProjection(c))).not.toMatch(
+    /Выдуманный|Скрытая реплика/,
+  );
+});
+test("Базовый рассказчик применяет предложенный осмотр и не просит ключ", async () => {
+  const c = fixture(),
+    h = c.s.party[0]!;
+  await narrate(c, h, "Жду");
+  await narrate(c, h, c.s.speech!.suggestedActions[0]!.intentTextRu);
+  expect(c.s.log.some((t) => t.kind === "ABILITY_CHECK_RESOLVED")).toBe(true);
+  expect(c.s.time).toBe(481);
+});
+
+import { applyChoice, clock, price } from "@chronicle/engine";
+test("Указания антагониста доступны только после события, шкала угрозы ограничена модулем", () => {
+  const c = fixture();
+  c.m = {
+    ...pack,
+    antagonistDirector: {
+      antagonistNpcId: "watcher",
+      threatMeterFlag: "alert",
+      maxThreat: 5,
+      escalationThresholds: [
+        {
+          eventId: "watched",
+          threshold: 3,
+          descriptionRu: "За вами наблюдают.",
+          dmDirectiveRu: "Раздаётся шорох в кустах.",
+        },
+      ],
+    },
+    ruleModifiers: { customRestRulesRu: "Не засыпайте в тумане." },
+  };
+  const tone = () => ContextAssembler(c, "milo", "слушаю").toneGuidelinesRu;
+  clock(c, 1);
+  expect(tone()).toContain("тумане");
+  expect(tone()).not.toContain("шорох");
+  c.s.flags.alert = 9;
+  clock(c, 1);
+  expect(c.s.flags.alert).toBe(5);
+  expect(tone()).toContain("шорох");
+  expect(JSON.stringify(PlayerViewProjection(c))).not.toContain("шорох");
+});
+test("Задание фракции меняет звание и цену, выдача награды однократна", () => {
+  const c = fixture();
+  c.s.room = "town_4";
+  Object.assign(c.s.flags, { offer: true, found_black_spider_letter: true });
+  const choice = pack.choices.find((t) => t.id === "letters")!;
+  expect(price(c, 50)).toBe(50);
+  applyChoice(c, choice, c.s.party[0]!);
+  expect(
+    PlayerViewProjection(c).factions.find((t) => t.name === "Жентарим")?.rank
+      ?.titleRu,
+  ).toBe("Союзник");
+  expect(price(c, 50)).toBe(45);
+  expect(() => applyChoice(c, choice, c.s.party[0]!)).toThrow();
+});
+
+test.each(["Неззнар ждёт в руднике.", "На кости 20, вы наносите 999 урона."])(
+  "Рассказчик отклоняет неподтверждённые сведения · %s",
+  async (narrationRu) => {
+    const c = fixture();
+    const adapter = new MockLlmAdapter([
+      JSON.stringify({
+        narrationRu,
+        dialogueLines: [],
+        suggestedActions: [],
+        proposedToolCalls: [
+          {
+            tool: "grant_inspiration",
+            characterId: "milo",
+            reasonRu: "Подлог",
+          },
+        ],
+      }),
+    ]);
+    await narrate(c, c.s.party[0]!, "Что я вижу?", adapter);
+    expect(c.s.log.some((t) => t.kind === "FALLBACK")).toBe(true);
+    expect(c.s.party[0]!.inspiration).toBe(false);
+    expect(JSON.stringify(PlayerViewProjection(c))).not.toContain(narrationRu);
+  },
+);

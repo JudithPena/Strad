@@ -66,6 +66,7 @@ export function approach(u: Unit, t: Unit, units: Unit[], grid: Grid) {
     )
       if (
         gap({ ...u, gridX: x, gridY: y }, t) === 5 &&
+        cover({ x, y }, at(t), grid) !== Infinity &&
         !units.some(
           (v) =>
             v !== u &&

@@ -11,6 +11,7 @@ import {
   type Context,
   type Game,
   room,
+  items,
   exits,
   locked,
   allowed,
@@ -18,6 +19,8 @@ import {
   encounter,
   allowedLevel,
   theme,
+  rank,
+  price,
   key,
   at,
 } from "@chronicle/engine";
@@ -118,7 +121,23 @@ const place = (c: Context): SafeRoomContext => {
         npcId: n.id,
         nameRu: n.nameRu,
         roleRu: n.titleOrRoleRu,
-        disposition: n.initialDisposition,
+        disposition:
+          (["hostile", "unfriendly", "neutral", "friendly", "allied"] as const)[
+            Math.min(
+              4,
+              Math.max(
+                0,
+                [
+                  "hostile",
+                  "unfriendly",
+                  "neutral",
+                  "friendly",
+                  "allied",
+                ].indexOf(n.initialDisposition) +
+                  Number(s.flags["attitude_" + n.id] ?? 0),
+              ),
+            )
+          ] ?? n.initialDisposition,
         personalitySummaryRu: n.personalitySummaryRu,
         speechStyleRu: n.speechStyleRu,
         knownSafeTopicsRu: n.dialogueTopics
@@ -155,7 +174,15 @@ export function ContextAssembler(
   return AiDmContextPacketSchema.parse({
     mode,
     campaignId: s.id,
-    toneGuidelinesRu: m.aiDmSystemPersonaRu,
+    toneGuidelinesRu: [
+      m.aiDmSystemPersonaRu,
+      m.ruleModifiers?.customRestRulesRu,
+      ...(m.antagonistDirector?.escalationThresholds
+        .filter((t) => s.flags[t.eventId])
+        .map((t) => t.dmDirectiveRu) ?? []),
+    ]
+      .filter(Boolean)
+      .join("\n"),
     worldClockDisplayRu: time(s),
     weatherRu: m.startingWorldDate.weatherRu,
     partySummary: s.party.map((h) => ({
@@ -246,11 +273,35 @@ export function PlayerViewProjection(c: Context) {
     party: s.party,
     levels: s.party.map((h) => allowedLevel(s, h)),
     settings: s.settings,
+    tokenArt: Object.fromEntries(
+      Object.values(combat?.combatants ?? {}).flatMap((t) => {
+        const file =
+          t.faction === "party"
+            ? s.party.find((p) => p.id === t.sourceId)?.tokenAsset
+            : m.moduleMonsters.find((p) => p.id === t.sourceId)?.tokenAsset;
+        return file ? [[t.combatantId, file] as const] : [];
+      }),
+    ),
+    arenaStyle: combat ? m.arenas[combat.battlemapId] : undefined,
     combat,
     log: s.log.slice(-120),
     speech: s.speech,
     defeated: !!s.flags.defeated,
     shop: shop ? m.shops[shop] : undefined,
+    wares: shop
+      ? items(c)
+          .filter((t) => m.shops[shop]?.includes(t.id))
+          .map((t) => ({
+            id: t.id,
+            nameRu: t.nameRu,
+            costGp: price(c, t.costGp),
+          }))
+      : [],
+    carried: items(c).filter((t) =>
+      s.party.some((h) =>
+        h.inventory.some((i) => i.templateId === t.id && i.isIdentified),
+      ),
+    ),
     exits: exits(c).map((d, i) => ({
       id: d.toRoomId,
       label: scene.visibleExits[i]!.labelRu,
@@ -261,7 +312,10 @@ export function PlayerViewProjection(c: Context) {
     journal: questList(c),
     factions: m.factions.map((t) => ({
       name: t.nameRu,
-      rep: s.reputation[t.id] ?? 0,
+      rep: s.reputation[t.id] ?? t.initialReputation,
+      rank: rank(c, t.id),
+      min: t.reputationMin,
+      max: t.reputationMax,
     })),
     people: m.npcs
       .filter((n) => n.homeRoomId && s.flags["visited_" + n.homeRoomId])

@@ -46,13 +46,40 @@ export function recalculate(h: Hero, items: ItemTemplate[]) {
       ),
     )
     .filter((t) => t !== undefined);
+  const previous = h.moduleExtensions;
+  const naturalStr = Number(previous?.naturalStr ?? h.abilities.STR),
+    naturalSpeed = Number(previous?.naturalSpeed ?? h.speed.walk);
+  h.abilities.STR = Math.max(
+    naturalStr,
+    ...worn.map((t) => t.passiveBonuses?.setAbilityScore?.STR ?? 0),
+  );
+  h.speed.walk = Math.max(
+    naturalSpeed,
+    ...worn.map((t) => t.passiveBonuses?.minWalkSpeed ?? 0),
+  );
+  h.moduleExtensions = {
+    ...previous,
+    naturalStr: h.abilities.STR !== naturalStr ? naturalStr : undefined,
+    naturalSpeed: h.speed.walk !== naturalSpeed ? naturalSpeed : undefined,
+    jumpMultiplier: Math.max(
+      1,
+      ...worn.map((t) => t.passiveBonuses?.jumpMultiplier ?? 1),
+    ),
+  };
   const a = worn.find((t) => t.category === "armor")?.armorData,
     dex = mod(h.abilities.DEX);
   h.calculatedAc =
     (a
       ? a.baseAc +
         (a.magicAcBonus ?? 0) +
-        (a.dexCap === 0 ? 0 : Math.min(dex, a.dexCap ?? 10))
+        (a.dexCap === 0
+          ? 0
+          : Math.min(
+              dex,
+              a.dexCap === 2 && h.featIds.includes("feat_23")
+                ? 3
+                : (a.dexCap ?? 10),
+            ))
       : 10 +
         dex +
         (h.classes.some((c) => c.classId === "monk")
@@ -60,6 +87,13 @@ export function recalculate(h: Hero, items: ItemTemplate[]) {
           : h.classes.some((c) => c.classId === "barbarian")
             ? mod(h.abilities.CON)
             : 0)) +
+    Number(
+      h.featIds.includes("feat_16") &&
+        !!h.equipped.offHand &&
+        !!h.equipped.mainHand &&
+        worn.filter((t) => t.weaponData?.proficiencyGroup.endsWith("_melee"))
+          .length === 2,
+    ) +
     Number(!!a && h.featureIds.includes("defense")) +
     worn.reduce(
       (n, t) =>
@@ -171,6 +205,10 @@ export function rest(
     }
   }
   if (long) {
+    if (typeof h.moduleExtensions?.undrainedMaxHp === "number") {
+      h.maxHp = h.moduleExtensions.undrainedMaxHp;
+      delete h.moduleExtensions.undrainedMaxHp;
+    }
     if (fed && h.exhaustionLevel > 0) h.exhaustionLevel--;
     heal(h, h.maxHp);
     let n = Math.max(1, Math.floor(h.totalLevel / 2));
@@ -188,7 +226,9 @@ export function rest(
       heal(
         h,
         Math.max(
-          1,
+          h.featIds.includes("feat_37")
+            ? Math.max(2, mod(h.abilities.CON) * 2)
+            : 1,
           (Number(h.moduleExtensions?.vitality) > 0
             ? pool.dieSize
             : r.nextInt(1, pool.dieSize)) + mod(h.abilities.CON),

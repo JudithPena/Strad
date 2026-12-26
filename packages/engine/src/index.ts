@@ -1,6 +1,7 @@
 export * from "./rng/seededRng";
 export * from "./rng/diceParser";
 export * from "./character/builder";
+export * from "./character/feats";
 export * from "./rules/rules";
 export * from "./spells/spellExecutor";
 export * from "./inventory/inventoryManager";
@@ -10,3 +11,6 @@ export * from "./campaign/state";
 export * from "./spatial/gridGeometry";
 export * from "./campaign/campaignEngine";
 export * from "./validator/mutationValidator";
+export * from "./spells/exploration";
+export * from "./campaign/supplies";
+export * from "./spells/itemCasting";

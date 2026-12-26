@@ -222,3 +222,211 @@ test("Тактика стаи формирует преимущество", () =
     "advantage",
   );
 });
+
+test.each([42, 1, 3, 4, 17, 99])(
+  "Все встречи модуля разрешаются без зависания, seed %i",
+  (seed) => {
+    for (const enc of pack.encounters) {
+      const c = setup(enc.roomId!, seed);
+      let count = 0;
+      while (c.s.combat && !e.resolve(c)) {
+        if (++count > 250) throw Error("Превышен предел ходов " + enc.id);
+        if (c.s.combat.pendingReaction) e.react(c, true);
+        else e.auto(c);
+      }
+      expect(
+        c.s.log.some((t) => t.kind === "COMBAT_ENDED"),
+        enc.id,
+      ).toBe(true);
+    }
+  },
+  60000,
+);
+test("Скрытая атака плута при союзнике рядом и обычной атаке", () => {
+  const c = setup(),
+    b = c.s.combat!,
+    u = b.combatants.milo!,
+    target = b.combatants.enemy_4!;
+  b.turnIndex = b.turnOrder.indexOf("milo");
+  u.isSurprised = false;
+  u.gridX = 10;
+  u.gridY = 5;
+  b.combatants.thorgrim!.gridX = 11;
+  b.combatants.thorgrim!.gridY = 4;
+  target.ac = 1;
+  e.intent(c, {
+    type: "attack",
+    weaponOrActionId: "main",
+    targetCombatantId: target.combatantId,
+  });
+  expect(c.s.log.some((t) => t.kind === "SNEAK_ATTACK")).toBe(true);
+});
+
+test("Нельзя подменить расстояние до цели точкой под ногами", () => {
+  const c = setup(),
+    b = c.s.combat!,
+    u = b.combatants.thorgrim!,
+    t = b.combatants.milo!;
+  b.turnIndex = b.turnOrder.indexOf(u.combatantId);
+  u.isSurprised = false;
+  t.gridX = 17;
+  t.gridY = 11;
+  const spellId = lib.spells.find((s) => s.nameRu === "Лечение ран")!.id;
+  expect(() =>
+    e.intent(c, {
+      type: "cast_spell",
+      spellId,
+      slotLevel: 1,
+      targetPoint: e.at(u),
+      targetIds: [t.combatantId],
+    }),
+  ).toThrow("Вне дистанции");
+  expect(c.s.party[0]!.spellcasting.slots[0]!.current).toBe(2);
+});
+test("Три цели Благословения и завершение старого эффекта концентрации", () => {
+  const c = setup(),
+    b = c.s.combat!,
+    u = b.combatants.thorgrim!,
+    t = b.combatants.milo!;
+  b.turnIndex = b.turnOrder.indexOf(u.combatantId);
+  u.isSurprised = false;
+  const cast = (name: string, targetIds: string[]) =>
+    e.intent(c, {
+      type: "cast_spell",
+      spellId: lib.spells.find((s) => s.nameRu === name)!.id,
+      slotLevel: 1,
+      targetIds,
+    });
+  cast("Благословение", ["thorgrim", "milo", "roland"]);
+  expect(e.units(b).filter((v) => v.monsterCooldowns?.blessed)).toHaveLength(3);
+  b.cast = {};
+  u.hasUsedAction = false;
+  cast("Щит веры", ["milo"]);
+  expect(t.monsterCooldowns?.blessed).toBe(false);
+  expect(t.ac).toBe(c.s.party[2]!.calculatedAc + 2);
+});
+test("Боец без магии может применить палочку и не получает бесплатного заклинания", () => {
+  const c = setup(),
+    b = c.s.combat!,
+    u = b.combatants.roland!,
+    h = c.s.party[1]!;
+  b.turnIndex = b.turnOrder.indexOf(u.combatantId);
+  u.isSurprised = false;
+  const it = e.grant(
+    h,
+    pack.moduleItems.find((t) => t.category === "wand")!,
+  );
+  e.equip(h, it, "mainHand", e.items(c));
+  const spellId = lib.spells.find((t) => t.nameRu === "Волшебная стрела")!.id;
+  const use = (slotLevel: number) =>
+    e.intent(
+      c,
+      { type: "cast_spell", slotLevel, spellId, targetIds: ["enemy_4"] },
+      it.instanceId,
+    );
+  expect(() => use(4)).toThrow();
+  expect(it.chargesRemaining).toBe(7);
+  use(3);
+  expect(it.chargesRemaining).toBe(4);
+  expect(u.hasUsedAction).toBe(true);
+  expect(b.combatants.enemy_4!.currentHp).toBe(0);
+});
+
+test.each([false, true])(
+  "Возвращение через час зависит от освящения останков %s",
+  (purify) => {
+    const c = setup("we_12");
+    for (const t of e.units(c.s.combat!).filter((t) => t.faction === "enemy"))
+      e.hurt(c, t, 1000, "radiant");
+    expect(e.resolve(c)).toBe(true);
+    if (purify) {
+      const h = c.s.party[0]!;
+      const water = e.grant(
+        h,
+        lib.equipment.find((t) => t.nameRu.startsWith("Святая вода"))!,
+      );
+      e.interact(c, "remains", h);
+      expect(h.inventory.includes(water)).toBe(false);
+    }
+    e.clock(c, 59);
+    expect(e.encounter(c)).toBeUndefined();
+    e.clock(c, 1);
+    if (purify) expect(e.encounter(c)).toBeUndefined();
+    else {
+      expect(
+        e.encounter(c)?.enemySpawns.map((t) => t.monsterTemplateId),
+      ).toEqual(["flameskull"]);
+      expect(e.encounter(c)?.xpRewardTotal).toBe(0);
+    }
+  },
+);
+test("Отражение расходует реакцию и меняет цель атакующего заклинания", () => {
+  const c = setup("we_15"),
+    b = c.s.combat!,
+    t = b.combatants.enemy_4!,
+    h = b.combatants.aelarion!;
+  b.turnIndex = b.turnOrder.indexOf("aelarion");
+  h.isSurprised = false;
+  t.ac = 30;
+  t.gridX = h.gridX + 1;
+  t.gridY = h.gridY;
+  const spell = lib.spells.find((s) => s.nameRu === "Огненный снаряд")!;
+  expect(c.s.party[3]!.spellcasting.knownCantripIds).toContain(spell.id);
+  e.intent(c, {
+    type: "cast_spell",
+    slotLevel: 0,
+    spellId: spell.id,
+    targetIds: [t.combatantId],
+  });
+  expect(t.hasUsedReaction).toBe(true);
+  expect(
+    c.s.log.some((t) => t.kind === "REACTION" && t.text.includes("отражает")),
+  ).toBe(true);
+});
+test("Кровопийца прекращает пить кровь после действия жертвы", () => {
+  const c = setup("we_3"),
+    b = c.s.combat!,
+    t = b.combatants.enemy_4!,
+    h = b.combatants.milo!;
+  t.monsterCooldowns!.attached_milo = true;
+  expect(e.parasites(b, h)).toHaveLength(1);
+  b.turnIndex = b.turnOrder.indexOf("milo");
+  h.isSurprised = false;
+  e.intent(c, { type: "use_feature", featureId: "detach" });
+  expect(h.hasUsedAction).toBe(true);
+  expect(e.parasites(b, h)).toHaveLength(0);
+});
+test("Снижение урона тяжёлым доспехом не защищает от магии", () => {
+  const c = setup(),
+    b = c.s.combat!,
+    t = b.combatants.thorgrim!,
+    h = c.s.party[0]!;
+  h.featIds.push("feat_24");
+  const hp = t.currentHp;
+  e.hurt(c, t, 5, "slashing");
+  expect(t.currentHp).toBe(hp - 2);
+  e.hurt(c, t, 5, "slashing", false, true);
+  expect(t.currentHp).toBe(hp - 7);
+});
+test("Мощный выстрел меняет бросок атаки и урон", () => {
+  const c = setup(),
+    b = c.s.combat!,
+    u = b.combatants.roland!,
+    t = b.combatants.enemy_4!,
+    h = c.s.party[1]!;
+  h.featIds.push("feat_27");
+  u.isSurprised = false;
+  b.turnIndex = b.turnOrder.indexOf("roland");
+  t.ac = 1;
+  e.intent(c, {
+    type: "attack",
+    targetCombatantId: t.combatantId,
+    weaponOrActionId: "power",
+  });
+  expect(
+    c.s.log.find((t) => t.kind === "ATTACK")?.roll?.modifiers[0]?.value,
+  ).toBe(2);
+  expect(
+    c.s.log.find((t) => t.text === "Урон оружием")?.roll?.formula,
+  ).toContain("+10");
+});

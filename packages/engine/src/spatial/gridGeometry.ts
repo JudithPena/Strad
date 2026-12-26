@@ -72,6 +72,13 @@ const cross = (a: Point, b: Point, c: Point) =>
 export function blocked(a: Point, b: Point, g: Grid, move = false) {
   return g.visionWalls.some((w) => {
     if (!(move ? w.blocksMovement : w.blocksLight)) return false;
+    if (
+      Math.max(a.x, b.x) < Math.min(w.x1, w.x2) ||
+      Math.min(a.x, b.x) > Math.max(w.x1, w.x2) ||
+      Math.max(a.y, b.y) < Math.min(w.y1, w.y2) ||
+      Math.min(a.y, b.y) > Math.max(w.y1, w.y2)
+    )
+      return false;
     const c = { x: w.x1, y: w.y1 },
       d = { x: w.x2, y: w.y2 };
     return (
@@ -150,6 +157,7 @@ export function step(
     if (!within(p, g) || terrain.includes("wall") || terrain.includes("pit"))
       return Infinity;
     if (
+      !u.monsterCooldowns?.turn_mobile &&
       terrain.some((f) =>
         ["difficult", "water_shallow", "water_deep"].includes(f),
       )
@@ -212,7 +220,34 @@ export function path(
     }
   }
 }
-export function arena(): Grid {
+export type ArenaStyle = "road" | "street" | "tower" | "cave";
+export function arena(style: ArenaStyle = "road"): Grid {
+  if (style !== "road") {
+    const terrainCells: Grid["terrainCells"] = {};
+    for (let x = 0; x < 20; x++)
+      for (let y = 0; y < 16; y++) {
+        const k = key({ x, y });
+        if (style === "street") {
+          if ((y < 4 || y > 12) && x % 7 < 6) terrainCells[k] = ["wall"];
+          else if ((y === 4 || y === 12) && x % 3 === 0)
+            terrainCells[k] = ["half_cover"];
+        } else if (style === "tower") {
+          const d = Math.hypot(x - 4, y - 4);
+          if (d <= 3.4 && d >= 2.5 && !(x > 4 && y > 3))
+            terrainCells[k] = ["wall"];
+          if (d < 2) terrainCells[k] = ["difficult"];
+          if (x >= 13 && x <= 16 && y <= 3) terrainCells[k] = ["half_cover"];
+        } else {
+          if (y <= 2 + Math.sin(x * 0.85) || y >= 13 + Math.sin(x * 0.7))
+            terrainCells[k] = ["wall"];
+          if (x === 9 && (y < 6 || y > 9))
+            terrainCells[k] = ["three_quarters_cover"];
+          if (y === 10 && x % 2 === 0) terrainCells[k] = ["difficult"];
+        }
+      }
+    return { gridCols: 20, gridRows: 16, terrainCells, visionWalls: [] };
+  }
+
   return {
     gridCols: 20,
     gridRows: 16,
@@ -228,4 +263,33 @@ export function arena(): Grid {
     },
     visionWalls: [],
   };
+}
+
+export function cubeOrigin(p: Point, degrees: number, sizeFeet: number) {
+  const cells = Math.ceil(sizeFeet / 5);
+  const side = Math.floor(cells / 2);
+  const quadrant = ((Math.round(degrees / 90) % 4) + 4) % 4;
+  return {
+    x: p.x + (quadrant === 0 ? 1 : quadrant === 2 ? -cells : -side),
+    y: p.y + (quadrant === 1 ? 1 : quadrant === 3 ? -cells : -side),
+  };
+}
+export function withZones(
+  g: Grid,
+  zones: import("@chronicle/shared").ActiveBattleZone[],
+): Grid {
+  const obstacles = zones.filter((z) => z.isDifficultTerrain);
+  if (!obstacles.length) return g;
+  const terrainCells = { ...g.terrainCells };
+  for (const z of obstacles)
+    for (const p of area(
+      { x: z.originX, y: z.originY },
+      z.shape,
+      z.radiusFt,
+      z.directionDeg,
+    )) {
+      if (within(p, g))
+        terrainCells[key(p)] = [...(g.terrainCells[key(p)] ?? []), "difficult"];
+    }
+  return { ...g, terrainCells };
 }

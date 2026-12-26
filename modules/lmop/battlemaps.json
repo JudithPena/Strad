@@ -14,8 +14,282 @@
     "cellSizePx": 54.442142857142855,
     "gridCols": 30,
     "gridRows": 20,
-    "terrainCells": {},
-    "visionWalls": [],
+    "terrainCells": {
+      "10,19": [
+        "water_shallow"
+      ],
+      "10,18": [
+        "water_shallow"
+      ],
+      "10,17": [
+        "water_shallow"
+      ],
+      "10,16": [
+        "water_shallow"
+      ],
+      "11,15": [
+        "water_shallow"
+      ],
+      "11,14": [
+        "water_shallow"
+      ],
+      "12,13": [
+        "water_shallow"
+      ],
+      "12,12": [
+        "water_shallow"
+      ],
+      "12,11": [
+        "water_shallow"
+      ],
+      "12,10": [
+        "water_shallow"
+      ],
+      "12,9": [
+        "water_shallow"
+      ],
+      "12,8": [
+        "water_shallow"
+      ],
+      "13,7": [
+        "water_shallow"
+      ],
+      "14,6": [
+        "water_shallow"
+      ],
+      "15,5": [
+        "water_shallow",
+        "elevation_high"
+      ],
+      "16,5": [
+        "water_shallow"
+      ],
+      "17,5": [
+        "water_shallow"
+      ],
+      "18,4": [
+        "water_shallow"
+      ],
+      "19,4": [
+        "water_shallow"
+      ],
+      "24,4": [
+        "water_shallow"
+      ],
+      "25,5": [
+        "water_shallow"
+      ],
+      "25,6": [
+        "water_shallow"
+      ],
+      "26,7": [
+        "water_shallow"
+      ],
+      "27,7": [
+        "water_shallow"
+      ],
+      "22,5": [
+        "water_shallow"
+      ],
+      "23,5": [
+        "water_shallow"
+      ],
+      "24,5": [
+        "water_shallow"
+      ],
+      "7,14": [
+        "difficult"
+      ],
+      "8,14": [
+        "difficult"
+      ],
+      "9,13": [
+        "difficult"
+      ],
+      "12,17": [
+        "difficult",
+        "half_cover"
+      ],
+      "13,16": [
+        "difficult",
+        "half_cover"
+      ],
+      "14,16": [
+        "difficult",
+        "half_cover"
+      ],
+      "15,15": [
+        "difficult",
+        "half_cover"
+      ],
+      "16,16": [
+        "difficult",
+        "half_cover"
+      ],
+      "17,16": [
+        "difficult",
+        "half_cover"
+      ],
+      "18,17": [
+        "difficult"
+      ],
+      "16,11": [
+        "difficult"
+      ],
+      "17,12": [
+        "difficult"
+      ],
+      "14,4": [
+        "elevation_high"
+      ],
+      "16,6": [
+        "elevation_high"
+      ],
+      "23,13": [
+        "half_cover"
+      ],
+      "23,14": [
+        "half_cover"
+      ]
+    },
+    "visionWalls": [
+      {
+        "x1": 3,
+        "y1": 10,
+        "x2": 9,
+        "y2": 10,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 9,
+        "y1": 10,
+        "x2": 10,
+        "y2": 9,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 10,
+        "y1": 9,
+        "x2": 7,
+        "y2": 7,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 4,
+        "y1": 4,
+        "x2": 6,
+        "y2": 4,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 6,
+        "y1": 4,
+        "x2": 7,
+        "y2": 5,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 11,
+        "y1": 7,
+        "x2": 10,
+        "y2": 6,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 10,
+        "y1": 6,
+        "x2": 8,
+        "y2": 6,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 13,
+        "y1": 12,
+        "x2": 15,
+        "y2": 14,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 15,
+        "y1": 14,
+        "x2": 18,
+        "y2": 14,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 18,
+        "y1": 14,
+        "x2": 18,
+        "y2": 12,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 20,
+        "y1": 10,
+        "x2": 20,
+        "y2": 8,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 20,
+        "y1": 8,
+        "x2": 17,
+        "y2": 6,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 24,
+        "y1": 10,
+        "x2": 22,
+        "y2": 10,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 22,
+        "y1": 10,
+        "x2": 22,
+        "y2": 11,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 21,
+        "y1": 15,
+        "x2": 24,
+        "y2": 17,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 24,
+        "y1": 17,
+        "x2": 27,
+        "y2": 17,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 27,
+        "y1": 17,
+        "x2": 28,
+        "y2": 16,
+        "blocksLight": true,
+        "blocksMovement": true
+      }
+    ],
     "spoilerOverlays": []
   },
   {
@@ -52,8 +326,222 @@
     "cellSizePx": 44.589999999999996,
     "gridCols": 30,
     "gridRows": 19,
-    "terrainCells": {},
-    "visionWalls": [],
+    "terrainCells": {
+      "10,7": [
+        "pit"
+      ],
+      "11,8": [
+        "pit"
+      ],
+      "11,10": [
+        "pit"
+      ],
+      "11,11": [
+        "pit"
+      ],
+      "11,12": [
+        "pit"
+      ],
+      "11,13": [
+        "pit"
+      ],
+      "11,16": [
+        "pit"
+      ],
+      "12,17": [
+        "pit"
+      ],
+      "12,18": [
+        "pit"
+      ],
+      "3,9": [
+        "half_cover"
+      ],
+      "4,9": [
+        "half_cover"
+      ],
+      "16,16": [
+        "half_cover"
+      ],
+      "17,16": [
+        "half_cover"
+      ],
+      "18,16": [
+        "half_cover"
+      ],
+      "8,5": [
+        "half_cover"
+      ],
+      "9,5": [
+        "half_cover"
+      ],
+      "14,9": [
+        "difficult"
+      ],
+      "13,10": [
+        "difficult"
+      ],
+      "18,9": [
+        "difficult"
+      ],
+      "18,10": [
+        "difficult"
+      ]
+    },
+    "visionWalls": [
+      {
+        "x1": 2,
+        "y1": 3,
+        "x2": 2,
+        "y2": 7,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 2,
+        "y1": 7,
+        "x2": 6,
+        "y2": 7,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 6,
+        "y1": 3,
+        "x2": 6,
+        "y2": 4,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 6,
+        "y1": 5,
+        "x2": 6,
+        "y2": 6,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 6,
+        "y1": 6,
+        "x2": 9,
+        "y2": 6,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 12,
+        "y1": 3,
+        "x2": 15,
+        "y2": 3,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 15,
+        "y1": 3,
+        "x2": 15,
+        "y2": 6,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 16,
+        "y1": 7,
+        "x2": 16,
+        "y2": 11,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 20,
+        "y1": 8,
+        "x2": 20,
+        "y2": 10,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 23,
+        "y1": 9,
+        "x2": 27,
+        "y2": 9,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 27,
+        "y1": 9,
+        "x2": 27,
+        "y2": 6,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 16,
+        "y1": 13,
+        "x2": 16,
+        "y2": 16,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 16,
+        "y1": 16,
+        "x2": 19,
+        "y2": 16,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 20,
+        "y1": 14,
+        "x2": 20,
+        "y2": 16,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 2,
+        "y1": 13,
+        "x2": 2,
+        "y2": 18,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 2,
+        "y1": 18,
+        "x2": 7,
+        "y2": 18,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 7,
+        "y1": 18,
+        "x2": 7,
+        "y2": 15,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 2,
+        "y1": 8,
+        "x2": 2,
+        "y2": 12,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 2,
+        "y1": 12,
+        "x2": 4,
+        "y2": 12,
+        "blocksLight": true,
+        "blocksMovement": true
+      }
+    ],
     "spoilerOverlays": [
       {
         "id": "patch_0",
@@ -117,8 +605,248 @@
     "cellSizePx": 44.8,
     "gridCols": 30,
     "gridRows": 19,
-    "terrainCells": {},
-    "visionWalls": [],
+    "terrainCells": {
+      "3,5": [
+        "difficult"
+      ],
+      "4,5": [
+        "difficult"
+      ],
+      "5,5": [
+        "difficult"
+      ],
+      "6,4": [
+        "difficult"
+      ],
+      "11,5": [
+        "difficult"
+      ],
+      "12,6": [
+        "difficult"
+      ],
+      "13,6": [
+        "difficult"
+      ],
+      "14,7": [
+        "difficult"
+      ],
+      "14,8": [
+        "difficult"
+      ],
+      "12,10": [
+        "difficult"
+      ],
+      "13,10": [
+        "difficult"
+      ],
+      "14,11": [
+        "difficult"
+      ],
+      "15,11": [
+        "difficult"
+      ],
+      "16,10": [
+        "difficult"
+      ],
+      "17,10": [
+        "difficult"
+      ],
+      "18,9": [
+        "difficult"
+      ],
+      "20,7": [
+        "difficult"
+      ],
+      "20,6": [
+        "difficult"
+      ],
+      "20,5": [
+        "difficult"
+      ],
+      "20,4": [
+        "difficult"
+      ],
+      "8,15": [
+        "difficult"
+      ],
+      "9,15": [
+        "difficult"
+      ],
+      "10,15": [
+        "difficult"
+      ],
+      "21,14": [
+        "difficult"
+      ],
+      "22,14": [
+        "difficult"
+      ],
+      "23,15": [
+        "difficult"
+      ],
+      "24,15": [
+        "difficult"
+      ],
+      "4,8": [
+        "half_cover"
+      ],
+      "4,9": [
+        "half_cover"
+      ],
+      "4,10": [
+        "half_cover"
+      ],
+      "9,8": [
+        "half_cover"
+      ],
+      "9,9": [
+        "half_cover"
+      ],
+      "9,10": [
+        "half_cover"
+      ],
+      "14,14": [
+        "half_cover"
+      ],
+      "15,14": [
+        "half_cover"
+      ],
+      "16,14": [
+        "half_cover"
+      ],
+      "17,14": [
+        "half_cover"
+      ],
+      "22,9": [
+        "half_cover"
+      ],
+      "23,10": [
+        "half_cover"
+      ],
+      "26,13": [
+        "half_cover"
+      ],
+      "26,14": [
+        "half_cover"
+      ],
+      "26,15": [
+        "half_cover"
+      ]
+    },
+    "visionWalls": [
+      {
+        "x1": 2,
+        "y1": 6,
+        "x2": 2,
+        "y2": 8,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 2,
+        "y1": 8,
+        "x2": 3,
+        "y2": 8,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 7,
+        "y1": 4,
+        "x2": 7,
+        "y2": 2,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 7,
+        "y1": 2,
+        "x2": 9,
+        "y2": 2,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 16,
+        "y1": 2,
+        "x2": 18,
+        "y2": 2,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 18,
+        "y1": 2,
+        "x2": 19,
+        "y2": 3,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 19,
+        "y1": 3,
+        "x2": 18,
+        "y2": 5,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 18,
+        "y1": 5,
+        "x2": 17,
+        "y2": 5,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 7,
+        "y1": 13,
+        "x2": 7,
+        "y2": 16,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 7,
+        "y1": 16,
+        "x2": 9,
+        "y2": 16,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 24,
+        "y1": 4,
+        "x2": 24,
+        "y2": 2,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 24,
+        "y1": 2,
+        "x2": 26,
+        "y2": 2,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 26,
+        "y1": 16,
+        "x2": 26,
+        "y2": 18,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 26,
+        "y1": 18,
+        "x2": 28,
+        "y2": 18,
+        "blocksLight": true,
+        "blocksMovement": true
+      }
+    ],
     "spoilerOverlays": []
   },
   {
@@ -136,8 +864,263 @@
     "cellSizePx": 42.559999999999995,
     "gridCols": 32,
     "gridRows": 20,
-    "terrainCells": {},
-    "visionWalls": [],
+    "terrainCells": {
+      "8,13": [
+        "difficult"
+      ],
+      "9,14": [
+        "difficult"
+      ],
+      "10,14": [
+        "difficult"
+      ],
+      "15,7": [
+        "difficult"
+      ],
+      "16,8": [
+        "difficult"
+      ],
+      "15,11": [
+        "difficult"
+      ],
+      "16,11": [
+        "difficult"
+      ],
+      "17,11": [
+        "difficult"
+      ],
+      "17,13": [
+        "difficult"
+      ],
+      "17,14": [
+        "difficult"
+      ],
+      "17,3": [
+        "difficult"
+      ],
+      "18,4": [
+        "difficult"
+      ],
+      "19,4": [
+        "difficult"
+      ],
+      "4,8": [
+        "three_quarters_cover"
+      ],
+      "4,9": [
+        "three_quarters_cover"
+      ],
+      "5,14": [
+        "three_quarters_cover"
+      ],
+      "6,14": [
+        "three_quarters_cover"
+      ],
+      "11,12": [
+        "half_cover"
+      ],
+      "11,13": [
+        "half_cover"
+      ],
+      "13,12": [
+        "half_cover"
+      ],
+      "13,13": [
+        "half_cover"
+      ],
+      "24,7": [
+        "half_cover"
+      ],
+      "25,7": [
+        "half_cover"
+      ]
+    },
+    "visionWalls": [
+      {
+        "x1": 4,
+        "y1": 5,
+        "x2": 4,
+        "y2": 7,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 4,
+        "y1": 7,
+        "x2": 6,
+        "y2": 9,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 7,
+        "y1": 4,
+        "x2": 7,
+        "y2": 5,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 8,
+        "y1": 7,
+        "x2": 10,
+        "y2": 7,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 10,
+        "y1": 7,
+        "x2": 10,
+        "y2": 5,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 11,
+        "y1": 4,
+        "x2": 11,
+        "y2": 8,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 11,
+        "y1": 10,
+        "x2": 11,
+        "y2": 11,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 11,
+        "y1": 11,
+        "x2": 14,
+        "y2": 11,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 4,
+        "y1": 14,
+        "x2": 5,
+        "y2": 16,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 5,
+        "y1": 16,
+        "x2": 7,
+        "y2": 17,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 12,
+        "y1": 16,
+        "x2": 15,
+        "y2": 16,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 15,
+        "y1": 16,
+        "x2": 15,
+        "y2": 13,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 19,
+        "y1": 6,
+        "x2": 22,
+        "y2": 6,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 22,
+        "y1": 6,
+        "x2": 22,
+        "y2": 4,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 23,
+        "y1": 3,
+        "x2": 26,
+        "y2": 3,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 26,
+        "y1": 3,
+        "x2": 28,
+        "y2": 5,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 28,
+        "y1": 5,
+        "x2": 28,
+        "y2": 7,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 28,
+        "y1": 7,
+        "x2": 26,
+        "y2": 9,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 26,
+        "y1": 9,
+        "x2": 23,
+        "y2": 9,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 19,
+        "y1": 10,
+        "x2": 22,
+        "y2": 10,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 22,
+        "y1": 10,
+        "x2": 22,
+        "y2": 12,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 18,
+        "y1": 16,
+        "x2": 20,
+        "y2": 18,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 20,
+        "y1": 18,
+        "x2": 22,
+        "y2": 16,
+        "blocksLight": true,
+        "blocksMovement": true
+      }
+    ],
     "spoilerOverlays": [
       {
         "id": "patch_0",
@@ -174,8 +1157,743 @@
     "cellSizePx": 19.24,
     "gridCols": 72,
     "gridRows": 103,
-    "terrainCells": {},
-    "visionWalls": [],
+    "terrainCells": {
+      "6,28": [
+        "water_deep"
+      ],
+      "6,29": [
+        "water_deep"
+      ],
+      "6,30": [
+        "water_deep"
+      ],
+      "6,31": [
+        "water_deep"
+      ],
+      "6,32": [
+        "water_deep"
+      ],
+      "6,33": [
+        "water_deep"
+      ],
+      "6,34": [
+        "water_deep"
+      ],
+      "6,35": [
+        "water_deep"
+      ],
+      "6,36": [
+        "water_deep"
+      ],
+      "7,27": [
+        "water_deep"
+      ],
+      "7,28": [
+        "water_deep"
+      ],
+      "7,29": [
+        "water_deep"
+      ],
+      "7,30": [
+        "water_deep"
+      ],
+      "7,31": [
+        "water_deep"
+      ],
+      "7,32": [
+        "water_deep"
+      ],
+      "7,33": [
+        "water_deep"
+      ],
+      "7,34": [
+        "water_deep"
+      ],
+      "7,35": [
+        "water_deep"
+      ],
+      "7,36": [
+        "water_deep"
+      ],
+      "8,26": [
+        "water_deep"
+      ],
+      "8,27": [
+        "water_deep"
+      ],
+      "8,28": [
+        "water_deep"
+      ],
+      "8,29": [
+        "water_deep"
+      ],
+      "8,30": [
+        "water_deep"
+      ],
+      "8,31": [
+        "water_deep"
+      ],
+      "8,32": [
+        "water_deep"
+      ],
+      "8,33": [
+        "water_deep"
+      ],
+      "8,34": [
+        "water_deep"
+      ],
+      "8,35": [
+        "water_deep"
+      ],
+      "9,26": [
+        "water_deep"
+      ],
+      "9,27": [
+        "water_deep"
+      ],
+      "9,28": [
+        "water_deep"
+      ],
+      "9,29": [
+        "water_deep"
+      ],
+      "9,30": [
+        "water_deep"
+      ],
+      "9,31": [
+        "water_deep"
+      ],
+      "9,32": [
+        "water_deep"
+      ],
+      "9,33": [
+        "water_deep"
+      ],
+      "9,34": [
+        "water_deep"
+      ],
+      "9,35": [
+        "water_deep"
+      ],
+      "10,27": [
+        "water_deep"
+      ],
+      "10,28": [
+        "water_deep"
+      ],
+      "10,29": [
+        "water_deep"
+      ],
+      "10,30": [
+        "water_deep"
+      ],
+      "10,31": [
+        "water_deep"
+      ],
+      "10,32": [
+        "water_deep"
+      ],
+      "10,33": [
+        "water_deep"
+      ],
+      "10,34": [
+        "water_deep"
+      ],
+      "10,35": [
+        "water_deep"
+      ],
+      "11,27": [
+        "water_deep"
+      ],
+      "11,28": [
+        "water_deep"
+      ],
+      "11,29": [
+        "water_deep"
+      ],
+      "11,30": [
+        "water_deep"
+      ],
+      "11,31": [
+        "water_deep"
+      ],
+      "11,32": [
+        "water_deep"
+      ],
+      "11,33": [
+        "water_deep"
+      ],
+      "11,34": [
+        "water_deep"
+      ],
+      "12,28": [
+        "water_deep"
+      ],
+      "12,29": [
+        "water_deep"
+      ],
+      "12,30": [
+        "water_deep"
+      ],
+      "12,31": [
+        "water_deep"
+      ],
+      "12,32": [
+        "water_deep"
+      ],
+      "53,19": [
+        "water_deep"
+      ],
+      "54,20": [
+        "water_deep"
+      ],
+      "55,20": [
+        "water_deep"
+      ],
+      "56,21": [
+        "water_deep"
+      ],
+      "57,21": [
+        "water_deep"
+      ],
+      "58,22": [
+        "water_deep"
+      ],
+      "52,21": [
+        "water_deep"
+      ],
+      "53,21": [
+        "water_deep"
+      ],
+      "54,21": [
+        "water_deep"
+      ],
+      "55,21": [
+        "water_deep"
+      ],
+      "56,22": [
+        "water_deep"
+      ],
+      "57,22": [
+        "water_deep"
+      ],
+      "59,22": [
+        "water_deep"
+      ],
+      "60,22": [
+        "water_deep"
+      ],
+      "53,17": [
+        "water_deep"
+      ],
+      "54,17": [
+        "water_deep"
+      ],
+      "55,17": [
+        "water_deep"
+      ],
+      "56,17": [
+        "water_deep"
+      ],
+      "57,16": [
+        "water_deep"
+      ],
+      "58,16": [
+        "water_deep"
+      ],
+      "59,16": [
+        "water_deep"
+      ],
+      "56,19": [
+        "water_deep"
+      ],
+      "56,18": [
+        "water_deep"
+      ],
+      "56,16": [
+        "water_deep"
+      ],
+      "57,15": [
+        "water_deep"
+      ],
+      "57,14": [
+        "water_deep"
+      ],
+      "57,13": [
+        "water_deep"
+      ],
+      "57,12": [
+        "water_deep"
+      ],
+      "28,18": [
+        "difficult"
+      ],
+      "28,17": [
+        "difficult"
+      ],
+      "29,16": [
+        "difficult"
+      ],
+      "29,15": [
+        "difficult"
+      ],
+      "29,14": [
+        "difficult"
+      ],
+      "29,13": [
+        "difficult"
+      ],
+      "30,12": [
+        "difficult"
+      ],
+      "30,11": [
+        "difficult"
+      ],
+      "31,10": [
+        "difficult"
+      ],
+      "31,9": [
+        "difficult"
+      ],
+      "40,18": [
+        "difficult"
+      ],
+      "40,19": [
+        "difficult"
+      ],
+      "40,20": [
+        "difficult"
+      ],
+      "40,21": [
+        "difficult"
+      ],
+      "40,22": [
+        "difficult"
+      ],
+      "40,23": [
+        "difficult"
+      ],
+      "40,24": [
+        "difficult"
+      ],
+      "40,25": [
+        "difficult"
+      ],
+      "40,26": [
+        "difficult"
+      ],
+      "40,27": [
+        "difficult"
+      ],
+      "41,28": [
+        "difficult"
+      ],
+      "42,29": [
+        "difficult"
+      ],
+      "43,29": [
+        "difficult"
+      ],
+      "44,30": [
+        "difficult"
+      ],
+      "45,31": [
+        "difficult"
+      ],
+      "14,48": [
+        "difficult"
+      ],
+      "13,47": [
+        "difficult"
+      ],
+      "13,46": [
+        "difficult"
+      ],
+      "12,45": [
+        "difficult"
+      ],
+      "21,70": [
+        "difficult"
+      ],
+      "22,70": [
+        "difficult"
+      ],
+      "23,71": [
+        "difficult"
+      ],
+      "24,71": [
+        "difficult"
+      ],
+      "53,68": [
+        "hazard"
+      ],
+      "54,69": [
+        "hazard"
+      ],
+      "55,70": [
+        "hazard"
+      ],
+      "56,70": [
+        "hazard"
+      ],
+      "57,71": [
+        "hazard"
+      ],
+      "58,71": [
+        "hazard"
+      ],
+      "59,71": [
+        "hazard"
+      ],
+      "60,72": [
+        "hazard"
+      ],
+      "61,72": [
+        "hazard"
+      ],
+      "58,69": [
+        "hazard"
+      ],
+      "59,68": [
+        "hazard"
+      ],
+      "34,48": [
+        "half_cover"
+      ],
+      "35,48": [
+        "half_cover"
+      ],
+      "36,48": [
+        "half_cover"
+      ],
+      "45,48": [
+        "half_cover"
+      ],
+      "46,48": [
+        "half_cover"
+      ],
+      "47,48": [
+        "half_cover"
+      ],
+      "37,34": [
+        "half_cover"
+      ],
+      "38,34": [
+        "half_cover"
+      ],
+      "46,61": [
+        "half_cover"
+      ],
+      "47,61": [
+        "half_cover"
+      ],
+      "48,61": [
+        "half_cover"
+      ],
+      "18,22": [
+        "elevation_high"
+      ],
+      "19,22": [
+        "elevation_high"
+      ],
+      "20,22": [
+        "elevation_high"
+      ],
+      "21,22": [
+        "elevation_high"
+      ],
+      "22,22": [
+        "elevation_high"
+      ],
+      "45,32": [
+        "elevation_high"
+      ],
+      "46,31": [
+        "elevation_high"
+      ]
+    },
+    "visionWalls": [
+      {
+        "x1": 3,
+        "y1": 8,
+        "x2": 3,
+        "y2": 19,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 3,
+        "y1": 19,
+        "x2": 7,
+        "y2": 19,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 9,
+        "y1": 19,
+        "x2": 12,
+        "y2": 19,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 12,
+        "y1": 19,
+        "x2": 12,
+        "y2": 17,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 13,
+        "y1": 9,
+        "x2": 13,
+        "y2": 13,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 19,
+        "y1": 8,
+        "x2": 19,
+        "y2": 12,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 19,
+        "y1": 12,
+        "x2": 21,
+        "y2": 12,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 6,
+        "y1": 21,
+        "x2": 14,
+        "y2": 21,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 14,
+        "y1": 24,
+        "x2": 16,
+        "y2": 24,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 16,
+        "y1": 24,
+        "x2": 16,
+        "y2": 29,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 21,
+        "y1": 30,
+        "x2": 21,
+        "y2": 35,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 21,
+        "y1": 35,
+        "x2": 29,
+        "y2": 35,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 34,
+        "y1": 29,
+        "x2": 37,
+        "y2": 29,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 37,
+        "y1": 29,
+        "x2": 37,
+        "y2": 32,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 45,
+        "y1": 29,
+        "x2": 48,
+        "y2": 29,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 48,
+        "y1": 29,
+        "x2": 48,
+        "y2": 31,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 40,
+        "y1": 39,
+        "x2": 43,
+        "y2": 39,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 43,
+        "y1": 39,
+        "x2": 43,
+        "y2": 43,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 60,
+        "y1": 39,
+        "x2": 60,
+        "y2": 45,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 60,
+        "y1": 45,
+        "x2": 68,
+        "y2": 45,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 45,
+        "y1": 56,
+        "x2": 45,
+        "y2": 61,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 45,
+        "y1": 61,
+        "x2": 49,
+        "y2": 61,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 33,
+        "y1": 58,
+        "x2": 38,
+        "y2": 58,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 38,
+        "y1": 58,
+        "x2": 38,
+        "y2": 62,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 19,
+        "y1": 57,
+        "x2": 22,
+        "y2": 57,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 22,
+        "y1": 57,
+        "x2": 22,
+        "y2": 59,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 13,
+        "y1": 66,
+        "x2": 13,
+        "y2": 69,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 13,
+        "y1": 69,
+        "x2": 17,
+        "y2": 69,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 25,
+        "y1": 84,
+        "x2": 25,
+        "y2": 89,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 25,
+        "y1": 89,
+        "x2": 33,
+        "y2": 89,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 41,
+        "y1": 82,
+        "x2": 44,
+        "y2": 82,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 44,
+        "y1": 82,
+        "x2": 44,
+        "y2": 89,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 44,
+        "y1": 89,
+        "x2": 41,
+        "y2": 89,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 15,
+        "y1": 72,
+        "x2": 20,
+        "y2": 72,
+        "blocksLight": true,
+        "blocksMovement": true
+      },
+      {
+        "x1": 20,
+        "y1": 72,
+        "x2": 22,
+        "y2": 75,
+        "blocksLight": true,
+        "blocksMovement": true
+      }
+    ],
     "spoilerOverlays": []
   }
 ]

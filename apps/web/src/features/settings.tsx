@@ -110,6 +110,14 @@ export function Provider() {
           />
         </Field>
       </div>
+      <label>
+        <input
+          type="checkbox"
+          checked={!!value.disabled}
+          onChange={(e) => change({ ...value, disabled: e.target.checked })}
+        />
+        Только базовый рассказчик
+      </label>
       <Field title="Ключ провайдера">
         <input
           type="password"
@@ -128,6 +136,7 @@ export function Provider() {
                   "/settings/llm",
                   {
                     model: value.model,
+                    disabled: value.disabled,
                     provider: value.provider,
                     apiKey: key || undefined,
                   },
@@ -152,6 +161,29 @@ export function Provider() {
         >
           <Radio />
           Проверить связь
+        </button>
+        <button
+          onClick={() =>
+            task(async () => {
+              if (
+                !confirm(
+                  "Удалить сохранённые настройки и ключ из базы? Настройки файла .env снова вступят в силу.",
+                )
+              )
+                return;
+              const next = await request<Config>(
+                "/settings/llm",
+                undefined,
+                "DELETE",
+              );
+              set({ config: next });
+              change(next);
+              secret("");
+              message("Используются настройки сервера");
+            })
+          }
+        >
+          Сбросить настройки Мастера
         </button>
         {status}
       </div>

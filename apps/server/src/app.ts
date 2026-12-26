@@ -38,6 +38,9 @@ const level = z.object({
   classId: z.string(),
   subclassId: z.string().optional(),
   featId: z.string().optional(),
+  featAbility: AbilityKeySchema.optional(),
+  featClassId: z.string().optional(),
+  featSelections: z.string().array().max(4).optional(),
   rollHp: z.boolean().optional(),
   asi: AbilityKeySchema.array().optional(),
   spells: z.string().array().max(3).optional(),
@@ -90,10 +93,7 @@ function inventory(c: e.Context, id: string, body: unknown) {
     const stock = PlayerViewProjection(c).shop;
     e.ensure(stock?.includes(template.id) && price > 0, "Нет в продаже");
     if (data.action === "buy") {
-      e.pay(
-        h,
-        price * (Object.values(s.reputation).some((v) => v >= 25) ? 0.9 : 1),
-      );
+      e.pay(h, e.price(c, price));
       e.grant(h, template);
       return;
     }
@@ -177,6 +177,32 @@ export function buildServer(
     modules: loader.packs.length,
     spells: l.spells.length,
   }));
+  const audioDir = path.resolve("assets", "audio");
+  const localTracks = fs.existsSync(audioDir)
+    ? fs
+        .readdirSync(audioDir, { withFileTypes: true })
+        .filter(
+          (t) =>
+            t.isFile() &&
+            /^(?:peaceful|tavern|road|cave_tension|dungeon_dread|combat_skirmish|combat_boss|victory)\.(?:ogg|mp3)$/.test(
+              t.name,
+            ),
+        )
+        .map((t) => t.name)
+    : [];
+  app.get(api + "/audio", () => localTracks);
+  app.get<{ Params: { filename: string } }>(
+    api + "/audio/:filename",
+    (req, res) => {
+      const { filename } = req.params;
+      e.ensure(localTracks.includes(filename));
+      const file = path.join(audioDir, filename);
+      e.ensure(fs.lstatSync(file).isFile());
+      return res
+        .type(filename.endsWith(".ogg") ? "audio/ogg" : "audio/mpeg")
+        .send(fs.createReadStream(file));
+    },
+  );
   app.get(api + "/modules", () => loader.list());
   app.get<{ Params: { moduleId: string } }>(
     api + "/modules/:moduleId/pregens",
@@ -200,6 +226,7 @@ export function buildServer(
     return res.type("image/jpeg").send(await asset(m, req.params.filename, s));
   });
   app.get(api + "/settings/llm", () => config.get());
+  app.delete(api + "/settings/llm", () => config.reset());
   app.put(api + "/settings/llm", (req) => config.set(req.body));
   app.post(api + "/settings/llm/test", async () => {
     const a = adapter();
@@ -217,7 +244,7 @@ export function buildServer(
       m = loader.get(data.moduleId);
     const party = data.party.map((p, i) => {
       if (typeof p !== "string")
-        return e.builder(l, p, data.seed + i, "hero_" + i);
+        return e.builder(l, p, data.seed + (p.rollIndex ?? i), "hero_" + i);
       const h = m.pregeneratedCharacters.find((h) => h.id === p);
       e.ensure(h);
       return h;
@@ -308,6 +335,8 @@ export function buildServer(
         s = c.s;
       e.ensure(!s.flags.defeated, "Загрузите контрольную точку");
       if (s.pending) e.ensure(endpoint === "/roll", "Сначала разрешите бросок");
+      if (s.combat?.pendingReaction)
+        e.ensure(endpoint === "/combat/reaction", "Подтвердите реакцию");
       if (s.combat)
         e.ensure(
           endpoint.startsWith("/combat/") || endpoint === "/roll",
@@ -316,6 +345,7 @@ export function buildServer(
       await fn(c, req.body ?? {}, req.params);
       e.runEnemies(c);
       remember(c);
+      for (const member of c.s.party) e.load(c, member);
       e.finish(c);
       const view = PlayerViewProjection(c);
       db.save(s, prior);
@@ -395,12 +425,17 @@ export function buildServer(
   });
   route("/combat/start", (c) => e.battle(c));
   route("/combat/intent", async (c, b) => {
-    const a = CombatActionIntentSchema.parse(b);
+    const { sourceId, ...payload } = z
+      .object({ sourceId: z.string().min(1).optional() })
+      .passthrough()
+      .parse(b);
+    const a = CombatActionIntentSchema.parse(payload);
+    e.ensure(!sourceId || a.type === "cast_spell");
     if (a.type === "improvise_ai_stunt") {
       const h = c.s.party.find((h) => h.id === e.current(c.s.combat!).sourceId);
       e.ensure(h);
       await narrate(c, h, a.playerDescriptionRu, adapter());
-    } else e.intent(c, a);
+    } else e.intent(c, a, sourceId);
   });
   route("/combat/auto", (c, b) => {
     const { nonLethal } = z
@@ -412,6 +447,43 @@ export function buildServer(
   route("/combat/reaction", (c, b) =>
     e.react(c, z.object({ accept: z.boolean() }).parse(b).accept),
   );
+  route("/characters/:charId/prepare", (c, b, p) => {
+    const h = actor(c, { actorId: p.charId });
+    e.prepare(
+      c,
+      h,
+      z.object({ spells: z.string().array().max(30) }).parse(b).spells,
+    );
+  });
+  route("/characters/:charId/cast", async (c, b, p) => {
+    const h = actor(c, { actorId: p.charId });
+    const a = z
+      .object({
+        spellId: z.string(),
+        level: z.number().int().min(0).max(5),
+        ritual: z.boolean().optional(),
+        targetId: z.string().optional(),
+        itemId: z.string().optional(),
+        sourceId: z.string().optional(),
+        intent: z.string().max(400).default(""),
+      })
+      .strict()
+      .parse(b);
+    const spell = l.spells.find((t) => t.id === a.spellId);
+    e.ensure(spell);
+    if (e.exploreSpell(c, h, spell, a)) {
+      const prompt =
+        "Заклинание уже наложено. " +
+        spell.nameRu +
+        ". " +
+        spell.descriptionRu.slice(0, 1250) +
+        " Заявка игрока — " +
+        a.intent;
+      const dm = adapter();
+      if (dm) await narrate(c, h, prompt, dm);
+      else e.log(c, "DM", spell.descriptionRu);
+    }
+  });
   route("/characters/:charId/level-up", (c, b, p) => {
     const h = c.s.party.find((h) => h.id === p.charId);
     e.ensure(h);

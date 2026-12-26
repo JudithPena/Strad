@@ -202,3 +202,114 @@ test("Отдых, настройка и реализм", () => {
   for (const table of lib.madness_tables) e.madness(r, h, table);
   expect(h.madness).toHaveLength(3);
 });
+
+test("Материалы оружия, нулевой урон и один провал от обычного попадания", () => {
+  const h = hero(1);
+  h.damageResistances = [
+    { type: "slashing", condition: "nonmagical_nonsilvered" },
+    { type: "piercing", condition: "nonmagical_nonadamantine" },
+  ];
+  expect(e.adjusted(h, 9, "slashing", false, true)).toBe(9);
+  expect(e.adjusted(h, 9, "piercing", false, false, true)).toBe(9);
+  expect(e.adjusted(h, 9, "slashing")).toBe(4);
+  h.damageImmunities = [{ type: "fire" }];
+  expect(e.damageHero(rng(), h, 99, "fire").damage).toBe(0);
+  h.currentHp = 0;
+  e.damageHero(rng(), h, 1, "cold");
+  expect(h.deathSaves.failures).toBe(1);
+  h.deathSaves.failures = 3;
+  e.heal(h, 5);
+  expect(h.currentHp).toBe(0);
+});
+test.each([false, true])(
+  "Концентрация с временными хитами и Боевым заклинателем %s",
+  (warCaster) => {
+    const h = hero();
+    h.featIds = warCaster ? ["feat_4"] : [];
+    e.cast(h, spell("Благословение"), 1);
+    h.tempHp = 100;
+    const hit = e.damageHero(rng(), h, 61, "cold");
+    expect(hit.save?.targetDcOrAc).toBe(30);
+    expect(hit.save?.mode).toBe(warCaster ? "advantage" : "normal");
+    expect(h.spellcasting.concentration).toBeUndefined();
+    expect(h.tempHp).toBe(39);
+    expect(h.currentHp).toBe(h.maxHp);
+  },
+);
+test("Состязание характеристик, временные эффекты, пассивная проверка", () => {
+  const h = hero();
+  e.add(h, "poisoned", 3);
+  expect(e.check(rng(), h, "STR", 15).mode).toBe("disadvantage");
+  expect(h.conditions[0]?.remainingRounds).toBe(3);
+  expect(e.passive(2)).toBe(12);
+  expect([e.contest(12, 14), e.contest(12, 12), e.contest(12, 10)]).toEqual([
+    -1, 0, 1,
+  ]);
+});
+test("Подготовка, длительность ритуала и восстановление хитов", () => {
+  const c = e.context(
+      e.init("daily", "Отдых", pack, lib, [hero(), hero(4)], 41),
+      pack,
+      lib,
+    ),
+    h = c.s.party[0]!,
+    target = c.s.party[1]!;
+  const detect = spell("Обнаружение магии");
+  expect(e.preparationLimit(h)).toBe(4);
+  expect(() => e.prepare(c, h, [spell("Волшебная стрела").id])).toThrow();
+  e.prepare(c, h, [detect.id]);
+  expect(() => e.prepare(c, h, [])).toThrow();
+  const start = c.s.time;
+  e.exploreSpell(c, h, detect, { level: 1, ritual: true });
+  expect(c.s.time - start).toBe(10);
+  expect(h.spellcasting.slots[0]?.current).toBe(2);
+  target.currentHp = 1;
+  e.exploreSpell(c, h, spell("Лечение ран"), { targetId: target.id, level: 1 });
+  expect(target.currentHp).toBeGreaterThan(1);
+  expect(h.spellcasting.slots[0]?.current).toBe(1);
+  expect(() =>
+    e.exploreSpell(c, h, spell("Лечение ран"), { level: 1, ritual: true }),
+  ).toThrow();
+});
+
+test("Сила от настроенных рукавиц и восстановление исходного значения при снятии", () => {
+  const h = hero(3),
+    base = h.abilities.STR;
+  const t = pack.moduleItems.find(
+    (t) => t.passiveBonuses?.setAbilityScore?.STR,
+  )!;
+  const it = e.grant(h, t);
+  e.equip(h, it, "gloves", [...lib.equipment, t]);
+  expect(h.abilities.STR).toBe(base);
+  e.rest(rng(), h, false, 0, it.instanceId);
+  e.rest(rng(), h, false, 0, undefined, it.instanceId);
+  e.recalculate(h, [...lib.equipment, t]);
+  expect(h.abilities.STR).toBe(19);
+  delete h.equipped.gloves;
+  e.recalculate(h, [...lib.equipment, t]);
+  expect(h.abilities.STR).toBe(base);
+});
+test("При включении реализма разбираются наборы, факел сгорает, перегрузка мешает проверкам", () => {
+  const c = e.context(
+    e.init("travel", "Отряд", pack, lib, [hero(1)], 1, {
+      trackEncumbrance: true,
+      trackRationsAndWater: true,
+      trackLightSourcesAndTorches: true,
+    }),
+    pack,
+    lib,
+  );
+  const h = c.s.party[0]!,
+    torch = h.inventory.find((t) => t.nameRu === "Факел")!;
+  expect(torch.quantity).toBe(10);
+  c.s.room = "ch_3";
+  e.light(c);
+  expect(torch.quantity).toBe(9);
+  expect(e.lightRadius(c)).toBe(40);
+  e.clock(c, 60);
+  expect(e.lightRadius(c)).toBe(0);
+  torch.quantity = 250;
+  expect(e.load(c, h).over).toBe(true);
+  expect(e.check(c.r, h, "athletics", 10).mode).toBe("disadvantage");
+  expect(e.check(c.r, h, "WIS", 10).mode).toBe("normal");
+});

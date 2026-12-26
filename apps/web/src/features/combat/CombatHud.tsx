@@ -11,10 +11,11 @@ import {
   type CombatActionIntent as Intent,
   conditions,
 } from "@chronicle/shared";
-import { current } from "@chronicle/engine";
+import { parasites, current, combatSpell, itemSpells } from "@chronicle/engine";
 import { useGame, get, set, act } from "../../store/gameStore";
 import { TacticalCanvasViewport } from "./TacticalCanvasViewport";
-export const send = (a: Intent) => act("/combat/intent", a);
+export const send = (a: Intent & { sourceId?: string }) =>
+  act("/combat/intent", a);
 export type Mode =
   | "move"
   | "attack"
@@ -78,6 +79,7 @@ export function CombatHud() {
     h = v.party.find((t) => t.id === u.sourceId) ?? v.party[0]!,
     book = h.spellcasting;
   const [mode, aim] = useState<Mode>("move"),
+    [power, boost] = useState(false),
     [nonLethal, spare] = useState(false),
     [marked, mark] = useState(""),
     [grid, opacity] = useState(0.25),
@@ -95,12 +97,27 @@ export function CombatHud() {
       : []),
   ];
   const spells = lib!.spells
-    .filter(
-      (t) =>
-        ids.includes(t.id) && ["action", "bonus_action"].includes(t.actionCost),
-    )
+    .filter((t) => ids.includes(t.id) && combatSpell(t))
     .sort((a, b) => a.level - b.level);
-  const spell = spells.find((t) => t.id === spellId) ?? spells[0];
+  const sources = itemSpells(h, v.carried, lib!.spells).filter((t) =>
+    combatSpell(t.spell),
+  );
+  const available = [
+    ...spells.map((spell) => ({
+      id: spell.id,
+      spell,
+      name: spell.nameRu,
+      source: undefined,
+    })),
+    ...sources.map((source) => ({
+      id: source.it.instanceId + "/" + source.spell.id,
+      spell: source.spell,
+      name: source.spell.nameRu + " · " + source.it.nameRu,
+      source,
+    })),
+  ];
+  const selectedSpell = available.find((t) => t.id === spellId) ?? available[0],
+    spell = selectedSpell?.spell;
   const slots: number[] = book.slots
     .filter((t) => t.current && t.level >= (spell?.level ?? 0))
     .map((t) => t.level);
@@ -110,14 +127,23 @@ export function CombatHud() {
     !slots.includes(book.pactMagic.slotLevel)
   )
     slots.push(book.pactMagic.slotLevel);
+  if (
+    h.resources.some((r) => r.id === "initiate_" + spell?.id && r.current) &&
+    !slots.includes(1)
+  )
+    slots.unshift(1);
+  if (selectedSpell?.source)
+    slots.splice(0, slots.length, ...selectedSpell.source.levels);
   const slot = spell?.level ? (slots.includes(level) ? level : slots[0]) : 0;
   const items = h.inventory.filter(
-    (i) => /зелье.*лечен/iu.test(i.nameRu) && i.quantity,
+    (i) =>
+      v.carried.some((t) => t.id === i.templateId && t.category === "potion") &&
+      i.quantity,
   );
   const controls = [
     () => aim("move"),
     () => aim("attack"),
-    () => spells.length && aim("cast_spell"),
+    () => available.length && aim("cast_spell"),
     () => send({ type: "dash" }),
     () => send({ type: "disengage" }),
     () => send({ type: "dodge" }),
@@ -127,6 +153,7 @@ export function CombatHud() {
   ];
   useEffect(() => {
     aim("move");
+    boost(false);
     pick("");
     setLevel(0);
     choose("");
@@ -191,10 +218,12 @@ export function CombatHud() {
       <TacticalCanvasViewport
         mode={mode}
         spell={mode === "cast_spell" ? spell : undefined}
+        sourceId={selectedSpell?.source?.it.instanceId}
         slot={slot}
         grid={grid}
         marked={marked}
         nonLethal={nonLethal}
+        power={power}
         item={itemId || items[0]?.instanceId}
       />
       <div className="hud">
@@ -239,15 +268,15 @@ export function CombatHud() {
           <div className="row spells">
             <select
               aria-label="Заклинание"
-              value={spell.id}
+              value={selectedSpell?.id}
               onChange={(e) => {
                 pick(e.target.value);
                 setLevel(0);
               }}
             >
-              {spells.map((s) => (
+              {available.map((s) => (
                 <option key={s.id} value={s.id}>
-                  {s.level || "Заговор"} · {s.nameRu}
+                  {s.spell.level || "Заговор"} · {s.name}
                 </option>
               ))}
             </select>
@@ -293,11 +322,22 @@ export function CombatHud() {
           </button>
           <button
             {...targeting("attack")}
-            disabled={u.hasUsedAction && !b.extra}
+            disabled={
+              u.hasUsedAction &&
+              !b.extra &&
+              (u.hasUsedBonusAction ||
+                !(
+                  u.monsterCooldowns?.turn_pole ||
+                  u.monsterCooldowns?.turn_bolt ||
+                  u.monsterCooldowns?.turn_cleave ||
+                  (u.monsterCooldowns?.turn_dash &&
+                    h.featIds.includes("feat_28"))
+                ))
+            }
           >
             <Swords />2 Атака
           </button>
-          <button {...targeting("cast_spell")} disabled={!spells.length}>
+          <button {...targeting("cast_spell")} disabled={!available.length}>
             <Wand />3 Магия
           </button>
           <button
@@ -323,12 +363,31 @@ export function CombatHud() {
             />
             Несмертельный удар
           </label>
+          {h.featIds.some((k) => k === "feat_20" || k === "feat_27") && (
+            <label>
+              <input
+                type="checkbox"
+                checked={power}
+                onChange={() => boost(!power)}
+              />
+              Мощная атака · −5 к попаданию, +10 к урону
+            </label>
+          )}
           {u.conditions.some((t) => t.id === "prone") && (
             <button onClick={() => send({ type: "stand_up" })}>Встать</button>
           )}
+          {!!parasites(b, u).length && (
+            <button
+              onClick={() => send({ type: "use_feature", featureId: "detach" })}
+            >
+              Сбросить кровопийцу
+            </button>
+          )}
           {h.resources
             .filter((t) =>
-              ["hands", "surge", "second_wind", "rage", "ki"].includes(t.id),
+              ["hands", "luck", "surge", "second_wind", "rage", "ki"].includes(
+                t.id,
+              ),
             )
             .map((r) => (
               <button

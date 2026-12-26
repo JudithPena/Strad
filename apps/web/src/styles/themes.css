@@ -602,6 +602,13 @@ details[open] summary {
   gap: 9px;
   padding: 10px 8px;
 }
+.party .person small {
+  display: block;
+  overflow-wrap: anywhere;
+  letter-spacing: 0.04em;
+  line-height: 1.45;
+  margin-top: 4px;
+}
 .party .person p {
   font-size: 12px;
   margin: 2px 0;
@@ -675,6 +682,22 @@ progress::-webkit-progress-value {
   margin-top: 4px;
   font-size: 13px;
   gap: 6px;
+}
+.result {
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+.result.success b {
+  color: #89d9b6;
+}
+.result.failure b,
+.result.critical_failure b {
+  color: #ffa499;
+}
+.result.critical_success {
+  background-color: #bc8c2f24;
+  box-shadow: inset 0 0 0 1px #fcc55a80;
+  color: #ffdc8e;
 }
 .inputbox {
   padding: 16px;

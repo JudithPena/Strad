@@ -15,6 +15,7 @@ export const Entry = z.object({
   stages: z.string().array().optional(),
 });
 export const Spell = SpellTemplateSchema.extend({ active: z.boolean() });
+export type Spell = z.infer<typeof Spell>;
 export const Madness = z.object({
   tier: z.enum(["short", "long", "indefinite"]),
   rows: z
@@ -45,15 +46,19 @@ const choice = z.object({
   requires: z.string().array().optional(),
   exclude: z.string().array().optional(),
   flags: z.string().array().optional(),
+  reputation: z.record(z.number().int()).optional(),
   unlock: z.string().array().optional(),
   items: z.string().array().optional(),
+  scrolls: z.string().array().optional(),
   gold: z.number().optional(),
+  goldPerHero: z.number().positive().optional(),
   quest: z.string().optional(),
   complete: z.string().optional(),
   skill: SkillKeySchema.optional(),
   dc: z.number().optional(),
   script: z.string().optional(),
   parley: z.boolean().optional(),
+  preventReform: z.boolean().optional(),
   npc: z.string().optional(),
 });
 export type Choice = z.infer<typeof choice>;
@@ -62,6 +67,9 @@ export const Pack = CampaignPackManifestSchema.extend({
   entry: z.record(z.string()),
   shops: z.record(z.string().array()),
   scripts: z.record(z.string()),
+  itemTraits: z.record(z.string().array()).default({}),
+  arenas: z.record(z.enum(["road", "street", "tower", "cave"])).default({}),
+  protectedTerms: z.record(z.string().array()).default({}),
   art: z.string(),
   roaming: z.string().array(),
   epilogue: z.record(z.string()),
@@ -77,7 +85,11 @@ export const Draft = z.object({
   subraceId: z.string().optional(),
   subclassId: z.string().optional(),
   featId: z.string().optional(),
+  featAbility: AbilityKeySchema.optional(),
+  featClassId: z.string().optional(),
+  featSelections: z.string().array().max(4).optional(),
   stats: z.number().int().min(3).max(18).array().length(6),
+  rollIndex: z.number().int().min(0).max(3).optional(),
   method: z.enum(["standard", "point", "rolled"]),
   bonus: AbilityKeySchema.array().optional(),
   skills: SkillKeySchema.array().max(6),

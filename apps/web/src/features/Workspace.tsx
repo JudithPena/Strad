@@ -124,10 +124,19 @@ function Chronicle() {
             )}
             <p>{l.text}</p>
             {l.roll && (
-              <p className="result">
+              <p className={"result " + (l.roll.outcome ?? "")}>
                 <Dices />
                 {l.roll.formula.replaceAll("d", "к")} [
                 {l.roll.rawRolls.join(", ")}] = <b>{l.roll.total}</b>{" "}
+                {l.roll.targetDcOrAc !== undefined && (
+                  <b>
+                    {l.roll.outcome === "critical_success"
+                      ? "КРИТИЧЕСКИЙ УСПЕХ"
+                      : l.roll.outcome?.includes("success")
+                        ? "УСПЕХ"
+                        : "ПРОВАЛ"}
+                  </b>
+                )}
                 {l.roll.targetDcOrAc ? " / " + l.roll.targetDcOrAc : ""}
               </p>
             )}

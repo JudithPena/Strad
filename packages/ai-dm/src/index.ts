@@ -124,7 +124,22 @@ export async function narrate(
         prompts.narrator + (s.combat ? " " + prompts.stunt : ""),
         JSON.stringify(packet),
       );
+      const visible = JSON.stringify(answer).toLowerCase().replaceAll("ё", "е");
+      const unearned = Object.entries(c.m.protectedTerms).some(
+        ([gate, terms]) =>
+          !s.flags[gate] && terms.some((word) => visible.includes(word)),
+      );
+      const prose = [
+        answer.narrationRu,
+        ...answer.dialogueLines.map((t) => t.textRu),
+      ].join(" ");
+      const inventedRoll =
+        /(?:выпало|бросок|результат броска|на кости)\s*[-—:=]?\s*\d+|\d+\s*(?:к|d)\d+|\d+\s+(?:единиц[уы]?\s+)?урона/iu.test(
+          prose,
+        );
+      if (unearned || inventedRoll) throw Error("Не подтверждено движком");
     } catch {
+      answer = undefined;
       log(c, "FALLBACK", "Мастер недоступен. Включён базовый рассказчик.");
     }
   if (!answer) {
@@ -137,7 +152,7 @@ export async function narrate(
       };
       return;
     }
-    if (!resolved && /осмотр|обыск|ищу|проверяю|исслед/i.test(text))
+    if (!resolved && /осм[ао]тр|обыск|ищу|проверяю|исслед/i.test(text))
       search(c, h);
     answer = {
       narrationRu: resolved
@@ -153,6 +168,19 @@ export async function narrate(
     };
   }
   const { proposedToolCalls, ...speech } = answer;
+  speech.dialogueLines = speech.dialogueLines.flatMap((line) => {
+    const speaker =
+      line.speakerKind === "npc"
+        ? packet.currentScene.presentNpcs.find(
+            (n) => n.npcId === line.speakerId,
+          )?.nameRu
+        : s.party.find(
+            (h) =>
+              h.id === line.speakerId &&
+              h.controlMode === "player_combat_ai_rp",
+          )?.name;
+    return speaker ? [{ ...line, speakerNameRu: speaker }] : [];
+  });
   s.speech = speech;
   log(c, "DM", speech.narrationRu);
   for (const line of speech.dialogueLines)

@@ -1,3 +1,4 @@
+import { FeatPicker } from "./FeatPicker";
 import { useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import {
@@ -7,6 +8,7 @@ import {
   type SkillKey,
 } from "@chronicle/shared";
 import {
+  startingSpells,
   ancestry,
   subclassAt,
   standard,
@@ -78,6 +80,7 @@ export function Builder({
       …
     </p>
   );
+  const capacity = startingSpells(v.classId);
   const spells = lib.spells.filter(
     (t) =>
       t.level <= 1 &&
@@ -133,12 +136,19 @@ export function Builder({
               (subraceId) =>
                 update({
                   subraceId,
+                  featAbility: undefined,
+                  featSelections: [],
                   featId:
                     subraceId === "variant" ? lib.feats[0]!.id : undefined,
                 }),
             )}
           {v.subraceId === "variant" &&
-            menu("Черта", lib.feats, v.featId, (featId) => update({ featId }))}
+            menu("Черта", lib.feats, v.featId, (featId) =>
+              update({ featId, featAbility: undefined, featSelections: [] }),
+            )}
+          {v.subraceId === "variant" && v.featId && (
+            <FeatPicker id={v.featId} options={v} update={update} />
+          )}
           {lore("races", v.raceId)}
         </>
       )}
@@ -327,11 +337,23 @@ export function Builder({
       {page === 5 &&
         (spells.length ? (
           <div className="choices">
+            <p className="quote">
+              Доступно заговоров — {capacity.cantrips}.{" "}
+              {["cleric", "druid"].includes(v.classId)
+                ? "Круг 1 · подготовьте до 1 + модификатор Мудрости (минимум 1)."
+                : "Заклинания первого круга — " + capacity.spells + "."}
+            </p>
             {spells.map((t) => (
               <label key={t.id} title={t.descriptionRu}>
                 <input
                   type="checkbox"
                   checked={v.spells.includes(t.id)}
+                  disabled={
+                    !v.spells.includes(t.id) &&
+                    spells.filter(
+                      (s) => s.level === t.level && v.spells.includes(s.id),
+                    ).length >= (t.level ? capacity.spells : capacity.cantrips)
+                  }
                   onChange={() => pick("spells", t.id)}
                 />
                 {t.nameRu} · {t.level || "заговор"}
