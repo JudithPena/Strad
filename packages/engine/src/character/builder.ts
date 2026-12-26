@@ -448,7 +448,7 @@ export function levelUp(
   h.totalLevel++;
   h.proficiencyBonus = pb(h.totalLevel);
   h.maxHp += gain;
-  h.currentHp += gain;
+  if (h.currentHp > 0) h.currentHp += gain;
   let pool = h.hitDice.find((p) => p.dieSize === die);
   if (!pool) {
     pool = { dieSize: die, total: 0, remaining: 0 };

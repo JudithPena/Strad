@@ -10,7 +10,8 @@ export function MutationValidator(
   t: Tool,
 ): MutationValidationResult {
   const { s, m } = c;
-  const member = (id: string) => s.party.some((h) => h.id === id && h.currentHp > 0);
+  const member = (id: string) =>
+    s.party.some((h) => h.id === id && h.currentHp > 0);
   const valid = () => {
     if (!ProposedEngineToolCallSchema.safeParse(t).success || s.pending)
       return false;

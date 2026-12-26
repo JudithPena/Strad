@@ -903,6 +903,58 @@ export function auto(c: Context, nonlethal = true) {
       u.remainingMovementFt -= Math.floor(u.speedFt / 2);
       remove(u, "prone");
     }
+    if (
+      h &&
+      !u.hasUsedBonusAction &&
+      h.currentHp <= h.maxHp / 2 &&
+      h.resources.some((r) => r.id === "second_wind" && r.current > 0)
+    )
+      intent(c, { type: "use_feature", featureId: "second_wind" });
+    if (h && cover(at(u), at(t), g) !== Infinity) {
+      const known = [
+        ...h.spellcasting.knownCantripIds,
+        ...h.spellcasting.preparedSpellIds,
+        ...h.spellcasting.alwaysPreparedSpellIds,
+      ];
+      const find = (name: string) =>
+        c.l.spells.find((s) => s.nameRu === name && known.includes(s.id));
+      const friend = all.find(
+        (v) =>
+          v.kind === "pc" &&
+          v.currentHp === 0 &&
+          hero(c, v)!.deathSaves.failures < 3 &&
+          gap(u, v) <= 5,
+      );
+      const slot = h.spellcasting.slots.findLast((s) => s.current > 0);
+      const healing = friend && slot && find("Лечение ран");
+      const capture =
+        nonlethal &&
+        all.filter((v) => v.faction === "enemy" && v.currentHp).length === 1 &&
+        equipped(c, u)?.weaponData &&
+        !profile(c, u, false).ranged;
+      const spell =
+        healing ||
+        (!capture &&
+          ((slot &&
+            (find("Волшебная стрела") || find("Направленный снаряд"))) ||
+            find("Огненный снаряд") ||
+            find("Священное пламя")));
+      if (
+        spell &&
+        (!b.cast.bonus || !spell.level) &&
+        (healing ||
+          (typeof spell.rangeFeet === "number" && gap(u, t) <= spell.rangeFeet))
+      ) {
+        spellAction(c, u, h, {
+          type: "cast_spell",
+          spellId: spell.id,
+          slotLevel: spell.level ? slot!.level : 0,
+          targetIds: [healing ? friend!.combatantId : t.combatantId],
+        });
+        end(c);
+        return;
+      }
+    }
     if (!canHit(c, u, t)) {
       const steps = approach(u, t, all, g);
       if (steps.length) move(c, u, steps, true);
